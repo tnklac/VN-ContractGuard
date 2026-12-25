@@ -37,40 +37,52 @@ Theo nguyên tắc thiết kế ở **trang 11** (*"Dùng mức ít động nh�
 ## 3. Input / Output
 
 ### Input
-1. **Tài liệu hợp đồng:** File `.pdf` hoặc `.docx` (hoặc văn bản thô).
+1. **Tài liệu hợp đồng:** File `.pdf`, `.docx`, `.txt`, `.md` hoặc văn bản thô.
 2. **Ngữ cảnh người dùng (User Context):**
-   - `user_role`: Vai trò người yêu cầu rà soát (VD: `"employee"` / `"freelancer"` / `"employer"`).
-   - `contract_type`: Loại hợp đồng (VD: `"labor_contract"`, `"service_contract"` — có thể để `"auto"` để agent tự nhận diện).
-   - `focus_areas` *(tùy chọn)*: Các mối quan tâm ưu tiên (VD: `["lương & thử việc", "chấm dứt hợp đồng", "bảo mật"]`).
+   - `user_role`: Vai trò người yêu cầu rà soát (`"employee"` / `"freelancer"` / `"employer"`).
+   - `contract_type`: Loại hợp đồng (`"labor_contract"`, `"service_contract"`, hoặc `"auto"` để tự động nhận diện).
+   - `mode`: Chế độ chạy pipeline (`"full"`, `"agentic_rag"`, `"simple_rag"`, `"zero_shot"`).
 
 ### Output
-Một báo cáo thẩm định có cấu trúc (**Structured JSON** để hiển thị lên Web UI và xuất file **Markdown/PDF**), gồm:
-- **Executive Summary:** Điểm an toàn tổng thể (`0–100`), mức độ rủi ro chung (`LOW` / `MEDIUM` / `HIGH`), số lượng điều khoản vi phạm luật vs bất lợi thương mại.
-- **Danh sách phát hiện chi tiết (`findings[]`):**
+Một báo cáo thẩm định có cấu trúc (`AuditReport` — **Structured JSON** để hiển thị lên Streamlit UI và xuất file **Markdown/JSON**), gồm:
+- **Executive Summary:** Điểm an toàn tổng thể (`safety_score`: `0–100`), mức độ rủi ro chung (`overall_risk`: `LOW` / `MEDIUM` / `HIGH`), thống kê `illegal_count` / `unfavorable_count` / `safe_count`, `pii_masked_count`, và danh sách điều khoản bắt buộc bị thiếu (`missing_mandatory_clauses`).
+- **Danh sách phát hiện chi tiết (`findings[]` — chuẩn `ClauseFinding`):**
   ```json
   {
-    "clause_id": "Điều 4.2",
+    "clause_id": "D4",
     "original_text": "Thời gian thử việc là 90 ngày với mức lương bằng 75% lương chính thức.",
-    "category": "Thử việc & Tiền lương",
+    "category": "probation_salary",
     "severity": "HIGH",
     "violation_type": "ILLEGAL",
     "legal_citations": [
       {
         "law": "Bộ luật Lao động 2019",
-        "article": "Điều 25 & Điều 26",
-        "summary": "Thử việc tối đa 60 ngày (vị trí cần trình độ cao đẳng trở lên); lương thử việc ít nhất 85% mức lương chính thức."
+        "law_short": "BLLĐ 2019",
+        "article": "Điều 25",
+        "summary": "Thử việc tối đa 60 ngày đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật từ cao đẳng trở lên.",
+        "score": 1.0
+      },
+      {
+        "law": "Bộ luật Lao động 2019",
+        "law_short": "BLLĐ 2019",
+        "article": "Điều 26",
+        "summary": "Tiền lương của người lao động trong thời gian thử việc ít nhất phải bằng 85% mức lương của công việc đó.",
+        "score": 1.0
       }
     ],
     "debate_summary": {
       "advocate_view": "Vi phạm trực tiếp quy định bắt buộc về trần thời gian và sàn lương thử việc.",
       "counsel_view": "Chỉ hợp lệ 180 ngày nếu là vị trí quản lý doanh nghiệp theo Luật Doanh nghiệp; mức 75% vẫn trái luật trong mọi trường hợp.",
-      "judge_verdict": "Xác nhận vi phạm luật (HIGH). Cần sửa thời gian xuống <= 60 ngày và lương >= 85%."
+      "judge_verdict": "Xác nhận ILLEGAL theo rule định lượng: BLLĐ 2019 - Điều 25.",
+      "rounds": 1
     },
-    "suggested_redline": "Thời gian thử việc là 60 ngày với mức lương bằng 85% mức lương chính thức.",
-    "confidence_score": 0.94
+    "suggested_redline": "Thời gian thử việc tối đa 60 ngày với mức lương ít nhất bằng 85% mức lương chính thức.",
+    "confidence_score": 0.95,
+    "rag_strategy_used": "AGENTIC_RAG",
+    "self_corrected": false
   }
   ```
-- **Reasoning Trace:** Nhật ký minh bạch các bước truy hồi luật, viết lại truy vấn (nếu có) và lập luận của các agent.
+- **Reasoning Trace & Audit Metrics:** Nhật ký minh bạch từng bước (`reasoning_trace`) cùng các chỉ số vận hành (`latency_seconds`, `mcp_calls_total`, `mcp_calls_success`, `rag_retries_total`, `self_corrections`, `debate_triggered_count`, `estimated_tokens`).
 
 ---
 
@@ -136,8 +148,8 @@ Triển khai độc lập bằng Python (`mcp` SDK), hỗ trợ cả 2 transport
 
 #### B. Agentic RAG Pipeline
 - **Chiến lược Adaptive (trang 33):** Điều khoản hành chính cơ bản (`admin_general` không có số liệu/chế tài) $\rightarrow$ `NO_RETRIEVAL`; điều khoản tiêu chuẩn $\rightarrow$ `SIMPLE_RAG`; điều khoản có số liệu, chế tài, chấm dứt, bảo mật hoặc ngôn ngữ đời thường $\rightarrow$ `AGENTIC_RAG`.
-- **Vòng lặp tự sửa lỗi (Corrective Loop, trang 32):** Giới hạn cứng `max_rag_retries = 2`. Grader chấm điểm tài liệu (`relevant` / `irrelevant`). Nếu `irrelevant`:
-  - Lần 1: `Rewrite Query` chuyển ngôn ngữ đời thường sang thuật ngữ pháp lý (VD: *"bắt đền tiền nghỉ ngang"* $\rightarrow$ *"đơn phương chấm dứt hợp đồng lao động trái pháp luật bồi thường chi phí đào tạo Điều 35 Điều 62"*).
+- **Vòng lặp tự sửa lỗi (Corrective Loop, trang 32):** Giới hạn cứng `max_rag_retries = 2`. Bộ chấm điểm liên quan (`_grade_relevance`, chạy deterministic theo ngưỡng điểm cosine và độ khớp khái niệm pháp lý) đánh giá kết quả truy hồi (`relevant` / `irrelevant`). Nếu `irrelevant`:
+  - Lần 1: `Rewrite Query` (kết hợp từ điển ánh xạ thuật ngữ pháp lý + `fast_llm`) chuyển ngôn ngữ đời thường sang thuật ngữ pháp lý (VD: *"bắt đền tiền nghỉ ngang"* $\rightarrow$ *"đơn phương chấm dứt hợp đồng lao động trái pháp luật bồi thường chi phí đào tạo Điều 35 Điều 62"*).
   - Lần 2: Gọi `web_search_legal_update` kiểm tra nghị định/thông tư cập nhật.
 
 #### C. Multi-Agent Hybrid Orchestration & Model Tiering
@@ -149,9 +161,10 @@ Triển khai độc lập bằng Python (`mcp` SDK), hỗ trợ cả 2 transport
   - Chỉ kích hoạt tranh luận (`max_debate_rounds = 2`) cho điều khoản bị gắn cờ (`violation_type != "SAFE"` hoặc `confidence_score < 0.85`).
   - `AdvocateAgent` (bảo vệ `user_role`) tranh luận với `CorporateCounselAgent` (kiểm tra ngoại lệ pháp lý để gỡ lỗi oan — VD: thử việc 180 ngày cho Giám đốc doanh nghiệp, phạt dân sự BLDS Điều 418, tăng ca 300h/năm ngành đặc thù).
   - `JudgeAgent` tổng hợp phán quyết, áp dụng **Citation Guardrail** (mọi cảnh báo `ILLEGAL` bắt buộc có $\ge 1$ `LegalCitation` xác thực; điều khoản kết luận `SAFE`/`UNFAVORABLE` không gắn trích dẫn vi phạm thừa để giữ `Citation Precision` cao).
-- **Model Tiering (Tách Tool-Calling & Deep Reasoning, trang 16–17):**
-  - **Tầng Fast / Execution (`fast_llm`):** Parser, RAG Grader/Rewrite, Advocate & Counsel Agents (VD: `gemini-3.5-flash-lite`, `gpt-4.1-mini`, `qwen2.5:7b`).
-  - **Tầng Deep Reasoning (`reasoning_llm`):** `JudgeAgent` và `FollowUpAgent` (VD: `gemini-3-flash-preview` / `gemini-2.5-pro`, `gpt-5.4-mini` / `o3-mini`, `deepseek-r1:14b`).
+- **Model Tiering (Tách Code Deterministic, Fast LLM & Deep Reasoning, trang 11 & 16–17):**
+  - **Tầng Deterministic Code (0 LLM):** Đọc file (`pypdf`/`python-docx`), `PIIMasker`, `split_clauses`, `detect_contract_type`, `classify_clause_category`, RAG `_grade_relevance`, và MCP `check_labor_rules`.
+  - **Tầng Fast / Execution (`fast_llm`):** RAG Query Rewrite (`agentic_rag.py`), Specialist Agents (`specialists.py`), Advocate & Corporate Counsel Agents (`debate.py`) — VD: `gemini-3.5-flash-lite`, `gpt-4.1-mini`, `qwen2.5:7b`.
+  - **Tầng Deep Reasoning (`reasoning_llm`):** `JudgeAgent` (`debate.py`) và `FollowUpAgent` (`memory.py`) — VD: `gemini-3-flash-preview`, `gpt-5.4-mini` / `o3-mini`, `deepseek-r1:14b`.
   - Hỗ trợ thêm `HeuristicOfflineProvider` để chạy kiểm thử CI và xác minh kiến trúc pipeline offline không cần API key.
 
 ### 4.3. Yêu cầu chức năng & Phi chức năng
@@ -180,7 +193,7 @@ Gồm **200 điều khoản mẫu** (`S001`–`S200`, sinh tự động và ki�
 #### B. 4 tầng độ đo (Metrics)
 1. **Tầng 1 — Phân loại & Kháng bẫy (`scikit-learn`):** `ILLEGAL Precision / Recall / F1`, `Macro-F1` (3 lớp), `SAFE FPR`, **`Tricky SAFE Trap FPR`** (đo hiệu quả gỡ lỗi oan của Debate), **`Colloquial Illegal Recall`** (đo hiệu quả viết lại query của Agentic RAG), và `Severity Accuracy`.
 2. **Tầng 2 — Trích dẫn & Tự sửa lỗi:** `Citation Precision / Recall / Exact Match` (đối chiếu chính xác `BLLĐ 2019 - Điều XX`, chống bịa luật), `Self-Correction Rate` và `Self-Correction Gain` (mức tăng `Macro-F1` so với `simple_rag`).
-3. **Tầng 3 — Chất lượng lập luận & Redline:** Đánh giá chất lượng câu chữ sửa đổi (`suggested_redline`) và tính khách quan của tranh luận (hỗ trợ *LLM-as-a-Judge* + kiểm tra thủ công).
+3. **Tầng 3 — Chất lượng lập luận & Redline (đánh giá định tính / mở rộng):** Kiểm tra chất lượng câu chữ sửa đổi (`suggested_redline`) và tính khách quan của tranh luận bằng *LLM-as-a-Judge* hoặc chấm mẫu thủ công (các tầng 1, 2, 4 được tính tự động hoàn toàn trong `eval/run_eval.py`).
 4. **Tầng 4 — Hiệu năng & Chi phí hệ thống:** `Avg Latency (ms/sample)`, `MCP Tool Success Rate`, `LLM Calls`, `Prompt/Completion Tokens` và ước tính chi phí USD.
 
 #### C. Thực nghiệm Ablation Study (4 cấu hình)
