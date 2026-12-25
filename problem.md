@@ -80,89 +80,120 @@ Một báo cáo thẩm định có cấu trúc (**Structured JSON** để hiển
 
 ```mermaid
 flowchart TD
-    U["User Input (PDF/DOCX + Role)"] --> P["Parser & Clause Splitter"]
-    P --> R["Router / Orchestrator"]
+    U["User Input (PDF/DOCX/TXT + Role)"] --> P["Parser, PII Masker & Clause Splitter"]
+    P --> R["Router / LangGraph Orchestrator"]
     
-    subgraph Parallel["Parallel Analysis (Theo nhóm điều khoản)"]
-        W1["Agent Nhóm 1: Lương & Thử việc"]
-        W2["Agent Nhóm 2: Chấm dứt & Phạt"]
-        W3["Agent Nhóm 3: Bảo mật & SHTT"]
+    subgraph Parallel["Parallel Analysis (On-demand theo 5 nhóm, N = số điều khoản)"]
+        W1["ProbationSalarySpecialist"]
+        W2["TerminationPenaltySpecialist"]
+        W3["ConfidentialityIPSpecialist"]
+        W4["WorkingTimeLeaveSpecialist"]
+        W5["AdminGeneralSpecialist"]
     end
     
-    R --> W1 & W2 & W3
+    R --> W1 & W2 & W3 & W4 & W5
     
     subgraph RAG["Agentic RAG Loop"]
-        RET["Retrieve Law Vector DB"] --> GR{"Grade Relevance?"}
+        RET["Retrieve Law Store"] --> GR{"Grade Relevance?"}
         GR -- "Không đủ căn cứ" --> RW["Rewrite Query / Web Search"]
         RW --> RET
         GR -- "Đủ căn cứ" --> EV["Legal Evidence"]
     end
     
-    W1 & W2 & W3 <--> MCP["MCP Server (Tools / Resources / Prompts)"]
+    W1 & W2 & W3 & W4 & W5 <--> MCP["MCP Server (Tools / Resources / Prompts)"]
     MCP <--> RAG
-    MCP <--> CALC["Local Rule Tools (Tính lương/mức phạt)"]
+    MCP <--> CALC["Local Rule Tools (check_labor_rules)"]
     
-    W1 & W2 & W3 --> FLAG{"Phát hiện điều khoản rủi ro?"}
-    FLAG -- "Có" --> DEB
-    FLAG -- "An toàn" --> AGG["Report Synthesizer"]
+    W1 & W2 & W3 & W4 & W5 --> FLAG{"Phát hiện điều khoản rủi ro?"}
+    FLAG -- "Có / Confidence thấp" --> DEB
+    FLAG -- "An toàn (SAFE)" --> AGG["Report Synthesizer & Checklist"]
     
-    subgraph DEB["Multi-Agent Debate (Cho điều khoản rủi ro)"]
-        A1["Advocate Agent (Bảo vệ người ký)"] <--> A2["Corporate Counsel Agent (Pháp chế)"]
-        A1 & A2 --> J["Judge Agent (Chốt mức rủi ro & Redline)"]
+    subgraph DEB["Selective Multi-Agent Debate (Tối đa 2 vòng)"]
+        A1["Advocate Agent (Fast LLM)"] <--> A2["Corporate Counsel Agent (Fast LLM)"]
+        A1 & A2 --> J["Judge Agent (Reasoning LLM + Citation Guardrail)"]
     end
     
     J --> AGG
-    AGG --> OUT["Final Report (JSON + UI + PDF/MD)"]
+    AGG --> MEM["Session Memory & Follow-up Q&A"]
+    AGG --> OUT["Final Report (JSON + Streamlit UI + MD/CLI)"]
 ```
 
 ### 4.2. Đặc tả chi tiết 3 thành phần kỹ thuật
 
-#### A. MCP Server (`legal-mcp-server`)
-Triển khai độc lập bằng Python (`FastMCP` / MCP SDK), cung cấp đủ **3 primitives** (trang 48):
-- **Tools:**
-  - `search_law_db(query: str, law_name: str, top_k: int)`: Truy vấn Vector DB chứa các bộ luật đã chia chunk theo Điều/Khoản.
-  - `web_search_legal_update(query: str)`: Tìm kiếm nghị định/thông tư mới nhất (qua Tavily/DuckDuckGo) khi DB nội bộ không đủ căn cứ.
-  - `check_labor_rules(probation_days: int, salary_ratio: float, job_level: str)`: *Local tool* kiểm tra định lượng chính xác bằng logic rule-based (tránh LLM tính toán sai số học).
-  - `export_review_report(report_json: dict, format: str)`: Xuất file Markdown/PDF.
-- **Resources:**
-  - `law://checklists/labor_contract`: Danh mục kiểm tra chuẩn (checklist) các điều khoản bắt buộc theo Điều 21 BLLĐ 2019.
+#### A. MCP Server (`vn-contractguard-legal`) & Client
+Triển khai độc lập bằng Python (`mcp` SDK), hỗ trợ cả 2 transport: **`in_process`** (tốc độ cao cho eval hàng loạt) và **`stdio`** (giao thức MCP thực tế qua subprocess), cung cấp đủ **3 primitives** (trang 48):
+- **Tools (4 công cụ):**
+  - `search_law_db(query: str, law_name: str, top_k: int)`: Truy vấn kho luật Việt Nam (*BLLĐ 2019* — 37 điều, *BLDS 2015* & *LTM 2005*) bằng Hybrid TF-IDF word + char-ngram cosine retriever.
+  - `web_search_legal_update(query: str)`: Tìm kiếm nghị định/thông tư mới nhất (Tavily API hoặc fallback kho `legal_updates.json`: NĐ 145/2020, NĐ 12/2022, NĐ 74/2024, LDN 2020).
+  - `check_labor_rules(...)`: *Local tool* kiểm tra định lượng chính xác bằng logic rule-based (thử việc 6/30/60/180 ngày, lương thử việc $\ge 85\%$, giờ làm/OT 4h/40h/200h/300h, cấm phạt tiền Điều 127, cấm giữ bản chính Điều 17, phạt thương mại $\le 8\%$ LTM Điều 301 vs dân sự BLDS Điều 418...).
+  - `export_review_report(report_json: str, output_path: str, fmt: str)`: Xuất báo cáo ra Markdown/JSON.
+- **Resources (3 tài nguyên):**
+  - `law://checklists/labor_contract`: Checklist các điều khoản bắt buộc theo Điều 21 BLLĐ 2019.
+  - `law://checklists/service_contract`: Checklist hợp đồng dịch vụ theo BLDS 2015.
   - `law://templates/redline_clauses`: Mẫu điều khoản chuẩn thay thế.
-- **Prompts:**
+- **Prompts (1 mẫu prompt):**
   - `prompt_clause_audit`: Mẫu prompt chuẩn hóa cho việc rà soát điều khoản kèm trích dẫn.
 
 #### B. Agentic RAG Pipeline
-- **Chiến lược Adaptive (trang 33):** Điều khoản hành chính cơ bản (tên công ty, địa chỉ) $\rightarrow$ *Không truy hồi*; điều khoản tiêu chuẩn $\rightarrow$ *Simple RAG*; điều khoản có số liệu, chế tài hoặc xung đột $\rightarrow$ *Agentic RAG*.
-- **Vòng lặp tự sửa lỗi (Corrective Loop, trang 32):** Giới hạn `max_retries = 2`. Grader LLM chấm điểm tài liệu (`relevant` / `irrelevant`). Nếu `irrelevant`, Agent viết lại truy vấn theo thuật ngữ pháp lý (VD: *"bắt đền tiền nghỉ việc ngang"* $\rightarrow$ *"bồi thường chi phí đào tạo và đơn phương chấm dứt hợp đồng lao động trái pháp luật"*) rồi truy hồi lại hoặc gọi `web_search_legal_update`.
+- **Chiến lược Adaptive (trang 33):** Điều khoản hành chính cơ bản (`admin_general` không có số liệu/chế tài) $\rightarrow$ `NO_RETRIEVAL`; điều khoản tiêu chuẩn $\rightarrow$ `SIMPLE_RAG`; điều khoản có số liệu, chế tài, chấm dứt, bảo mật hoặc ngôn ngữ đời thường $\rightarrow$ `AGENTIC_RAG`.
+- **Vòng lặp tự sửa lỗi (Corrective Loop, trang 32):** Giới hạn cứng `max_rag_retries = 2`. Grader chấm điểm tài liệu (`relevant` / `irrelevant`). Nếu `irrelevant`:
+  - Lần 1: `Rewrite Query` chuyển ngôn ngữ đời thường sang thuật ngữ pháp lý (VD: *"bắt đền tiền nghỉ ngang"* $\rightarrow$ *"đơn phương chấm dứt hợp đồng lao động trái pháp luật bồi thường chi phí đào tạo Điều 35 Điều 62"*).
+  - Lần 2: Gọi `web_search_legal_update` kiểm tra nghị định/thông tư cập nhật.
 
-#### C. Multi-Agent Hybrid Orchestration
-- **Parallel Execution:** Chạy đồng thời các Specialist Agents theo nhóm điều khoản để giảm độ trễ tổng thể.
-- **Selective Debate (Tối ưu chi phí & tốc độ):** Chỉ kích hoạt vòng `Multi-Agent Debate` (tối đa **1–2 vòng phản biện**) cho các điều khoản bị gắn cờ nghi ngờ (`MEDIUM`/`HIGH`), tránh lãng phí token cho các điều khoản bình thường.
-- **Model Selection (trang 16–17):** Áp dụng chiến lược phân tầng mô hình — dùng model nhỏ/nhanh (VD: `gpt-4o-mini` / `gemini-2.5-flash` / `Qwen2.5-7B`) cho bước phân loại, chấm điểm RAG; dùng model mạnh hơn cho `Judge Agent` để đảm bảo chất lượng lập luận và tổng hợp.
+#### C. Multi-Agent Hybrid Orchestration & Model Tiering
+- **Parallel Analysis (On-demand Task Decomposition):**
+  - Hệ thống định nghĩa **5 loại vai trò chuyên môn cố định** (`ProbationSalarySpecialist`, `TerminationPenaltySpecialist`, `ConfidentialityIPSpecialist`, `WorkingTimeLeaveSpecialist`, `AdminGeneralSpecialist`).
+  - Lúc thực thi (`asyncio.gather`), chỉ những Specialist tương ứng với điều khoản thực có trong hợp đồng mới được kích hoạt (**số tác vụ song song động $N = \text{len(clauses)}$**), giúp giảm mạnh độ trễ và tránh lãng phí token.
+  - Điều khoản bắt buộc bị bỏ trống vẫn được phát hiện ở bước `synthesize_report` thông qua đối chiếu MCP Resource `law://checklists/...`.
+- **Selective Multi-Agent Debate & Citation Guardrail:**
+  - Chỉ kích hoạt tranh luận (`max_debate_rounds = 2`) cho điều khoản bị gắn cờ (`violation_type != "SAFE"` hoặc `confidence_score < 0.85`).
+  - `AdvocateAgent` (bảo vệ `user_role`) tranh luận với `CorporateCounselAgent` (kiểm tra ngoại lệ pháp lý để gỡ lỗi oan — VD: thử việc 180 ngày cho Giám đốc doanh nghiệp, phạt dân sự BLDS Điều 418, tăng ca 300h/năm ngành đặc thù).
+  - `JudgeAgent` tổng hợp phán quyết, áp dụng **Citation Guardrail** (mọi cảnh báo `ILLEGAL` bắt buộc có $\ge 1$ `LegalCitation` xác thực; điều khoản kết luận `SAFE`/`UNFAVORABLE` không gắn trích dẫn vi phạm thừa để giữ `Citation Precision` cao).
+- **Model Tiering (Tách Tool-Calling & Deep Reasoning, trang 16–17):**
+  - **Tầng Fast / Execution (`fast_llm`):** Parser, RAG Grader/Rewrite, Advocate & Counsel Agents (VD: `gemini-3.5-flash-lite`, `gpt-4.1-mini`, `qwen2.5:7b`).
+  - **Tầng Deep Reasoning (`reasoning_llm`):** `JudgeAgent` và `FollowUpAgent` (VD: `gemini-3-flash-preview` / `gemini-2.5-pro`, `gpt-5.4-mini` / `o3-mini`, `deepseek-r1:14b`).
+  - Hỗ trợ thêm `HeuristicOfflineProvider` để chạy kiểm thử CI và xác minh kiến trúc pipeline offline không cần API key.
 
 ### 4.3. Yêu cầu chức năng & Phi chức năng
 
 | Loại | Đặc tả cụ thể |
 | :--- | :--- |
-| **Functional (FR)** | - Upload và trích xuất cấu trúc điều khoản từ PDF/DOCX tiếng Việt.<br>- Tự động phát hiện 2 nhóm vấn đề: **Trái luật (`ILLEGAL`)** và **Bất lợi thương mại (`UNFAVORABLE`)**.<br>- Bắt buộc đính kèm trích dẫn Điều/Khoản cụ thể cho mọi cảnh báo `ILLEGAL` (không có trích dẫn $\rightarrow$ hạ độ tin cậy hoặc yêu cầu truy hồi lại).<br>- Hiển thị **Reasoning Trace** và lịch sử tranh luận giữa các agent trên giao diện.<br>- Cho phép người dùng hỏi đáp tiếp (follow-up Q&A) dựa trên **Memory** của phiên rà soát hiện tại. |
-| **Non-Functional (NFR)** | - **Độ trễ:** $\le 45\text{s}$ cho một hợp đồng tiêu chuẩn 5–8 trang (nhờ chạy Parallel + Selective Debate).<br>- **Tính chống lặp vô hạn:** Giới hạn cứng `max_rag_retries = 2`, `max_debate_rounds = 2`.<br>- **Tính mô-đun:** Có thể thêm bộ luật mới (VD: *Luật Nhà ở 2023*) vào MCP Server mà không phải sửa code của Agent Orchestrator.<br>- **An toàn dữ liệu:** Ẩn danh hóa (masking) thông tin cá nhân (CCCD, số tài khoản, SĐT) trước khi gửi ra LLM API ngoài. |
+| **Functional (FR)** | - Upload và trích xuất cấu trúc điều khoản từ `.pdf`, `.docx`, `.txt`, `.md` tiếng Việt.<br>- Tự động phân loại 3 nhóm: **Trái luật (`ILLEGAL`)**, **Bất lợi thương mại (`UNFAVORABLE`)**, và **An toàn (`SAFE`)**.<br>- Bắt buộc đính kèm trích dẫn Điều/Khoản cụ thể cho mọi cảnh báo `ILLEGAL` (Citation Guardrail).<br>- Hiển thị **Reasoning Trace**, lịch sử tranh luận giữa các agent và danh sách điều khoản bắt buộc bị thiếu.<br>- Hỗ trợ hỏi đáp tiếp (follow-up Q&A) dựa trên **SessionMemory** của phiên rà soát hiện tại. |
+| **Non-Functional (NFR)** | - **Độ trễ:** Tối ưu nhờ chạy Parallel + Selective Debate; hỗ trợ giới hạn `--concurrency` & `--delay` khi chạy benchmark hàng loạt để tránh rate-limit (429).<br>- **Tính chống lặp vô hạn:** Giới hạn cứng `max_rag_retries = 2`, `max_debate_rounds = 2`.<br>- **Tính mô-đun:** Có thể thêm bộ luật mới vào MCP Server mà không phải sửa code của Agent Orchestrator.<br>- **An toàn dữ liệu:** Ẩn danh hóa (masking) CCCD/CMND, SĐT, email, số tài khoản ngân hàng trước khi gửi ra LLM API ngoài; API key luôn truyền qua HTTP header (không qua URL). |
 
-### 4.4. Tech Stack gợi ý
-- **Orchestration Framework:** `LangGraph` (được giới thiệu ở trang 12 — rất phù hợp vì kiểm soát luồng đồ thị rõ ràng cho vòng lặp Agentic RAG và nhánh Debate).
-- **Protocol:** `MCP Python SDK` (`fastmcp`) chạy qua `stdio` hoặc `SSE`.
-- **Vector Database:** `ChromaDB` hoặc `Qdrant` (local, nhẹ, dễ đóng gói Docker) + Embedding hỗ trợ tiếng Việt tốt (VD: `bge-m3` hoặc `text-embedding-3-small`).
-- **UI Demo:** `Streamlit` hoặc `Chainlit` (hỗ trợ hiển thị streaming reasoning trace và highlight điều khoản rất nhanh).
+### 4.4. Tech Stack triển khai
+- **Runtime & Packaging:** Python `3.12` quản lý bằng `uv` (`pyproject.toml`).
+- **Orchestration Framework:** `LangGraph` (`StateGraph`) + `langchain-core`.
+- **Protocol:** `MCP Python SDK` (`mcp`, hỗ trợ `in_process` và `stdio`).
+- **Retrieval & Metrics:** Hybrid TF-IDF word + char-ngram cosine retriever (`scikit-learn`, `numpy`), dễ mở rộng sang Vector DB (`ChromaDB`/`Qdrant`).
+- **Giao diện & CLI:** `Typer` + `Rich` (`vn-contractguard audit`, `vn-contractguard mcp-info`) và `Streamlit` (`app.py`).
+- **Kiểm thử & Lint:** `pytest`, `pytest-asyncio`, `ruff`.
 
-### 4.5. Kế hoạch đánh giá cho báo cáo đồ án (Evaluation Specs)
-Xây dựng một **Benchmark nhỏ gồm 15–20 hợp đồng mẫu** (từ mẫu thực tế, cài cắm 30–50 lỗi vi phạm luật đã biết trước đáp án *ground truth*) và so sánh **3 cấu hình**:
-1. **Baseline 1:** Single LLM (Zero-shot prompt, không RAG).
-2. **Baseline 2:** Simple RAG (truy hồi top-K một lần + 1 LLM).
-3. **Proposed System:** Agentic RAG + Multi-Agent Debate + MCP.
+### 4.5. Kế hoạch đánh giá (Evaluation Specs — 4 tầng & 200 mẫu)
 
-**Các độ đo (Metrics):**
-- **Precision / Recall / F1-score** trong việc phát hiện điều khoản sai luật.
-- **Citation Accuracy:** Tỷ lệ trích dẫn đúng số Điều/Khoản (không bịa luật).
-- **False Positive Rate:** Tỷ lệ báo lỗi nhầm (kỳ vọng giảm rõ rệt nhờ *Multi-Agent Debate*).
-- **Latency & Token Cost:** Phân tích đánh đổi giữa chi phí/thời gian và độ chính xác.
+#### A. Tập dữ liệu kiểm thử (`eval/dataset_200.json`)
+Gồm **200 điều khoản mẫu** (`S001`–`S200`, sinh tự động và kiểm định không trùng lặp bởi `eval/generate_dataset.py`), bao phủ cả Hợp đồng Lao động và Hợp đồng Dịch vụ:
+- **70 mẫu `ILLEGAL`:** gồm 42 mẫu vi phạm trực diện + **28 mẫu gài ngôn ngữ đời thường/lách luật (`colloquial_illegal`)** để kiểm thử khả năng *Query Rewrite* của Agentic RAG.
+- **50 mẫu `UNFAVORABLE`:** hợp pháp nhưng bất lợi thương mại (NCA 2–3 năm không trợ cấp, chuyển giao SHTT sản phẩm cá nhân ngoài giờ, thanh toán 90–120 ngày, tự động gia hạn...).
+- **80 mẫu `SAFE`:** gồm 50 mẫu hợp pháp chuẩn + **30 mẫu gài hợp lệ (`safe_trap`)** dễ gây báo lỗi oan (thử việc 180 ngày cho Giám đốc doanh nghiệp theo LDN 2020, lương thử việc 85%, phạt 8% thương mại, tăng ca 300h/năm ngành đặc thù, phạt dân sự BLDS Điều 418...).
+
+#### B. 4 tầng độ đo (Metrics)
+1. **Tầng 1 — Phân loại & Kháng bẫy (`scikit-learn`):** `ILLEGAL Precision / Recall / F1`, `Macro-F1` (3 lớp), `SAFE FPR`, **`Tricky SAFE Trap FPR`** (đo hiệu quả gỡ lỗi oan của Debate), **`Colloquial Illegal Recall`** (đo hiệu quả viết lại query của Agentic RAG), và `Severity Accuracy`.
+2. **Tầng 2 — Trích dẫn & Tự sửa lỗi:** `Citation Precision / Recall / Exact Match` (đối chiếu chính xác `BLLĐ 2019 - Điều XX`, chống bịa luật), `Self-Correction Rate` và `Self-Correction Gain` (mức tăng `Macro-F1` so với `simple_rag`).
+3. **Tầng 3 — Chất lượng lập luận & Redline:** Đánh giá chất lượng câu chữ sửa đổi (`suggested_redline`) và tính khách quan của tranh luận (hỗ trợ *LLM-as-a-Judge* + kiểm tra thủ công).
+4. **Tầng 4 — Hiệu năng & Chi phí hệ thống:** `Avg Latency (ms/sample)`, `MCP Tool Success Rate`, `LLM Calls`, `Prompt/Completion Tokens` và ước tính chi phí USD.
+
+#### C. Thực nghiệm Ablation Study (4 cấu hình)
+Chạy cùng tập dữ liệu trên 4 cấu hình (`eval/run_eval.py --provider <heuristic|gemini|openai|ollama>`) để tách bạch đóng góp của từng kỹ thuật:
+1. **`zero_shot`:** Chỉ 1 LLM, không RAG, không MCP rules, không Debate.
+2. **`simple_rag`:** RAG 1 bước (top-K), không tự đánh giá/viết lại truy vấn, không Debate.
+3. **`agentic_rag`:** Agentic RAG đầy đủ (Adaptive + Grade + Rewrite + Web fallback), không Debate/MCP rules.
+4. **`full`:** Full Hybrid System (Agentic RAG + Parallel Specialists + Selective Multi-Agent Debate + MCP Local Rule Tools).
+
+### 4.6. Hạn chế kiến trúc & Hướng phát triển (Limitations & Future Work)
+- **Điều khoản gộp nhiều chủ đề:** Mỗi điều khoản hiện được gán 1 `category` chính khi tách; hệ thống bù đắp bằng việc chạy Agentic RAG trên toàn bộ kho luật và MCP `check_labor_rules` toàn diện ở mọi nhánh.
+- **Mâu thuẫn chéo giữa nhiều điều khoản (Cross-clause conflict):** Do các nhánh Parallel Specialist xử lý từng điều khoản độc lập, việc phát hiện mâu thuẫn chéo giữa Điều A và Điều B (VD: quy định giờ làm ở Điều 3 mâu thuẫn với lương OT ở Điều 8) là hướng mở rộng tự nhiên bằng cách bổ sung node `CrossClauseChecker` sau bước fan-in ở `synthesize_report`.
+- **Mở rộng bộ luật & Embedding:** Có thể cắm thêm *Luật Nhà ở 2023*, *Luật Sở hữu trí tuệ* vào MCP Server và nâng cấp retriever sang Dense Embedding (`bge-m3` / `text-embedding-3-small`) mà không cần sửa kiến trúc LangGraph.
 
 ---
 
