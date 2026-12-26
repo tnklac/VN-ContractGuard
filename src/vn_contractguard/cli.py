@@ -139,5 +139,18 @@ def mcp_info_cmd() -> None:
     console.print(r_table)
 
 
+@app.command("serve")
+def serve_cmd(
+    host: Annotated[str, typer.Option("--host", help="Bind host address.")] = "127.0.0.1",
+    port: Annotated[int, typer.Option("--port", help="Bind port.")] = 8000,
+    reload: Annotated[bool, typer.Option("--reload", help="Enable auto-reload for development.")] = False,
+) -> None:
+    """Start the FastAPI backend (and compiled React + Vite UI if built)."""
+    import uvicorn
+
+    console.print(f"[green]Starting VN-ContractGuard API + Web UI on http://{host}:{port}[/green]")
+    uvicorn.run("vn_contractguard.api:app", host=host, port=port, reload=reload)
+
+
 if __name__ == "__main__":
     app()
