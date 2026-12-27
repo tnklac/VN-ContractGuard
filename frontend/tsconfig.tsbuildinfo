@@ -1,1 +1,1 @@
-{"root":["./src/App.tsx","./src/api.ts","./src/main.tsx","./src/types.ts","./src/components/ClauseInspector.tsx","./src/components/FollowUpChat.tsx","./src/components/InputPanel.tsx","./src/components/SummaryCards.tsx"],"version":"5.8.3"}
+{"root":["./src/app.tsx","./src/api.ts","./src/main.tsx","./src/types.ts","./src/verdict.ts","./src/components/clauseitem.tsx","./src/components/followupchat.tsx","./src/components/inputpanel.tsx","./src/components/processview.tsx","./src/components/techdetails.tsx","./src/components/verdictbanner.tsx"],"version":"5.8.3"}
