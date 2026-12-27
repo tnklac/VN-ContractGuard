@@ -9,6 +9,7 @@ from typing import Any
 from vn_contractguard.agents.specialists import LABEL_GUIDE
 from vn_contractguard.llm.base import BaseLLMProvider
 from vn_contractguard.llm.providers import HeuristicOfflineProvider
+from vn_contractguard.mcp_client import MCPClientWrapper
 from vn_contractguard.models import (
     ClauseFinding,
     ContractType,
@@ -69,10 +70,12 @@ class MultiAgentDebate:
         fast_llm: BaseLLMProvider,
         reasoning_llm: BaseLLMProvider,
         max_rounds: int = 2,
+        mcp_client: MCPClientWrapper | None = None,
     ) -> None:
         self.fast_llm = fast_llm
         self.reasoning_llm = reasoning_llm
         self.max_rounds = max_rounds
+        self.mcp_client = mcp_client
 
     def should_trigger(self, finding: ClauseFinding) -> bool:
         """Trigger debate selectively for non-SAFE findings or low-confidence findings."""
@@ -94,12 +97,9 @@ class MultiAgentDebate:
         if not self.should_trigger(finding):
             return finding, trace
 
+        is_offline = isinstance(self.reasoning_llm, HeuristicOfflineProvider)
         # The regex safe-list replaces Counsel's reasoning only when no real LLM is used
-        tricky_safe_reason = (
-            self._match_tricky_safe(finding.original_text)
-            if isinstance(self.reasoning_llm, HeuristicOfflineProvider)
-            else None
-        )
+        tricky_safe_reason = self._match_tricky_safe(finding.original_text) if is_offline else None
         law_context = "\n".join(c.prompt_text for c in evidence) or "Không có"
         rule_context = "\n".join(f"- {rv['citation_key']}: {rv['message']}" for rv in rule_violations) or "Không có"
         shared_context = (
@@ -161,13 +161,23 @@ class MultiAgentDebate:
             f"{LABEL_GUIDE}\n"
             "Hãy tổng hợp phán quyết cuối cùng dưới dạng JSON: "
             "violation_type (chỉ nhận ILLEGAL|UNFAVORABLE|SAFE), severity (chỉ nhận LOW|MEDIUM|HIGH), "
-            "confidence_score (0.0-1.0), judge_verdict, suggested_redline."
+            "confidence_score (0.0-1.0), judge_verdict (lý do, tối đa 80 từ, tiếng Việt dễ hiểu cho người "
+            "không rành luật, không dùng mã tiếng Anh như ILLEGAL), suggested_redline."
         )
+        law_catalog: dict[str, LegalCitation] = {}
         if rule_violations:
             judge_prompt += (
                 "\nCông cụ so sánh số liệu chính xác nhưng có thể đọc nhầm câu chữ của điều khoản. "
                 "Thêm khóa tool_error: nếu mọi vi phạm công cụ nêu đều do đọc nhầm, trích đúng cụm từ bị đọc nhầm "
                 "và giải thích; nếu còn ít nhất một vi phạm đúng, để chuỗi rỗng và giữ violation_type là ILLEGAL."
+            )
+        elif self.mcp_client and not is_offline:
+            law_catalog = await self._load_law_catalog(finding.original_text)
+            titles = "\n".join(f"{key}: {c.summary}" for key, c in law_catalog.items())
+            judge_prompt += (
+                "\nThêm khóa citations: mảng tối đa 2 mã điều luật mà điều khoản trực tiếp vi phạm, "
+                "chép đúng mã trong danh mục dưới đây; để mảng rỗng nếu không có điều nào áp dụng trực tiếp.\n"
+                f"Danh mục điều luật:\n{titles}"
             )
         judge_raw = await self.reasoning_llm.generate(
             prompt=judge_prompt,
@@ -179,6 +189,7 @@ class MultiAgentDebate:
         final_sev = finding.severity
         final_conf = finding.confidence_score
         final_redline = finding.suggested_redline
+        citations = finding.legal_citations or evidence[:2]
         judge_verdict = f"Giữ nguyên đánh giá {final_vt} sau tranh luận {rounds} vòng."
 
         tool_error = ""
@@ -188,7 +199,7 @@ class MultiAgentDebate:
                 parsed_judge.get("reason") or parsed_judge.get("judge_verdict") or judge_verdict
             )
             # Apply live reasoning_llm JSON fields when not running HeuristicOfflineProvider
-            if not isinstance(self.reasoning_llm, HeuristicOfflineProvider):
+            if not is_offline:
                 raw_vt = str(parsed_judge.get("violation_type", "")).upper()
                 if raw_vt in ("ILLEGAL", "UNFAVORABLE", "SAFE"):
                     final_vt = raw_vt
@@ -204,6 +215,11 @@ class MultiAgentDebate:
                 if raw_redline:
                     final_redline = raw_redline
                 tool_error = str(parsed_judge.get("tool_error") or "").strip()
+                chosen = parsed_judge.get("citations")
+                if law_catalog and isinstance(chosen, list):
+                    # Only articles that exist in the law store are accepted
+                    keys = [str(key).split(":")[0].strip() for key in chosen]
+                    citations = [law_catalog[key] for key in keys if key in law_catalog][:2]
 
         # Tricky SAFE overturn: when no hard deterministic rule violation exists and counsel spots statutory exception
         if not rule_violations and tricky_safe_reason is not None:
@@ -217,19 +233,25 @@ class MultiAgentDebate:
             # Judge may only overturn the rule tool by naming the phrase it misread
             judge_verdict = f"Bác cảnh báo của công cụ do đọc nhầm câu chữ: {tool_error}"
         elif rule_violations:
+            if is_offline or final_vt != "ILLEGAL":
+                judge_verdict = (
+                    f"Điều khoản trái quy định: {rule_violations[0].get('message')} "
+                    f"(Căn cứ {rule_violations[0].get('citation_key')})"
+                )
             final_vt = "ILLEGAL"
             final_sev = "HIGH"
             final_conf = max(final_conf, 0.95)
-            judge_verdict = f"Xác nhận ILLEGAL theo rule định lượng: {rule_violations[0].get('citation_key')}."
 
         # Citation Guardrail: every ILLEGAL finding MUST have >= 1 verified LegalCitation
-        citations = (finding.legal_citations or evidence[:2]) if final_vt == "ILLEGAL" else []
+        if final_vt != "ILLEGAL":
+            citations = []
         if final_vt == "ILLEGAL" and len(citations) == 0:
             final_vt = "UNFAVORABLE"
             final_sev = "MEDIUM"
             final_conf = min(final_conf, 0.72)
             judge_verdict = (
-                "Citation Guardrail: Hạ từ ILLEGAL xuống UNFAVORABLE do thiếu căn cứ điều luật xác thực."
+                "Hạ từ trái luật xuống bất lợi, vì kho luật không có điều nào áp dụng trực tiếp. "
+                f"Nhận định của Judge: {judge_verdict}"
             )
 
         updated = finding.model_copy(
@@ -263,6 +285,22 @@ class MultiAgentDebate:
             )
         )
         return updated, trace
+
+    async def _load_law_catalog(self, query: str) -> dict[str, LegalCitation]:
+        """Every article in the law store keyed by citation key, so the Judge cites from a closed list."""
+        assert self.mcp_client is not None
+        raw = await self.mcp_client.call_tool("search_law_db", {"query": query, "top_k": 200})
+        articles = [
+            LegalCitation(
+                law=item["law"],
+                law_short=item["law_short"],
+                article=item["article"],
+                summary=item["title"],
+                content=item["content"],
+            )
+            for item in raw["results"]
+        ]
+        return {c.citation_key: c for c in articles}
 
     @staticmethod
     def _match_tricky_safe(text: str) -> str | None:

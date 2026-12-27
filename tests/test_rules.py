@@ -107,3 +107,14 @@ def test_extract_and_check_clause_tricky_safe_cases() -> None:
         contract_type="labor_contract",
     )
     assert s4["is_compliant"] is True
+
+
+def test_messages_do_not_expose_internal_codes() -> None:
+    res = check_labor_rules(
+        probation_days=90,
+        job_level="college_plus",
+        termination_notice_days=5,
+        contract_term_type="12_to_36_months",
+    )
+    assert len(res["violations"]) == 2
+    assert not any("_" in v["message"] for v in res["violations"])
