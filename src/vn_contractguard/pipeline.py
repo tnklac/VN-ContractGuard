@@ -112,6 +112,7 @@ class ContractGuardPipeline:
                 user_role=user_role,
                 contract_type=contract_type,
                 rule_violations=specialist_out.rule_violations,
+                evidence=specialist_out.evidence,
             )
         return finding
 
