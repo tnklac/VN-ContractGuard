@@ -25,8 +25,8 @@ _LAW_SHORT_MAP: dict[str, str] = {
     "Luật Thương mại 2005": "LTM 2005",
     "Luật Doanh nghiệp 2020": "LDN 2020",
     "Nghị định 145/2020/NĐ-CP": "NĐ 145/2020/NĐ-CP",
-    "Nghị định 12/2022/NĐ-CP": "NĐ 12/2022/NĐ-CP",
-    "Nghị định 74/2024/NĐ-CP": "NĐ 74/2024/NĐ-CP",
+    "Nghị định 283/2026/NĐ-CP": "NĐ 283/2026/NĐ-CP",
+    "Nghị định 293/2025/NĐ-CP": "NĐ 293/2025/NĐ-CP",
 }
 
 
@@ -45,6 +45,7 @@ class LegalCitation(BaseModel):
     law: str
     article: str
     summary: str
+    content: str = ""
     score: float = 1.0
     law_short: str = ""
 
@@ -58,6 +59,11 @@ class LegalCitation(BaseModel):
     def citation_key(self) -> str:
         """Standard evaluation key formatted as '<law_short> - <article>'."""
         return f"{self.resolved_law_short} - {self.article}"
+
+    @property
+    def prompt_text(self) -> str:
+        """Citation with full statutory text, as shown to LLM agents."""
+        return f"- {self.citation_key} ({self.summary}): {self.content or self.summary}"
 
 
 class DebateSummary(BaseModel):

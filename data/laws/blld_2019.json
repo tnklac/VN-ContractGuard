@@ -114,6 +114,14 @@
   {
     "law": "Bộ luật Lao động 2019",
     "law_short": "BLLĐ 2019",
+    "article": "Điều 40",
+    "title": "Nghĩa vụ của người lao động khi đơn phương chấm dứt hợp đồng lao động trái pháp luật",
+    "content": "Người lao động đơn phương chấm dứt hợp đồng lao động trái pháp luật có nghĩa vụ: (1) Không được trợ cấp thôi việc; (2) Phải bồi thường cho người sử dụng lao động nửa tháng tiền lương theo hợp đồng lao động và một khoản tiền tương ứng với tiền lương theo hợp đồng lao động trong những ngày không báo trước; (3) Phải hoàn trả cho người sử dụng lao động chi phí đào tạo quy định tại Điều 62 của Bộ luật này.",
+    "keywords": ["đơn phương chấm dứt trái pháp luật", "nửa tháng tiền lương", "những ngày không báo trước", "bồi thường", "nghỉ ngang", "chi phí đào tạo"]
+  },
+  {
+    "law": "Bộ luật Lao động 2019",
+    "law_short": "BLLĐ 2019",
     "article": "Điều 45",
     "title": "Thông báo chấm dứt hợp đồng lao động",
     "content": "Người sử dụng lao động phải thông báo bằng văn bản cho người lao động về việc chấm dứt hợp đồng lao động khi hợp đồng lao động chấm dứt theo quy định của Bộ luật này, trừ trường hợp người lao động chết, bị kết án tù, bị sa thải hoặc một số trường hợp đặc biệt khác.",
