@@ -61,6 +61,28 @@ _TRICKY_SAFE_PATTERNS: tuple[tuple[str, str], ...] = (
 
 _BREVITY = " Trả lời tối đa 120 từ, văn xuôi, không dùng bảng hay tiêu đề."
 
+_EMPTY_TOOL_ERROR_SENTINELS = frozenset(
+    {
+        "",
+        "none",
+        "null",
+        "n/a",
+        "na",
+        "nil",
+        "false",
+        "không",
+        "khong",
+        "không có",
+        "khong co",
+        "không có lỗi",
+        "khong co loi",
+        "không có lỗi công cụ",
+        "khong co loi cong cu",
+        "công cụ đúng",
+        "cong cu dung",
+    }
+)
+
 
 class MultiAgentDebate:
     """Selective multi-agent debate to resolve edge cases and enforce Citation Guardrail."""
@@ -110,6 +132,13 @@ class MultiAgentDebate:
         rounds = 0
         advocate_view = ""
         counsel_view = ""
+        transcript_parts: list[str] = []
+
+        advocate_stance = (
+            "Hãy nêu lập luận ngắn gọn cảnh báo rủi ro pháp lý, nguy cơ điều khoản vô hiệu hoặc bị xử phạt hành chính cho doanh nghiệp."
+            if user_role == "employer"
+            else "Hãy nêu lập luận ngắn gọn từ góc độ Advocate để bảo vệ quyền lợi hợp pháp cho vai trò này."
+        )
 
         for r in range(1, self.max_rounds + 1):
             rounds = r
@@ -124,10 +153,7 @@ class MultiAgentDebate:
                     f"Phản biện của CorporateCounsel ở vòng trước: {counsel_view}\n"
                     "Hãy phản hồi trực tiếp phản biện này: điểm nào đúng, điểm nào sai và vì sao.\n"
                 )
-            advocate_prompt += (
-                "Hãy nêu lập luận ngắn gọn từ góc độ Advocate để bảo vệ quyền lợi hợp pháp cho vai trò này."
-                + _BREVITY
-            )
+            advocate_prompt += advocate_stance + _BREVITY
             advocate_view = await self.fast_llm.generate(
                 prompt=advocate_prompt,
                 system_prompt="Bạn là AdvocateAgent bảo vệ quyền lợi người dùng.",
@@ -138,26 +164,30 @@ class MultiAgentDebate:
                 f"{finding.original_text}\n"
                 f"{shared_context}"
                 f"Lập luận Advocate: {advocate_view}\n"
-                "Hãy kiểm tra xem có ngoại lệ hợp pháp nào không (VD: 180 ngày cho quản lý doanh nghiệp, "
-                "85% lương thử việc, 8% phạt LTM, báo trước 45 ngày, đào tạo có hóa đơn, NDA 12 tháng)."
+                "Hãy kiểm tra xem có ngoại lệ hợp pháp nào không (chức danh quản lý, loại hợp đồng dân sự/thương mại, "
+                "ngưỡng trần/sàn luật định, ngành nghề đặc thù, hoặc câu phủ định hành vi bị cấm)."
                 + _BREVITY
             )
             counsel_view = await self.fast_llm.generate(
                 prompt=counsel_prompt,
                 system_prompt="Bạn là CorporateCounselAgent kiểm tra ngoại lệ pháp lý và tránh báo động giả.",
             )
+            transcript_parts.append(
+                f"[Vòng {r}] AdvocateAgent: {advocate_view}\n"
+                f"[Vòng {r}] CorporateCounselAgent: {counsel_view}"
+            )
 
-            # Stop early if deterministic violation or clear tricky-safe match
-            if rule_violations or tricky_safe_reason:
+            # Stop early only in offline heuristic mode; live LLMs run full rebuttal rounds
+            if is_offline and (rule_violations or tricky_safe_reason):
                 break
 
+        debate_transcript = "\n".join(transcript_parts)
         judge_prompt = (
             f"Vai trò người dùng: {user_role}. Loại HĐ: {contract_type}.\n"
             f"Điều khoản ({finding.clause_id}): {finding.original_text}\n"
             f"{shared_context}"
             f"Đánh giá chuyên viên: {finding.violation_type} ({finding.severity})\n"
-            f"AdvocateAgent: {advocate_view}\n"
-            f"CorporateCounselAgent: {counsel_view}\n"
+            f"Biên bản tranh luận:\n{debate_transcript}\n"
             f"{LABEL_GUIDE}\n"
             "Hãy tổng hợp phán quyết cuối cùng dưới dạng JSON: "
             "violation_type (chỉ nhận ILLEGAL|UNFAVORABLE|SAFE), severity (chỉ nhận LOW|MEDIUM|HIGH), "
@@ -214,7 +244,10 @@ class MultiAgentDebate:
                 raw_redline = str(parsed_judge.get("suggested_redline", "")).strip()
                 if raw_redline:
                     final_redline = raw_redline
-                tool_error = str(parsed_judge.get("tool_error") or "").strip()
+                tool_error = self._normalize_tool_error(
+                    parsed_judge.get("tool_error"),
+                    finding.original_text,
+                )
                 chosen = parsed_judge.get("citations")
                 if law_catalog and isinstance(chosen, list):
                     # Only articles that exist in the law store are accepted
@@ -366,6 +399,29 @@ class MultiAgentDebate:
             if re.search(pattern, lower):
                 return explanation
         return None
+
+    @staticmethod
+    def _normalize_tool_error(raw: Any, clause_text: str) -> str:
+        """Accept tool_error only when it is non-sentinel and grounded in clause_text."""
+        text = str(raw or "").strip()
+        cleaned = re.sub(r"[\s.,;:!?\"'`\-]+", " ", text.lower()).strip()
+        if cleaned in _EMPTY_TOOL_ERROR_SENTINELS or len(cleaned) < 12:
+            return ""
+
+        clause_tokens = re.findall(r"[0-9a-zà-ỹ]+", clause_text.lower())
+        error_lower = text.lower()
+        # Require at least one concrete numeric token or 2-word phrase from the clause
+        numeric_tokens = [t for t in clause_tokens if any(ch.isdigit() for ch in t)]
+        if any(num in error_lower for num in numeric_tokens):
+            return text
+        bigrams = [
+            f"{clause_tokens[i]} {clause_tokens[i + 1]}"
+            for i in range(len(clause_tokens) - 1)
+            if len(clause_tokens[i]) >= 2 and len(clause_tokens[i + 1]) >= 2
+        ]
+        if any(bg in error_lower for bg in bigrams):
+            return text
+        return ""
 
     @staticmethod
     def _try_parse_json(raw: str) -> dict[str, Any] | None:
