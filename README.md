@@ -67,7 +67,7 @@ OPENAI_API_KEY=key_của_bạn
 OPENAI_BASE_URL=https://api.deepseek.com
 ```
 
-Tắt server rồi chạy lại bước 3. Trên web, giữ ô **LLM Provider** là **Mặc định (.env)**. Một hợp đồng 5 điều mất khoảng 1 đến 2 phút.
+Tắt server rồi chạy lại bước 3. Trên web, giữ ô **LLM Provider** là **Mặc định (.env)**. Hợp đồng 5 điều ngắn mất khoảng 1 đến 2 phút. Hợp đồng dài nhiều trang có thể mất 5 phút hoặc hơn với Gemini miễn phí, do giới hạn số lượt gọi mỗi phút.
 
 > Không đưa file `.env` lên GitHub và không gửi key vào nhóm chat. Git đã bỏ qua file này.
 
@@ -94,6 +94,12 @@ cd ..
 | Cổng 8000 đang bận | Đổi thành `--port 8001` và mở địa chỉ tương ứng |
 | AI báo lỗi model | Kiểm tra tên model trong `.env` khớp với `LLM_PROVIDER` |
 | Gemini rất chậm hoặc báo lỗi 429 | Hết lượt miễn phí tạm thời, chờ vài phút hoặc dùng chế độ offline |
+
+## Hợp đồng nào dùng được
+
+- File Word (`.docx`), PDF có chữ, `.txt`, `.md`, hoặc dán văn bản. Đọc được cả bảng và số thứ tự tự động của Word.
+- Nhận các kiểu tiêu đề `Điều 1`, `I.`, `1.`, `1/` và mục con `1.1`, `1.1.1`. Điều dài được tách theo mục con.
+- **Chưa hỗ trợ:** PDF scan hoặc ảnh chụp, file `.doc` cũ, hợp đồng chỉ có tiếng Anh. Hợp đồng không đánh số vẫn chạy nhưng chỉ được chia theo độ dài.
 
 ## Hệ thống hoạt động thế nào
 

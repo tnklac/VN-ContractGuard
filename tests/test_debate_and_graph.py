@@ -10,6 +10,7 @@ from vn_contractguard.config import Settings
 from vn_contractguard.llm.base import BaseLLMProvider
 from vn_contractguard.mcp_client import MCPClientWrapper
 from vn_contractguard.models import ClauseFinding
+from vn_contractguard.pipeline import ContractGuardPipeline
 
 
 @pytest.mark.asyncio
@@ -102,3 +103,14 @@ async def test_langgraph_full_run(
     assert len(report.reasoning_trace) >= 3
     assert report.metrics.mcp_calls_total >= 1
     assert 0 <= report.safety_score <= 100
+
+
+async def test_score_deducts_once_per_article(offline_settings) -> None:
+    bad = "Công ty giữ bản chính bằng đại học của người lao động."
+    filler = "Người lao động thực hiện đúng quy định chung của công ty. " * 10
+    text = f"Điều 1: Quy định\n1.1 Hồ sơ\n{bad}\n{filler}\n1.2 Giấy tờ\n{bad}\n{filler}"
+    async with ContractGuardPipeline(settings=offline_settings) as pipeline:
+        report = await pipeline.audit_text(text, contract_type="labor_contract")
+    assert report.illegal_count == 2
+    missing = min(len(report.missing_mandatory_clauses), 3) * 3
+    assert report.safety_score == 100 - 25 - missing
