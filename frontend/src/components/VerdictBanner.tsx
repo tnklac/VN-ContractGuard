@@ -32,14 +32,14 @@ export function VerdictBanner({ report }: { report: AuditReport }) {
     <section className="px-4 py-12 sm:px-6 lg:py-16">
       <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div>
-          <h1 className="text-4xl leading-[1.15] sm:text-5xl lg:text-6xl">
+          <h2 className="text-4xl leading-[1.15] sm:text-5xl lg:text-6xl">
             {lead} <span className={`block ${VERDICTS[worst].text}`}>{highlight}</span>
-          </h1>
+          </h2>
           <p className="mt-5 max-w-xl text-xl text-mute">{note}</p>
         </div>
 
         <div className="card p-7 shadow-[0_20px_60px_rgb(0_0_0/0.08)]">
-          <h2 className="font-sans text-xl font-bold">Điểm an toàn</h2>
+          <h3 className="text-xl">Điểm an toàn</h3>
           <div className="relative mx-auto my-4 h-40 w-40">
             <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90" aria-hidden="true">
               <circle cx="50" cy="50" r="43" fill="none" strokeWidth="9" className="stroke-line" />

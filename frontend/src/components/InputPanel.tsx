@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ChevronDown, FileText, FileUp, Loader2, X } from "lucide-react";
 import type {
   ContractType,
@@ -44,14 +44,6 @@ export function InputPanel({
   const [mode, setMode] = useState<PipelineMode>("full");
   const [provider, setProvider] = useState<ProviderChoice>("default");
   const [dragActive, setDragActive] = useState(false);
-  const [elapsed, setElapsed] = useState(0);
-
-  useEffect(() => {
-    if (!loading) return;
-    setElapsed(0);
-    const timer = setInterval(() => setElapsed((s) => s + 1), 1000);
-    return () => clearInterval(timer);
-  }, [loading]);
 
   const handleLoadSample = (sample: SampleContract) => {
     setInputMode("text");
@@ -272,15 +264,6 @@ export function InputPanel({
           {loading && <Loader2 aria-hidden="true" className="h-5 w-5 animate-spin" />}
           {loading ? "Đang kiểm tra..." : "Kiểm tra hợp đồng"}
         </button>
-
-        {loading && (
-          <p className="rounded-2xl bg-sand px-5 py-4">
-            <span role="status">
-              Hệ thống đang tra luật và tranh luận từng điều, có thể mất 1 đến 2 phút.
-            </span>{" "}
-            Đã chạy {elapsed} giây.
-          </p>
-        )}
       </form>
     </div>
   );

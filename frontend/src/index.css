@@ -26,6 +26,9 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     @apply bg-paper font-sans text-[1.0625rem] leading-relaxed text-ink;
   }
@@ -71,5 +74,6 @@
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+    scroll-behavior: auto !important;
   }
 }

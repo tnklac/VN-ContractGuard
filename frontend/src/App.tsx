@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Download, FilePlus2, OctagonAlert, Scale } from "lucide-react";
 import {
   auditContractFile,
@@ -11,6 +11,7 @@ import {
 import { ClauseItem } from "./components/ClauseItem";
 import { FollowUpChat } from "./components/FollowUpChat";
 import { InputPanel } from "./components/InputPanel";
+import { LoadingPanel } from "./components/LoadingPanel";
 import { TechDetails } from "./components/TechDetails";
 import { VerdictBanner } from "./components/VerdictBanner";
 import type {
@@ -29,16 +30,22 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
   const [chatTurns, setChatTurns] = useState<ChatTurn[]>([]);
   const [chatLoading, setChatLoading] = useState(false);
+  const [formKey, setFormKey] = useState(0);
+  const resultRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     fetchHealth().then(setHealth).catch(() => {});
     fetchSampleContracts().then(setSamples).catch(() => {});
   }, []);
 
+  // Results live below the form on the same page, so bring them into view.
+  useEffect(() => {
+    if (loading || auditData || error) resultRef.current?.scrollIntoView();
+  }, [loading, auditData, error]);
+
   const handleAuditSuccess = (res: AuditResponse) => {
     setAuditData(res);
     setChatTurns([]);
-    window.scrollTo(0, 0);
   };
 
   const handleSubmitText = async (
@@ -46,6 +53,7 @@ export default function App() {
   ) => {
     setLoading(true);
     setError(null);
+    setAuditData(null);
     try {
       const res = await auditContractText(params);
       handleAuditSuccess(res);
@@ -61,6 +69,7 @@ export default function App() {
   ) => {
     setLoading(true);
     setError(null);
+    setAuditData(null);
     try {
       const res = await auditContractFile(params);
       handleAuditSuccess(res);
@@ -99,7 +108,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen">
-      <header className="border-b border-line bg-paper px-4 sm:px-6">
+      <header className="z-10 border-b border-line bg-paper px-4 sm:sticky sm:top-0 sm:px-6">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 py-4">
           <div className="flex items-center gap-3 text-xl font-bold">
             <span className="grid h-10 w-10 place-items-center rounded-full bg-leaf text-white">
@@ -121,6 +130,8 @@ export default function App() {
                 onClick={() => {
                   setAuditData(null);
                   setError(null);
+                  setFormKey((k) => k + 1);
+                  window.scrollTo(0, 0);
                 }}
                 className="btn btn-primary"
               >
@@ -133,76 +144,81 @@ export default function App() {
       </header>
 
       <main>
-        {error && (
-          <div className="px-4 pt-6 sm:px-6">
-            <div
-              role="alert"
-              className="mx-auto flex max-w-6xl items-center gap-3 rounded-2xl bg-bad-soft px-5 py-4 text-bad"
-            >
-              <OctagonAlert aria-hidden="true" className="h-6 w-6 shrink-0" />
-              {error}
-            </div>
-          </div>
-        )}
+        <InputPanel
+          key={formKey}
+          samples={samples}
+          loading={loading}
+          health={health}
+          onSubmitText={handleSubmitText}
+          onSubmitFile={handleSubmitFile}
+        />
 
-        {!auditData || !report ? (
-          <InputPanel
-            samples={samples}
-            loading={loading}
-            health={health}
-            onSubmitText={handleSubmitText}
-            onSubmitFile={handleSubmitFile}
-          />
-        ) : (
-          <div key={auditData.session_id}>
-            <VerdictBanner report={report} />
-
-            <div className="bg-sand px-4 py-14 sm:px-6">
-              <div className="mx-auto max-w-6xl space-y-12">
-                {groups.map(({ type, findings }, groupIdx) => {
-                  const { icon: Icon, group, text } = VERDICTS[type];
-                  return (
-                    <section key={type} className="space-y-4">
-                      <h2 className={`flex items-center gap-3 text-3xl ${text}`}>
-                        <Icon aria-hidden="true" className="h-7 w-7 shrink-0" />
-                        {group} ({findings.length})
-                      </h2>
-                      {findings.map((f, idx) => (
-                        <ClauseItem
-                          key={f.clause_id}
-                          finding={f}
-                          trace={report.reasoning_trace.filter((ev) =>
-                            ev.detail.startsWith(`[${f.clause_id}]`)
-                          )}
-                          defaultOpen={groupIdx === 0 && idx === 0 && type !== "SAFE"}
-                        />
-                      ))}
-                    </section>
-                  );
-                })}
-
-                {report.missing_mandatory_clauses.length > 0 && (
-                  <section className="card rounded-tl-[3.75rem] rounded-br-[3.75rem] px-8 py-9 sm:px-12">
-                    <h2 className="mb-3 text-2xl">Hợp đồng còn thiếu nội dung bắt buộc</h2>
-                    <ul className="list-disc space-y-1 pl-6">
-                      {report.missing_mandatory_clauses.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </section>
-                )}
-              </div>
-            </div>
-
-            <FollowUpChat turns={chatTurns} loading={chatLoading} onSend={handleSendFollowUp} />
-
+        <div ref={resultRef} className="border-t border-line empty:hidden sm:scroll-mt-18">
+          {error && (
             <div className="px-4 py-10 sm:px-6">
-              <div className="mx-auto max-w-6xl">
-                <TechDetails data={auditData} />
+              <div
+                role="alert"
+                className="mx-auto flex max-w-6xl items-center gap-3 rounded-2xl bg-bad-soft px-5 py-4 text-bad"
+              >
+                <OctagonAlert aria-hidden="true" className="h-6 w-6 shrink-0" />
+                {error}
               </div>
             </div>
-          </div>
-        )}
+          )}
+
+          {loading && <LoadingPanel />}
+
+          {auditData && report && (
+            <div key={auditData.session_id}>
+              <VerdictBanner report={report} />
+
+              <div className="bg-sand px-4 py-14 sm:px-6">
+                <div className="mx-auto max-w-6xl space-y-12">
+                  {groups.map(({ type, findings }, groupIdx) => {
+                    const { icon: Icon, group, text } = VERDICTS[type];
+                    return (
+                      <section key={type} className="space-y-4">
+                        <h2 className={`flex items-center gap-3 text-3xl ${text}`}>
+                          <Icon aria-hidden="true" className="h-7 w-7 shrink-0" />
+                          {group} ({findings.length})
+                        </h2>
+                        {findings.map((f, idx) => (
+                          <ClauseItem
+                            key={f.clause_id}
+                            finding={f}
+                            trace={report.reasoning_trace.filter((ev) =>
+                              ev.detail.startsWith(`[${f.clause_id}]`)
+                            )}
+                            defaultOpen={groupIdx === 0 && idx === 0 && type !== "SAFE"}
+                          />
+                        ))}
+                      </section>
+                    );
+                  })}
+
+                  {report.missing_mandatory_clauses.length > 0 && (
+                    <section className="card rounded-tl-[3.75rem] rounded-br-[3.75rem] px-8 py-9 sm:px-12">
+                      <h2 className="mb-3 text-2xl">Hợp đồng còn thiếu nội dung bắt buộc</h2>
+                      <ul className="list-disc space-y-1 pl-6">
+                        {report.missing_mandatory_clauses.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
+                </div>
+              </div>
+
+              <FollowUpChat turns={chatTurns} loading={chatLoading} onSend={handleSendFollowUp} />
+
+              <div className="px-4 py-10 sm:px-6">
+                <div className="mx-auto max-w-6xl">
+                  <TechDetails data={auditData} />
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
       </main>
     </div>
   );
