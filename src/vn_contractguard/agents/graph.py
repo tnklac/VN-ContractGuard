@@ -74,6 +74,7 @@ class ContractAuditGraph:
             fast_llm=self.fast_llm,
             reasoning_llm=self.reasoning_llm,
             max_rounds=self.settings.max_debate_rounds,
+            mcp_client=self.mcp_client,
         )
         self.pii_masker = PIIMasker()
         self._graph = self._build_graph()

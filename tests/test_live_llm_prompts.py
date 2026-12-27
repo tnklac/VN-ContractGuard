@@ -151,6 +151,53 @@ async def test_judge_overturns_rule_tool_only_with_stated_misread() -> None:
     assert "01 ngày phép" in overturned.debate_summary.judge_verdict
 
 
+@pytest.mark.asyncio
+async def test_judge_explanation_is_kept_when_it_confirms_the_rule_tool() -> None:
+    violations = [{"citation_key": "BLLĐ 2019 - Điều 25", "message": "Thử việc 90 ngày vượt mức tối đa 60 ngày."}]
+    finding = _finding("Thử việc 90 ngày.", "ILLEGAL").model_copy(update={"legal_citations": [ART_25]})
+    judge = FakeLLM("ILLEGAL")
+    judge.verdict["judge_verdict"] = "Thông lệ thị trường không thay được giới hạn 60 ngày."
+    updated, _ = await MultiAgentDebate(FakeLLM("SAFE"), judge).run(
+        finding, "employee", "labor_contract", violations, [ART_25]
+    )
+    assert updated.debate_summary.judge_verdict == judge.verdict["judge_verdict"]
+
+    # A verdict that contradicts the final label must not be shown as the reason for it
+    judge.verdict.update(violation_type="SAFE", judge_verdict="Điều khoản ổn.")
+    updated, _ = await MultiAgentDebate(FakeLLM("SAFE"), judge).run(
+        finding, "employee", "labor_contract", violations, [ART_25]
+    )
+    assert updated.violation_type == "ILLEGAL"
+    assert violations[0]["message"] in updated.debate_summary.judge_verdict
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("chosen", "label", "keys"),
+    [
+        (["BLLĐ 2019 - Điều 127"], "ILLEGAL", ["BLLĐ 2019 - Điều 127"]),  # not among retrieved evidence
+        (["BLLĐ 2019 - Điều 999"], "UNFAVORABLE", []),  # invented article
+        ([], "UNFAVORABLE", []),
+    ],
+)
+async def test_judge_picks_citations_from_the_law_store_only(
+    chosen: list[str], label: str, keys: list[str]
+) -> None:
+    judge = FakeLLM("ILLEGAL")
+    judge.verdict["citations"] = chosen
+    updated, _ = await MultiAgentDebate(
+        FakeLLM("SAFE"), judge, mcp_client=MCPClientWrapper("in_process")
+    ).run(
+        _finding("Đi muộn bị trừ lương.", "ILLEGAL").model_copy(update={"legal_citations": [ART_25]}),
+        "employee",
+        "labor_contract",
+        evidence=[ART_25],
+    )
+    assert "BLLĐ 2019 - Điều 127" in judge.calls[0][1]
+    assert updated.violation_type == label
+    assert [c.citation_key for c in updated.legal_citations] == keys
+
+
 def test_law_store_covers_every_expected_citation() -> None:
     laws = [
         item
