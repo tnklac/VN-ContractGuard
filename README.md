@@ -119,6 +119,7 @@ Chi tiết thiết kế nằm trong [SPECS.md](SPECS.md), mô tả bài toán tr
 src/vn_contractguard/   agents/ (chuyên viên, debate), rag/, mcp_server/, llm/, api.py, cli.py
 frontend/               giao diện React + Vite + Tailwind
 data/laws/              kho luật
+docs/                   tài liệu đề tài (problem.md, SPECS.md, REVIEW.md, slide)
 eval/                   bộ 200 câu và script đánh giá
 tests/                  test tự động
 ```
@@ -149,10 +150,14 @@ uv run vn-contractguard mcp-info
 uv run python -m vn_contractguard.mcp_server.server   # chạy MCP server qua stdio
 ```
 
-**Đánh giá 4 chế độ** (`zero_shot`, `simple_rag`, `agentic_rag`, `full`) trên 200 câu:
+**Đánh giá 4 chế độ** (`zero_shot`, `simple_rag`, `agentic_rag`, `full`) với LLM thật (`gemini`, `openai`, hoặc `ollama`):
 
 ```bash
-uv run python eval/run_eval.py --provider heuristic
+# Chạy thử 20 câu phân tầng trước để kiểm tra chi phí & tốc độ
+uv run python eval/run_eval.py --provider openai --limit 20 --output-suffix _thu
+
+# Hoặc chạy với Gemini (có delay tránh giới hạn RPM gói miễn phí)
+uv run python eval/run_eval.py --provider gemini --limit 20 --concurrency 1 --delay 2.5 --output-suffix _gemini20
 ```
 
-Lệnh trên chạy offline, miễn phí và ghi đè kết quả trong `eval/results/`. Chạy với AI thật (`--provider openai`) sẽ **tốn tiền**, nên thử trước với `--limit 20 --output-suffix _thu`.
+Kết quả được lưu trong `eval/results/`. Chạy toàn bộ 200 câu với API trả phí sẽ tốn token, nên kiểm tra trước với `--limit 20`.

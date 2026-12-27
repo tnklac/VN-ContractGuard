@@ -1,7 +1,7 @@
 export type UserRole = "employee" | "freelancer" | "employer";
 export type ContractType = "auto" | "labor_contract" | "service_contract";
 export type PipelineMode = "full" | "agentic_rag" | "simple_rag" | "zero_shot";
-export type ProviderChoice = "default" | "heuristic" | "gemini" | "openai" | "ollama";
+export type ProviderChoice = "default" | "gemini" | "openai" | "ollama";
 export type Severity = "LOW" | "MEDIUM" | "HIGH";
 export type ViolationType = "ILLEGAL" | "UNFAVORABLE" | "SAFE";
 export type RAGStrategy = "NO_RETRIEVAL" | "SIMPLE_RAG" | "AGENTIC_RAG";

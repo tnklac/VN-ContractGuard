@@ -88,7 +88,7 @@ class AuditTextRequest(BaseModel):
     user_role: UserRole = "employee"
     contract_type: ContractType = "auto"
     mode: PipelineMode = "full"
-    provider: Literal["default", "heuristic", "gemini", "openai", "ollama"] = "default"
+    provider: Literal["default", "gemini", "openai", "ollama"] = "default"
 
 
 class AuditResponse(BaseModel):
@@ -247,7 +247,7 @@ async def audit_file(
     contract_type: Annotated[ContractType, Form()] = "auto",
     mode: Annotated[PipelineMode, Form()] = "full",
     provider: Annotated[
-        Literal["default", "heuristic", "gemini", "openai", "ollama"],
+        Literal["default", "gemini", "openai", "ollama"],
         Form(),
     ] = "default",
 ) -> AuditResponse:

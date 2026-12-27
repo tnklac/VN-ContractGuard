@@ -2,14 +2,16 @@
 
 from __future__ import annotations
 
-import pytest
 from fastapi.testclient import TestClient
 
 from vn_contractguard.api import app
+from vn_contractguard.llm.base import BaseLLMProvider
 
 
-def test_api_health_and_samples(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("LLM_PROVIDER", "heuristic")
+def test_api_health_and_samples(
+    stub_llm_providers: tuple[BaseLLMProvider, BaseLLMProvider],
+) -> None:
+    _ = stub_llm_providers
     client = TestClient(app)
 
     res = client.get("/api/health")
@@ -28,9 +30,9 @@ def test_api_health_and_samples(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_api_audit_text_followup_and_export(
     sample_labor_contract_text: str,
-    monkeypatch: pytest.MonkeyPatch,
+    stub_llm_providers: tuple[BaseLLMProvider, BaseLLMProvider],
 ) -> None:
-    monkeypatch.setenv("LLM_PROVIDER", "heuristic")
+    _ = stub_llm_providers
     client = TestClient(app)
 
     audit_res = client.post(
@@ -40,7 +42,7 @@ def test_api_audit_text_followup_and_export(
             "user_role": "employee",
             "contract_type": "auto",
             "mode": "full",
-            "provider": "heuristic",
+            "provider": "default",
         },
     )
     assert audit_res.status_code == 200
@@ -70,22 +72,22 @@ def test_api_audit_text_followup_and_export(
 
 def test_api_audit_file_upload_and_reject_bad_ext(
     sample_labor_contract_text: str,
-    monkeypatch: pytest.MonkeyPatch,
+    stub_llm_providers: tuple[BaseLLMProvider, BaseLLMProvider],
 ) -> None:
-    monkeypatch.setenv("LLM_PROVIDER", "heuristic")
+    _ = stub_llm_providers
     client = TestClient(app)
 
     bad_res = client.post(
         "/api/audit/file",
         files={"file": ("evil.exe", b"binary", "application/octet-stream")},
-        data={"user_role": "employee", "contract_type": "auto", "mode": "full", "provider": "heuristic"},
+        data={"user_role": "employee", "contract_type": "auto", "mode": "full", "provider": "default"},
     )
     assert bad_res.status_code == 400
 
     ok_res = client.post(
         "/api/audit/file",
         files={"file": ("hop_dong.txt", sample_labor_contract_text.encode("utf-8"), "text/plain")},
-        data={"user_role": "employee", "contract_type": "auto", "mode": "full", "provider": "heuristic"},
+        data={"user_role": "employee", "contract_type": "auto", "mode": "full", "provider": "default"},
     )
     assert ok_res.status_code == 200
     assert ok_res.json()["filename"] == "hop_dong.txt"

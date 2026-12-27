@@ -1,9 +1,8 @@
-"""LLM provider implementations (Gemini, OpenAI-compatible, Ollama, HeuristicOffline)."""
+"""LLM provider implementations (Gemini, OpenAI-compatible, Ollama)."""
 
 from __future__ import annotations
 
 import asyncio
-import json
 import re
 from typing import Any
 
@@ -215,113 +214,3 @@ class OllamaProvider(BaseLLMProvider):
             data = resp.json()
 
         return data.get("message", {}).get("content", "")
-
-
-class HeuristicOfflineProvider(BaseLLMProvider):
-    """Deterministic offline provider for zero-API-key execution, testing, and 200-sample eval."""
-
-    def __init__(self, model_name: str = "heuristic-offline-v1") -> None:
-        self.model_name = model_name
-
-    async def generate(
-        self,
-        prompt: str,
-        system_prompt: str = "",
-        json_mode: bool = False,
-    ) -> str:
-        combined = f"{system_prompt}\n{prompt}".lower()
-
-        if "rewrite" in combined or "viết lại truy vấn" in combined:
-            return self._rewrite_query(prompt)
-
-        if json_mode or "json" in combined:
-            return json.dumps(self._analyze_json(prompt, combined), ensure_ascii=False)
-
-        return self._generate_text_response(prompt, combined)
-
-    @staticmethod
-    def _rewrite_query(prompt: str) -> str:
-        lower = prompt.lower()
-        expansions: list[str] = []
-        mapping = {
-            "nghỉ ngang": "đơn phương chấm dứt hợp đồng lao động báo trước Điều 35",
-            "bắt đền": "bồi thường chi phí đào tạo đơn phương chấm dứt Điều 62 Điều 35",
-            "giữ bằng": "giữ bản chính giấy tờ tùy thân văn bằng chứng chỉ Điều 17",
-            "giữ cccd": "giữ bản chính giấy tờ tùy thân CMND CCCD Điều 17",
-            "đặt cọc": "biện pháp bảo đảm bằng tiền đặt cọc hợp đồng lao động Điều 17",
-            "trừ lương": "phạt tiền cắt lương xử lý kỷ luật lao động Điều 127",
-            "phạt tiền": "cấm phạt tiền cắt lương kỷ luật lao động Điều 127",
-            "lương thử việc": "tiền lương thử việc ít nhất 85% mức lương chính thức Điều 26",
-            "thử việc": "thời gian thử việc 180 ngày 60 ngày 30 ngày Điều 25",
-            "tăng ca": "làm thêm giờ tối đa 4 giờ ngày 40 giờ tháng 200 giờ năm Điều 107",
-            "bảo hiểm": "tham gia bảo hiểm xã hội bắt buộc Điều 168",
-            "thai sản": "bảo vệ thai sản mang thai nuôi con dưới 12 tháng Điều 137 Điều 37",
-            "phạt hợp đồng": "mức phạt vi phạm hợp đồng thương mại tối đa 8% Điều 301",
-        }
-        for key, expanded in mapping.items():
-            if key in lower:
-                expansions.append(expanded)
-        if expansions:
-            return " ".join(expansions)
-        return re.sub(r"\s+", " ", prompt).strip()[:200]
-
-    @staticmethod
-    def _analyze_json(prompt: str, combined: str) -> dict[str, Any]:
-        # Scan the clause only: statutory text after this marker also contains signal phrases
-        combined = combined.split("căn cứ pháp lý")[0]
-        violation_type = "SAFE"
-        severity = "LOW"
-        confidence = 0.85
-        reason = "Điều khoản phù hợp thông lệ và quy định pháp luật hiện hành."
-        redline = "Giữ nguyên nội dung điều khoản."
-
-        illegal_signals = (
-            "giữ bản chính",
-            "giữ bằng",
-            "đặt cọc",
-            "phạt tiền",
-            "cắt lương",
-            "không đóng bảo hiểm",
-            "không tham gia bhxh",
-            "mang thai",
-        )
-        unfavorable_signals = (
-            "không giới hạn",
-            "vĩnh viễn",
-            "90 ngày",
-            "120 ngày",
-            "tự động gia hạn",
-            "ngoài giờ làm việc",
-            "không cạnh tranh",
-            "miễn trừ toàn bộ trách nhiệm",
-        )
-
-        if any(sig in combined for sig in illegal_signals):
-            violation_type = "ILLEGAL"
-            severity = "HIGH"
-            confidence = 0.9
-            reason = "Phát hiện dấu hiệu vi phạm điều cấm của Bộ luật Lao động 2019."
-            redline = "Điều chỉnh điều khoản tuân thủ đúng quy định bắt buộc của BLLĐ 2019."
-        elif any(sig in combined for sig in unfavorable_signals):
-            violation_type = "UNFAVORABLE"
-            severity = "MEDIUM"
-            confidence = 0.82
-            reason = "Điều khoản hợp pháp nhưng có yếu tố bất lợi thương mại cho một bên."
-            redline = "Giới hạn phạm vi, thời hạn hoặc cân bằng quyền và nghĩa vụ hai bên."
-
-        return {
-            "violation_type": violation_type,
-            "severity": severity,
-            "confidence_score": confidence,
-            "reason": reason,
-            "suggested_redline": redline,
-        }
-
-    @staticmethod
-    def _generate_text_response(prompt: str, combined: str) -> str:
-        role = combined.split("\n", 1)[0]
-        if "advocate" in role:
-            return "Cần bảo vệ quyền lợi hợp pháp và tránh các điều khoản bất lợi hoặc trái luật."
-        if "counsel" in role:
-            return "Cần đối chiếu ngoại lệ pháp lý (quản lý doanh nghiệp, thỏa thuận dân sự, ngưỡng 8% LTM) trước khi kết luận."
-        return "Đã hoàn tất phân tích điều khoản dựa trên căn cứ pháp lý được truy xuất."
