@@ -165,13 +165,14 @@ class MultiAgentDebate:
             "không rành luật, không dùng mã tiếng Anh như ILLEGAL), suggested_redline."
         )
         law_catalog: dict[str, LegalCitation] = {}
+        require_selection = not is_offline and self.mcp_client is not None and not rule_violations
         if rule_violations:
             judge_prompt += (
                 "\nCông cụ so sánh số liệu chính xác nhưng có thể đọc nhầm câu chữ của điều khoản. "
                 "Thêm khóa tool_error: nếu mọi vi phạm công cụ nêu đều do đọc nhầm, trích đúng cụm từ bị đọc nhầm "
                 "và giải thích; nếu còn ít nhất một vi phạm đúng, để chuỗi rỗng và giữ violation_type là ILLEGAL."
             )
-        elif self.mcp_client and not is_offline:
+        elif require_selection:
             law_catalog = await self._load_law_catalog(finding.original_text)
             titles = "\n".join(f"{key}: {c.summary}" for key, c in law_catalog.items())
             judge_prompt += (
@@ -189,11 +190,13 @@ class MultiAgentDebate:
         final_sev = finding.severity
         final_conf = finding.confidence_score
         final_redline = finding.suggested_redline
-        citations = finding.legal_citations or evidence[:2]
+        # Retrieved evidence is context, not an explicit selection by the Judge.
+        citations = [] if require_selection else (finding.legal_citations or evidence[:2])
         judge_verdict = f"Giữ nguyên đánh giá {final_vt} sau tranh luận {rounds} vòng."
 
         tool_error = ""
         parsed_judge = self._try_parse_json(judge_raw)
+        chosen = (parsed_judge or {}).get("citations")
         if parsed_judge:
             judge_verdict = str(
                 parsed_judge.get("reason") or parsed_judge.get("judge_verdict") or judge_verdict
@@ -215,11 +218,12 @@ class MultiAgentDebate:
                 if raw_redline:
                     final_redline = raw_redline
                 tool_error = str(parsed_judge.get("tool_error") or "").strip()
-                chosen = parsed_judge.get("citations")
-                if law_catalog and isinstance(chosen, list):
-                    # Only articles that exist in the law store are accepted
-                    keys = [str(key).split(":")[0].strip() for key in chosen]
-                    citations = [law_catalog[key] for key in keys if key in law_catalog][:2]
+
+        if require_selection and isinstance(chosen, list):
+            keys = dict.fromkeys(
+                key.partition(":")[0].strip() for key in chosen if isinstance(key, str)
+            )
+            citations = [law_catalog[key] for key in keys if key in law_catalog][:2]
 
         # Tricky SAFE overturn: when no hard deterministic rule violation exists and counsel spots statutory exception
         if not rule_violations and tricky_safe_reason is not None:
@@ -249,10 +253,13 @@ class MultiAgentDebate:
             final_vt = "UNFAVORABLE"
             final_sev = "MEDIUM"
             final_conf = min(final_conf, 0.72)
-            judge_verdict = (
-                "Hạ từ trái luật xuống bất lợi, vì kho luật không có điều nào áp dụng trực tiếp. "
-                f"Nhận định của Judge: {judge_verdict}"
-            )
+            if require_selection and not law_catalog:
+                reason = "Danh mục điều luật không khả dụng."
+            elif require_selection and not isinstance(chosen, list):
+                reason = "Phản hồi thiếu danh sách trích dẫn hoặc sai định dạng."
+            else:
+                reason = "Chưa xác minh được căn cứ cho kết luận trái luật."
+            judge_verdict = f"{reason} Tạm xếp vào nhóm bất lợi và cần kiểm tra lại."
 
         updated = finding.model_copy(
             update={
@@ -290,6 +297,9 @@ class MultiAgentDebate:
         """Every article in the law store keyed by citation key, so the Judge cites from a closed list."""
         assert self.mcp_client is not None
         raw = await self.mcp_client.call_tool("search_law_db", {"query": query, "top_k": 200})
+        if not isinstance(raw, dict) or raw.get("error") or not isinstance(raw.get("results"), list):
+            return {}
+        required = ("law", "law_short", "article", "title", "content")
         articles = [
             LegalCitation(
                 law=item["law"],
@@ -299,6 +309,8 @@ class MultiAgentDebate:
                 content=item["content"],
             )
             for item in raw["results"]
+            if isinstance(item, dict)
+            and all(isinstance(item.get(k), str) and item[k].strip() for k in required)
         ]
         return {c.citation_key: c for c in articles}
 

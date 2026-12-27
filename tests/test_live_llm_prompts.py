@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from unittest.mock import AsyncMock
 
 import pytest
 
@@ -178,6 +179,7 @@ async def test_judge_explanation_is_kept_when_it_confirms_the_rule_tool() -> Non
         (["BLLĐ 2019 - Điều 127"], "ILLEGAL", ["BLLĐ 2019 - Điều 127"]),  # not among retrieved evidence
         (["BLLĐ 2019 - Điều 999"], "UNFAVORABLE", []),  # invented article
         ([], "UNFAVORABLE", []),
+        ([ART_25.citation_key] * 2, "ILLEGAL", [ART_25.citation_key]),
     ],
 )
 async def test_judge_picks_citations_from_the_law_store_only(
@@ -196,6 +198,101 @@ async def test_judge_picks_citations_from_the_law_store_only(
     assert "BLLĐ 2019 - Điều 127" in judge.calls[0][1]
     assert updated.violation_type == label
     assert [c.citation_key for c in updated.legal_citations] == keys
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "response",
+    [
+        '{"violation_type": "ILLEGAL"}',
+        '{"violation_type": "ILLEGAL", "citations": null}',
+        '{"violation_type": "ILLEGAL", "citations": "BLLĐ 2019 - Điều 25"}',
+        '{"violation_type": "ILLEGAL", "citations": {"article": "Điều 25"}}',
+        "bad json",
+    ],
+)
+async def test_judge_cannot_inherit_unselected_citations(response: str) -> None:
+    judge = FakeLLM("ILLEGAL")
+    judge.generate = AsyncMock(return_value=response)
+    finding = _finding("Thử việc theo thỏa thuận.", "ILLEGAL")
+    finding.legal_citations = [ART_25]
+    updated, _ = await MultiAgentDebate(
+        FakeLLM("SAFE"), judge, mcp_client=MCPClientWrapper("in_process")
+    ).run(finding, "employee", "labor_contract", evidence=[ART_25])
+
+    assert updated.violation_type == "UNFAVORABLE"
+    assert updated.severity == "MEDIUM"
+    assert updated.confidence_score <= 0.72
+    assert updated.legal_citations == []
+    assert "sai định dạng" in updated.debate_summary.judge_verdict
+
+
+@pytest.mark.asyncio
+async def test_missing_citations_cannot_promote_web_search_result() -> None:
+    web = LegalCitation(
+        law="Web Update", article="Thông tin trực tuyến", summary="Kết quả tìm kiếm", score=0.01
+    )
+    updated, _ = await MultiAgentDebate(
+        FakeLLM("SAFE"), FakeLLM("ILLEGAL"), mcp_client=MCPClientWrapper("in_process")
+    ).run(
+        _finding("Đi muộn bị trừ lương.", "UNFAVORABLE"),
+        "employee",
+        "labor_contract",
+        evidence=[web],
+    )
+    assert updated.violation_type == "UNFAVORABLE"
+    assert updated.legal_citations == []
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "catalog",
+    [{"results": []}, {"error": "offline"}, {"results": None}, {"results": [{}]}],
+)
+async def test_unavailable_catalog_cannot_promote_rag_evidence(catalog: dict) -> None:
+    client = MCPClientWrapper("in_process")
+    client.call_tool = AsyncMock(return_value=catalog)
+    judge = FakeLLM("ILLEGAL")
+    judge.verdict["citations"] = [ART_25.citation_key]
+    updated, _ = await MultiAgentDebate(FakeLLM("SAFE"), judge, mcp_client=client).run(
+        _finding("Thử việc theo thỏa thuận.", "UNFAVORABLE"),
+        "employee",
+        "labor_contract",
+        evidence=[ART_25],
+    )
+
+    assert updated.violation_type == "UNFAVORABLE"
+    assert updated.confidence_score == 0.72
+    assert updated.legal_citations == []
+    assert "không khả dụng" in updated.debate_summary.judge_verdict
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("label", ["SAFE", "UNFAVORABLE"])
+async def test_non_illegal_verdict_clears_selected_citations(label: str) -> None:
+    judge = FakeLLM(label)
+    judge.verdict["citations"] = [ART_25.citation_key]
+    updated, _ = await MultiAgentDebate(
+        FakeLLM("SAFE"), judge, mcp_client=MCPClientWrapper("in_process")
+    ).run(_finding("Thử việc theo thỏa thuận.", "ILLEGAL"), "employee", "labor_contract")
+    assert updated.violation_type == label
+    assert updated.legal_citations == []
+
+
+@pytest.mark.asyncio
+async def test_rule_citation_does_not_require_judge_selection() -> None:
+    finding = _finding("Thử việc 90 ngày.", "ILLEGAL")
+    finding.legal_citations = [ART_25]
+    client = MCPClientWrapper("in_process")
+    updated, _ = await MultiAgentDebate(
+        FakeLLM("SAFE"), FakeLLM("ILLEGAL"), mcp_client=client
+    ).run(
+        finding, "employee", "labor_contract",
+        rule_violations=[{"citation_key": ART_25.citation_key, "message": "Thử việc quá hạn."}],
+    )
+    assert updated.violation_type == "ILLEGAL"
+    assert updated.legal_citations == [ART_25]
+    assert client.mcp_calls_total == 0
 
 
 def test_law_store_covers_every_expected_citation() -> None:
