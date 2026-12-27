@@ -135,7 +135,7 @@ flowchart TD
 #### A. MCP Server (`vn-contractguard-legal`) & Client
 Triển khai độc lập bằng Python (`mcp` SDK), hỗ trợ cả 2 transport: **`in_process`** (tốc độ cao cho eval hàng loạt) và **`stdio`** (giao thức MCP thực tế qua subprocess), cung cấp đủ **3 primitives** (trang 48):
 - **Tools (4 công cụ):**
-  - `search_law_db(query: str, law_name: str, top_k: int)`: Truy vấn kho luật Việt Nam (*BLLĐ 2019* — 38 điều, *BLDS 2015* & *LTM 2005*) bằng Hybrid TF-IDF word + char-ngram cosine retriever.
+  - `search_law_db(query: str, law_name: str, top_k: int)`: Truy vấn kho luật Việt Nam (*BLLĐ 2019* — 38 điều bao gồm Điều 40, *BLDS 2015* & *LTM 2005*) bằng Hybrid TF-IDF word + char-ngram cosine retriever; trả về đầy đủ `title` và toàn văn `content` (đưa vào LLM qua `LegalCitation.prompt_text`).
   - `web_search_legal_update(query: str)`: Tìm kiếm nghị định/thông tư mới nhất (Tavily API hoặc fallback kho `legal_updates.json`: NĐ 145/2020, NĐ 283/2026, NĐ 293/2025, LDN 2020).
   - `check_labor_rules(...)`: *Local tool* kiểm tra định lượng chính xác bằng logic rule-based (thử việc 6/30/60/180 ngày, lương thử việc $\ge 85\%$, giờ làm/OT 4h/40h/200h/300h, cấm phạt tiền Điều 127, cấm giữ bản chính Điều 17, phạt thương mại $\le 8\%$ LTM Điều 301 vs dân sự BLDS Điều 418...).
   - `export_review_report(report_json: str, output_path: str, fmt: str)`: Xuất báo cáo ra Markdown/JSON.
@@ -159,8 +159,10 @@ Triển khai độc lập bằng Python (`mcp` SDK), hỗ trợ cả 2 transport
   - Điều khoản bắt buộc bị bỏ trống vẫn được phát hiện ở bước `synthesize_report` thông qua đối chiếu MCP Resource `law://checklists/...`.
 - **Selective Multi-Agent Debate & Citation Guardrail:**
   - Chỉ kích hoạt tranh luận (`max_debate_rounds = 2`) cho điều khoản bị gắn cờ (`violation_type != "SAFE"` hoặc `confidence_score < 0.85`).
-  - `AdvocateAgent` (bảo vệ `user_role`) tranh luận với `CorporateCounselAgent` (kiểm tra ngoại lệ pháp lý để gỡ lỗi oan — VD: thử việc 180 ngày cho Giám đốc doanh nghiệp, phạt dân sự BLDS Điều 418, tăng ca 300h/năm ngành đặc thù).
-  - `JudgeAgent` tổng hợp phán quyết, áp dụng **Citation Guardrail** (mọi cảnh báo `ILLEGAL` bắt buộc có $\ge 1$ `LegalCitation` xác thực; điều khoản kết luận `SAFE`/`UNFAVORABLE` không gắn trích dẫn vi phạm thừa để giữ `Citation Precision` cao).
+  - Cả 3 bên (`AdvocateAgent`, `CorporateCounselAgent`, `JudgeAgent`) đều nhận chung `shared_context` gồm **toàn văn điều luật truy xuất được** (`prompt_text`) và kết quả từ công cụ định lượng `check_labor_rules`.
+  - Tranh luận 2 chiều thực sự: `AdvocateAgent` (bảo vệ `user_role`) $\leftrightarrow$ `CorporateCounselAgent` (kiểm tra ngoại lệ pháp lý); từ vòng 2 trở đi, `AdvocateAgent` nhận trực tiếp `counsel_view` vòng trước để phản pháo.
+  - `JudgeAgent` tổng hợp phán quyết theo `LABEL_GUIDE` chung, giữ nguyên `suggested_redline` do AI viết, chỉ bác cảnh báo của công cụ định lượng khi nêu rõ cụm từ bị đọc nhầm (`tool_error`), và áp dụng **Citation Guardrail** (mọi cảnh báo `ILLEGAL` bắt buộc có $\ge 1$ `LegalCitation` xác thực; điều khoản `SAFE`/`UNFAVORABLE` không gắn trích dẫn vi phạm thừa).
+  - Các mẫu regex trợ lực (`_COLLOQUIAL_ILLEGAL_SIGNALS`, `_UNFAVORABLE_PATTERNS`, `_TRICKY_SAFE_PATTERNS`) được cô lập hoàn toàn sang chế độ offline (`HeuristicOfflineProvider`) để đảm bảo so sánh 4 chế độ Ablation Study công bằng khi chạy AI thật.
 - **Model Tiering (Tách Code Deterministic, Fast LLM & Deep Reasoning, trang 11 & 16–17):**
   - **Tầng Deterministic Code (0 LLM):** Đọc file (`pypdf`/`python-docx`), `PIIMasker`, `split_clauses`, `detect_contract_type`, `classify_clause_category`, RAG `_grade_relevance`, và MCP `check_labor_rules`.
   - **Tầng Fast / Execution (`fast_llm`):** RAG Query Rewrite (`agentic_rag.py`), Specialist Agents (`specialists.py`), Advocate & Corporate Counsel Agents (`debate.py`) — VD: `gemini-3.5-flash-lite`, `gpt-4.1-mini`, `qwen2.5:7b`.

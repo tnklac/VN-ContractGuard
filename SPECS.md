@@ -13,8 +13,8 @@
   - **Data Models:** `pydantic>=2.7`
   - **Document Parsing:** `pypdf` (PDF), `python-docx` (DOCX)
   - **Retrieval & Metrics:** `scikit-learn`, `numpy` (Vietnamese-aware TF-IDF + char-ngram hybrid BM25/cosine retriever, không phụ thuộc download model nặng, hỗ trợ pluggable embedding)
-  - **CLI & UI:** `typer`, `rich`, `streamlit`
-  - **Testing:** `pytest`, `pytest-asyncio`
+  - **CLI & Web UI:** `typer`, `rich`, `fastapi`, `uvicorn`, và `frontend/` (`React 19 + Vite + TypeScript + Tailwind CSS v4`)
+  - **Testing:** `pytest`, `pytest-asyncio`, `ruff`
 
 ---
 
@@ -27,15 +27,24 @@
 ├── pyproject.toml
 ├── .env.example
 ├── README.md
-├── app.py                              # Streamlit Web UI
+├── REVIEW.md
+├── frontend/                           # React 19 + Vite + TypeScript + Tailwind CSS UI
+│   ├── package.json
+│   ├── vite.config.ts
+│   └── src/
+│       ├── App.tsx
+│       ├── api.ts
+│       ├── types.ts
+│       └── components/                 # InputPanel, SummaryCards, ClauseInspector, FollowUpChat
 ├── data/
 │   └── laws/
-│       ├── blld_2019.json              # Bộ luật Lao động 2019 (các điều trọng tâm)
+│       ├── blld_2019.json              # Bộ luật Lao động 2019 (38 điều trọng tâm, gồm Điều 40)
 │       ├── blds_2015_ltm_2005.json     # Bộ luật Dân sự 2015 & Luật Thương mại 2005
-│       └── legal_updates.json          # Nghị định/Thông tư cập nhật (dùng cho Web Search fallback)
+│       └── legal_updates.json          # NĐ 145/2020, NĐ 293/2025, NĐ 283/2026, LDN 2020
 ├── src/
 │   └── vn_contractguard/
 │       ├── __init__.py
+│       ├── api.py                      # FastAPI backend + SPA static server
 │       ├── config.py                   # Settings từ env (.env)
 │       ├── models.py                   # Pydantic v2 schemas (Input, Clause, Finding, AuditReport, State)
 │       ├── llm/
@@ -72,6 +81,8 @@
 │   ├── test_agentic_rag.py
 │   ├── test_debate_and_graph.py
 │   ├── test_memory_and_cli.py
+│   ├── test_api.py
+│   ├── test_live_llm_prompts.py        # Spy LLM prompt tests & KB 17/17 coverage test
 │   └── test_e2e.py
 └── eval/
     ├── generate_dataset.py             # Script sinh & kiểm định bộ 200 mẫu chuẩn
@@ -98,10 +109,11 @@ Tất cả các module phải dùng chung các Pydantic v2 models sau:
 
 Các model chính:
 1. `Clause(clause_id: str, title: str, text: str, category: ClauseCategory)`
-2. `LegalCitation(law: str, article: str, summary: str, score: float = 1.0)`
+2. `LegalCitation(law: str, article: str, summary: str, content: str = "", score: float = 1.0, law_short: str = "")`
    - **Chuẩn format `article`:** `"Điều 25"`, `"Điều 26"`, `"Điều 301"`...
-   - **Chuẩn format `law`:** `"Bộ luật Lao động 2019"`, `"Bộ luật Dân sự 2015"`, `"Luật Thương mại 2005"`, `"Nghị định 145/2020/NĐ-CP"`...
+   - **Chuẩn format `law`:** `"Bộ luật Lao động 2019"`, `"Bộ luật Dân sự 2015"`, `"Luật Thương mại 2005"`, `"Nghị định 145/2020/NĐ-CP"`, `"Nghị định 293/2025/NĐ-CP"`, `"Nghị định 283/2026/NĐ-CP"`...
    - **Chuẩn citation key để eval:** `f"{law_short} - {article}"` (VD: `"BLLĐ 2019 - Điều 25"`, `"BLDS 2015 - Điều 418"`, `"LTM 2005 - Điều 301"`).
+   - **Property `prompt_text`:** Ghép `citation_key`, `summary` và toàn văn `content` để truyền đầy đủ nội dung điều luật cho các LLM agent.
 3. `DebateSummary(advocate_view: str, counsel_view: str, judge_verdict: str, rounds: int)`
 4. `ClauseFinding`:
    - `clause_id: str`
@@ -177,10 +189,10 @@ Các model chính:
 - **LangGraph `StateGraph`** với các node:
   1. `parse_and_mask`: Tách điều khoản & ẩn danh PII.
   2. `parallel_specialist_analysis`: Chạy song song (`asyncio.gather`) các Specialist Agents theo nhóm điều khoản, kết hợp Agentic RAG + MCP `check_labor_rules`.
-  3. `selective_debate`: Chỉ kích hoạt với điều khoản bị gắn cờ (`violation_type != "SAFE"` hoặc `confidence_score < 0.85`). Chạy tối đa `max_debate_rounds = 2`:
-     - `AdvocateAgent` (bảo vệ quyền lợi `user_role`)
-     - `CorporateCounselAgent` (kiểm tra ngoại lệ pháp lý, thông lệ thị trường — đặc biệt giúp **gỡ lỗi oan / giảm False Positive** cho các mẫu gài hợp lệ như thử việc 180 ngày cho Giám đốc doanh nghiệp, phạt dân sự thỏa thuận tự do theo BLDS Điều 418 vs trần 8% LTM Điều 301, NDA hợp lý có thời hạn 12 tháng...)
-     - `JudgeAgent` (tầng Reasoning LLM): Chốt `violation_type`, `severity`, `suggested_redline`, bắt buộc kiểm tra **Citation Guardrail** (mọi cảnh báo `ILLEGAL` phải có ít nhất 1 `LegalCitation`, nếu không thì hạ confidence hoặc hạ xuống `UNFAVORABLE`).
+  3. `selective_debate`: Chỉ kích hoạt với điều khoản bị gắn cờ (`violation_type != "SAFE"` hoặc `confidence_score < 0.85`). Chạy tối đa `max_debate_rounds = 2` với `shared_context` (toàn văn điều luật `prompt_text` + kết quả `check_labor_rules`):
+     - `AdvocateAgent` (bảo vệ quyền lợi `user_role`; từ vòng 2 nhận trực tiếp `counsel_view` vòng 1 để phản biện)
+     - `CorporateCounselAgent` (kiểm tra ngoại lệ pháp lý, thông lệ thị trường — giúp **gỡ lỗi oan / giảm False Positive** cho các mẫu gài hợp lệ)
+     - `JudgeAgent` (tầng Reasoning LLM): Chốt `violation_type`, `severity`, `suggested_redline` theo `LABEL_GUIDE` chung; có thể bác bỏ cảnh báo của rule tool nếu chỉ rõ cụm từ bị đọc nhầm (`tool_error`), không bị regex `_TRICKY_SAFE_PATTERNS` ghi đè khi chạy AI thật, và bắt buộc áp dụng **Citation Guardrail** (mọi cảnh báo `ILLEGAL` phải có $\ge 1$ `LegalCitation`; điều khoản `SAFE`/`UNFAVORABLE` làm sạch `legal_citations = []`).
   4. `synthesize_report`: Tổng hợp `AuditReport`, đối chiếu checklist từ MCP resource `law://checklists/...`, tính `safety_score`.
 - **Pipeline Modes (cho Ablation Study trong Eval):**
   - `mode="zero_shot"`: Chỉ 1 LLM/heuristic cơ bản, không RAG, không Debate, không MCP local rules.

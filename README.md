@@ -8,16 +8,17 @@
 
 1. **MCP Legal Server & Client (`src/vn_contractguard/mcp_server/`, `mcp_client.py`):**
    - `FastMCP("vn-contractguard-legal")` hỗ trợ cả `in_process` (nhanh cho đánh giá hàng loạt) và `stdio` subprocess chuẩn MCP.
+   - **Kho luật (`data/laws/`):** 38 điều trọng tâm BLLĐ 2019 (bao gồm Điều 40), 18 điều BLDS 2015 & LTM 2005, cùng các văn bản cập nhật 2025–2026 (NĐ 145/2020/NĐ-CP, NĐ 293/2025/NĐ-CP lương tối thiểu vùng 2026, NĐ 283/2026/NĐ-CP xử phạt lao động, LDN 2020).
    - **4 Tools:** `search_law_db`, `web_search_legal_update`, `check_labor_rules` (kiểm tra định lượng BLLĐ 2019 & LTM 2005), `export_review_report`.
    - **3 Resources:** `law://checklists/labor_contract`, `law://checklists/service_contract`, `law://templates/redline_clauses`.
    - **1 Prompt:** `prompt_clause_audit`.
 
 2. **Adaptive & Corrective Agentic RAG (`src/vn_contractguard/rag/agentic_rag.py`):**
    - **Adaptive Strategy Router:** Tự động chọn `NO_RETRIEVAL` (điều khoản hành chính thuần túy), `SIMPLE_RAG`, hoặc `AGENTIC_RAG` (có số liệu, chế tài, bảo mật, hoặc ngôn ngữ đời thường).
-   - **Corrective Loop (`max_retries = 2`):** Retrieve -> Grade Relevance -> Rewrite Query (chuyển ngôn ngữ đời thường như *"bắt đền nghỉ ngang"*, *"giữ bằng gốc làm tin"*, *"trừ thẳng vào lương"* sang thuật ngữ pháp lý) -> Web/Decree Fallback (`web_search_legal_update`).
+   - **Full Statutory Context & Corrective Loop (`max_retries = 2`):** Truyền toàn văn điều luật (`LegalCitation.prompt_text`) vào LLM; tự chấm điểm liên quan, viết lại truy vấn ngắn gọn (`Rewrite Query`) hoặc fallback sang `web_search_legal_update`.
 
 3. **LangGraph Hybrid Multi-Agent Orchestration & Debate (`src/vn_contractguard/agents/`):**
-   - `StateGraph`: `parse_and_mask` (ẩn danh PII: CCCD, SĐT, Email, STK) -> `parallel_specialist_analysis` (`asyncio.gather`) -> `selective_debate` (`AdvocateAgent` vs `CorporateCounselAgent` -> `JudgeAgent` với **Citation Guardrail** & gỡ bẫy hợp pháp như thử việc 180 ngày cho Giám đốc, lương thử việc 85%, phạt thương mại 8%) -> `synthesize_report`.
+   - `StateGraph`: `parse_and_mask` (deterministic, 0 LLM — ẩn danh PII: CCCD, SĐT, Email, STK) $\rightarrow$ `parallel_specialist_analysis` (`asyncio.gather` on-demand theo 5 nhóm chuyên môn) $\rightarrow$ `selective_debate` (`AdvocateAgent` $\leftrightarrow$ `CorporateCounselAgent` có phản biện vòng 2 và chia sẻ toàn văn luật $\rightarrow$ `JudgeAgent` tầng Reasoning LLM với cơ chế `tool_error` & **Citation Guardrail**) $\rightarrow$ `synthesize_report`.
    - `SessionMemory` + `FollowUpAgent` hỗ trợ hỏi đáp tiếp theo dựa trên báo cáo và MCP.
 
 ---
@@ -81,9 +82,13 @@ uv run python -m vn_contractguard.mcp_server.server
 ## 6. Kiểm thử & Đánh giá 200 mẫu (Ablation Study)
 
 ```bash
-# Chạy unit & integration tests
+# Chạy toàn bộ 40 unit, integration, API & Spy LLM tests
 uv run pytest -v
+uv run ruff check src/ tests/ eval/
 
-# Chạy đánh giá 4 cấu hình (zero_shot, simple_rag, agentic_rag, full) trên 200 mẫu
-uv run python eval/run_eval.py
+# Chạy đánh giá 4 cấu hình (zero_shot, simple_rag, agentic_rag, full) offline trên 200 mẫu
+uv run python eval/run_eval.py --provider heuristic
+
+# Hoặc chạy với LLM thật (hỗ trợ --limit, --concurrency, --delay, --output-suffix)
+uv run python eval/run_eval.py --provider openai --fast-model gpt-4.1-mini --reasoning-model gpt-5.4-mini --limit 40 --concurrency 8 --output-suffix _openai
 ```

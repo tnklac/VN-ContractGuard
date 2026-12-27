@@ -1,18 +1,16 @@
-# VN-ContractGuard — Independent Full Pipeline & Codebase Review
+# VN-ContractGuard — Full Pipeline & Codebase Review
 
-**Reviewer:** `reviewer`  
-**Scope:** Full audit of `src/`, `tests/`, `eval/`, `data/laws/`, `app.py`, `README.md`, and `.env.example` against [SPECS.md](file:///home/cyme/tnisl/cs311/do_an_new/SPECS.md) and [problem.md](file:///home/cyme/tnisl/cs311/do_an_new/problem.md).
+**Reviewed Commit:** `main @ a7e08a7` (after merging PR #1 `feat/react-vite-fastapi-ui` and PR #2 `feat/live-llm-debate`)  
+**Scope:** Full audit of `src/`, `frontend/`, `tests/`, `eval/`, `data/laws/`, `README.md`, `SPECS.md`, `problem.md`, and `.env.example`.
 
 ---
 
-## Overall Verdict: **PASS WITH MINOR NOTES**
+## Overall Verdict: **PASS (Ready for Live-LLM Benchmark & Defense)**
 
-Following resolution of the initial Major findings:
-- **Lint (`uv run ruff check src/ tests/ eval/ app.py`):** `All checks passed!` (0 errors).
-- **Tests (`uv run pytest -v`):** **27/27 passed** in 1.86s.
-- **200-Sample Evaluation (`eval/results/eval_report.md`):** Freshly regenerated across all 4 ablation modes (`full` mode: `ILLEGAL` P=92.9%, R=55.7%, F1=69.6%, Macro-F1=60.7%, SAFE FPR=3.8%, Tricky SAFE Trap FPR=6.7%, Citation EM=51.4%, MCP Tool Success Rate=100.0%).
-
-All Critical and Major issues are resolved; only Minor production-hardening notes remain.
+- **Lint (`uv run ruff check src/ tests/ eval/`):** `All checks passed!` (0 errors).
+- **Tests (`uv run pytest -v`):** **40/40 passed** in `2.39s` (including 10 Spy LLM prompt & KB coverage tests in [test_live_llm_prompts.py](file:///home/cyme/tnisl/cs311/do_an_new/tests/test_live_llm_prompts.py) and 3 FastAPI integration tests in [test_api.py](file:///home/cyme/tnisl/cs311/do_an_new/tests/test_api.py)).
+- **Frontend Build (`cd frontend && npm run build`):** `tsc -b && vite build` passed with 0 TypeScript errors; FastAPI serves the compiled SPA on `/`.
+- **200-Sample Offline Ablation ([eval_report.md](file:///home/cyme/tnisl/cs311/do_an_new/eval/results/eval_report.md)):** Monotonic progression across all 4 modes (`full`: `ILLEGAL` P=`92.9%`, R=`55.7%`, F1=`69.6%`, `Macro-F1`=`60.7%`, `SAFE FPR`=`3.8%`, `Citation P`=`76.1%`, `Citation EM`=`45.7%`, `Self-Correction Gain`=`+21.0%`, `MCP Success`=`100.0%`).
 
 ---
 
@@ -20,41 +18,21 @@ All Critical and Major issues are resolved; only Minor production-hardening note
 
 | Component | Status | Evidence & Notes |
 | :--- | :---: | :--- |
-| **1. Static & Lint Check** | **PASS** | `uv run ruff check src/ tests/ eval/ app.py` exited with code `0` (`All checks passed!`). |
-| **2. Test Suite** | **PASS** | `uv run pytest -v` passed **27/27** tests in 1.86s across parser/PII, MCP (`in_process` & `stdio`), deterministic rules, Agentic RAG, Debate/LangGraph, Memory/CLI, and 4-mode E2E. |
-| **3. Statutory Data (`data/laws/`)** | **PASS** | `blld_2019.json`, `blds_2015_ltm_2005.json`, and `legal_updates.json` accurately encode BLLĐ 2019, BLDS 2015, LTM 2005, LDN 2020 (Art. 4.24), NĐ 145/2020, NĐ 12/2022, and NĐ 74/2024. |
-| **4. Parser & PII Masking (`parser/`)** | **PASS** | `PIIMasker` masks Email, Bank Account, CCCD/CMND (with currency-unit guard), and VN Phone numbers; `document_parser.py` handles `.txt`, `.md`, `.pdf`, `.docx`, raw text, contract-type detection, and clause splitting. |
-| **5. LLM Tiering (`llm/`)** | **PASS** | `factory.py` cleanly tiers `fast_llm` vs `reasoning_llm` across `heuristic`, `gemini`, `openai`, and `ollama`. `HeuristicOfflineProvider` provides deterministic offline execution. |
-| **6. MCP Server & Client (`mcp_server/`, `mcp_client.py`)** | **PASS** | Real `FastMCP` server with 4 Tools, 3 Resources, 1 Prompt, and working `in_process` + `stdio` transports. `check_labor_rules` now exposes `repeated_probation`, `unlawful_termination_clause`, `clause_text`, and `contract_type` and is invoked genuinely via `mcp_client.call_tool(...)`. |
-| **7. Agentic RAG (`rag/agentic_rag.py`)** | **PASS** | Adaptive routing (`NO_RETRIEVAL`, `SIMPLE_RAG`, `AGENTIC_RAG`), relevance grading, corrective loop (`Rewrite Query` -> `web_search_legal_update`), and hard `max_retries=2` bound are properly implemented. |
-| **8. Multi-Agent Orchestration (`agents/`, `pipeline.py`)** | **PASS** | Real LangGraph `StateGraph` (`parse_and_mask` -> `parallel_specialist_analysis` -> `selective_debate` -> `synthesize_report`), `asyncio.gather` parallelism, `JudgeAgent` live JSON verdict parsing + Citation Guardrail, and `SessionMemory` + `FollowUpAgent`. |
-| **9. CLI, UI & Docs (`cli.py`, `app.py`, `README.md`, `.env.example`)** | **PASS (Minor Note)** | `cli.py` (`audit`, `mcp-info`), `README.md`, and `.env.example` are clear and usable. See Minor note on `app.py` `stdio` lifecycle. |
-| **10. Eval & 200-Sample Benchmark (`eval/`)** | **PASS** | `dataset_200.json` has exact 200 samples (`S001..S200`: 70 `ILLEGAL`, 50 `UNFAVORABLE`, 80 `SAFE`, 30 `safe_trap`, 28 `colloquial_illegal`), zero leakage in `src/`, and honest ablation metrics in `eval_report.md`. |
+| **1. Static & Lint Check** | **PASS** | `uv run ruff check src/ tests/ eval/` exited `0` (`All checks passed!`). |
+| **2. Test Suite (40 tests)** | **PASS** | 40/40 passed covering parser/PII, MCP (`in_process` & `stdio`), rules, Agentic RAG, Debate/LangGraph, Memory/CLI, FastAPI endpoints, E2E, Spy LLM prompt integrity, and 17/17 KB citation coverage. |
+| **3. Statutory Data (`data/laws/`)** | **PASS** | `blld_2019.json` (38 articles including Điều 40), `blds_2015_ltm_2005.json` (18 articles), `legal_updates.json` (NĐ 145/2020, NĐ 293/2025 lương tối thiểu vùng 2026, NĐ 283/2026 xử phạt lao động, LDN 2020). Covers 100% (17/17) expected citations in `dataset_200.json`. |
+| **4. Parser & PII Masking (`parser/`)** | **PASS** | Deterministic (0 LLM): masks Email, Bank Account, CCCD/CMND (with currency guard), VN Phone; parses `.txt`, `.md`, `.pdf`, `.docx`, raw text; splits clauses and routes into 5 specialist categories. |
+| **5. LLM Providers (`llm/`)** | **PASS** | Tiered `fast_llm` vs `reasoning_llm`; `GeminiProvider` uses `x-goog-api-key` header + `retryDelay` backoff + thinking-part filtering; `OpenAICompatibleProvider` supports reasoning models (`o1`/`o3`/`o4`/`gpt-5` without `temperature`) + 429 retry/fail-fast + token tracking. |
+| **6. MCP Server & Client** | **PASS** | 4 Tools (`search_law_db`, `web_search_legal_update`, `check_labor_rules`, `export_review_report`), 3 Resources, 1 Prompt; both `in_process` and real `stdio` transports verified. |
+| **7. Agentic RAG (`rag/agentic_rag.py`)** | **PASS** | Adaptive routing (`NO_RETRIEVAL`, `SIMPLE_RAG`, `AGENTIC_RAG`), full statutory `content` carried in `LegalCitation.prompt_text`, concise query rewrite, web/decree fallback, hard `max_retries=2`. |
+| **8. Multi-Agent Debate & LangGraph** | **PASS** | True 2-way debate: shared `law_context` + `rule_context` across all 3 agents, round 2 `Advocate` directly rebuts round 1 `Counsel`, fair live-LLM ablation (`LABEL_GUIDE`, regex isolated to `is_offline`), `tool_error` mechanism for Judge to overturn misread rule checks, Citation Guardrail + clean citations on `SAFE`/`UNFAVORABLE`. |
+| **9. FastAPI + React/Vite UI & CLI** | **PASS** | `api.py` + `frontend/` (React 19 + Vite + Tailwind v4) + `cli.py` (`audit`, `mcp-info`, `serve`). Replaces Streamlit cleanly and runs on 1 port. |
+| **10. Eval & 200-Sample Benchmark** | **PASS** | `dataset_200.json` (70 `ILLEGAL` incl. 28 colloquial traps, 50 `UNFAVORABLE`, 80 `SAFE` incl. 30 tricky lawful traps), zero leakage, `eval/run_eval.py` supports `--provider`, `--limit`, `--concurrency`, `--delay`, `--output-suffix`. |
 
 ---
 
-## Resolved Major Findings (Verified)
+## Next Steps for Final Course Report
 
-1. **Ruff Lint Errors (26 -> 0):** Fixed across `src/` and `eval/`; `uv run ruff check src/ tests/ eval/ app.py` now passes cleanly.
-2. **`JudgeAgent` Live LLM Verdict Parsing ([debate.py](file:///home/cyme/tnisl/cs311/do_an_new/src/vn_contractguard/agents/debate.py#L148-L167)):** `JudgeAgent` now parses and applies `violation_type`, `severity`, `confidence_score`, and `suggested_redline` when running with non-heuristic `reasoning_llm` providers, while preserving deterministic offline behavior and Citation Guardrail enforcement.
-3. **Genuine MCP `check_labor_rules` Invocation ([server.py](file:///home/cyme/tnisl/cs311/do_an_new/src/vn_contractguard/mcp_server/server.py#L71-L125), [specialists.py](file:///home/cyme/tnisl/cs311/do_an_new/src/vn_contractguard/agents/specialists.py#L172-L185)):** `server.py` exposes `repeated_probation`, `unlawful_termination_clause`, `clause_text`, and `contract_type`, and `specialists.py` invokes `mcp_client.call_tool("check_labor_rules", ...)` directly instead of bypassing MCP.
-
----
-
-## Remaining Minor Notes
-
-1. **Streamlit `stdio` Session Lifecycle Risk ([app.py](file:///home/cyme/tnisl/cs311/do_an_new/app.py#L49-L50), [app.py](file:///home/cyme/tnisl/cs311/do_an_new/app.py#L86-L93), [app.py](file:///home/cyme/tnisl/cs311/do_an_new/app.py#L153))**
-   - `st.session_state.pipeline = ContractGuardPipeline()` persists across Streamlit reruns while `asyncio.run(...)` creates/closes a new event loop per action. This works for `in_process` (default), but if `MCP_TRANSPORT=stdio` is set, a persistent `stdio` `ClientSession` would be bound to a closed loop. Consider scoping `stdio` connections inside each `asyncio.run(...)` call and wrapping API calls with `st.error(...)` handling.
-2. **`SAFE` False Positive Rate in `full` Mode (`3.8%` vs `2.5%` in `agentic_rag`)**
-   - In [eval_report.md](file:///home/cyme/tnisl/cs311/do_an_new/eval/results/eval_report.md#L7-L10), `full` achieves major gains on `ILLEGAL F1` (`28.6%` -> `69.6%`), `Macro-F1` (`44.6%` -> `60.7%`), and `Citation EM` (`22.9%` -> `51.4%`), with `SAFE FPR` ticking up slightly from `2.5%` (2/80) to `3.8%` (3/80) and `Tricky SAFE Trap FPR` at `6.7%`.
-3. **Minor Usability / Routing Notes**
-   - [cli.py](file:///home/cyme/tnisl/cs311/do_an_new/src/vn_contractguard/cli.py): Exposes `audit` and `mcp-info`; an interactive follow-up Q&A subcommand could be added later.
-   - [agentic_rag.py](file:///home/cyme/tnisl/cs311/do_an_new/src/vn_contractguard/rag/agentic_rag.py#L296-L301): `_law_filter` currently returns `"all"` regardless of `contract_type`.
-
----
-
-## Production Readiness Notes (Live `gemini` / `openai` / `ollama` APIs)
-
-1. **Retry/Backoff & Error Handling in [providers.py](file:///home/cyme/tnisl/cs311/do_an_new/src/vn_contractguard/llm/providers.py):** `GeminiProvider`, `OpenAICompatibleProvider`, and `OllamaProvider` call `resp.raise_for_status()` without retry on HTTP `429`/`503` rate limits.
-2. **Concurrency Throttling:** Consider adding an `asyncio.Semaphore` in `SpecialistDispatcher.analyze_all()` and `ContractAuditGraph._node_selective_debate()` when calling external LLM APIs on large contracts to avoid burst rate-limit errors.
-3. **Tavily Fallback:** `web_search_legal_update` safely falls back to `data/laws/legal_updates.json` with warning logging (`logger.warning(...)`) if `TAVILY_API_KEY` is unset or fails.
+1. **Run Official Live-LLM Benchmark:** Execute `eval/run_eval.py` with a live provider (`openai`, `gemini`, or `deepseek` via OpenAI-compatible base URL) on 20–40 stratified samples first, then full 200 samples to publish live-LLM ablation metrics post-PR #2.
+2. **Optional UI Enhancement:** Surface `LegalCitation.content` (full statutory text now returned by the API) inside [ClauseInspector.tsx](file:///home/cyme/tnisl/cs311/do_an_new/frontend/src/components/ClauseInspector.tsx) alongside `summary`.
+3. **Optional Contract-Level E2E Benchmark:** Complement the 200 clause-level benchmark with 15–20 full contracts to measure Parser accuracy, PII Masking Recall, Missing Mandatory Clause F1, and real Parallel Analysis speedup.
