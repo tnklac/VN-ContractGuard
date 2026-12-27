@@ -135,8 +135,8 @@ flowchart TD
 #### A. MCP Server (`vn-contractguard-legal`) & Client
 Triển khai độc lập bằng Python (`mcp` SDK), hỗ trợ cả 2 transport: **`in_process`** (tốc độ cao cho eval hàng loạt) và **`stdio`** (giao thức MCP thực tế qua subprocess), cung cấp đủ **3 primitives** (trang 48):
 - **Tools (4 công cụ):**
-  - `search_law_db(query: str, law_name: str, top_k: int)`: Truy vấn kho luật Việt Nam (*BLLĐ 2019* — 37 điều, *BLDS 2015* & *LTM 2005*) bằng Hybrid TF-IDF word + char-ngram cosine retriever.
-  - `web_search_legal_update(query: str)`: Tìm kiếm nghị định/thông tư mới nhất (Tavily API hoặc fallback kho `legal_updates.json`: NĐ 145/2020, NĐ 12/2022, NĐ 74/2024, LDN 2020).
+  - `search_law_db(query: str, law_name: str, top_k: int)`: Truy vấn kho luật Việt Nam (*BLLĐ 2019* — 38 điều, *BLDS 2015* & *LTM 2005*) bằng Hybrid TF-IDF word + char-ngram cosine retriever.
+  - `web_search_legal_update(query: str)`: Tìm kiếm nghị định/thông tư mới nhất (Tavily API hoặc fallback kho `legal_updates.json`: NĐ 145/2020, NĐ 283/2026, NĐ 293/2025, LDN 2020).
   - `check_labor_rules(...)`: *Local tool* kiểm tra định lượng chính xác bằng logic rule-based (thử việc 6/30/60/180 ngày, lương thử việc $\ge 85\%$, giờ làm/OT 4h/40h/200h/300h, cấm phạt tiền Điều 127, cấm giữ bản chính Điều 17, phạt thương mại $\le 8\%$ LTM Điều 301 vs dân sự BLDS Điều 418...).
   - `export_review_report(report_json: str, output_path: str, fmt: str)`: Xuất báo cáo ra Markdown/JSON.
 - **Resources (3 tài nguyên):**

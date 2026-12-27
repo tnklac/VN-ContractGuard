@@ -1,4 +1,4 @@
-<!-- provider=heuristic fast=gemini-3.5-flash-lite reasoning=gemini-3-flash-preview samples=200 -->
+<!-- provider=heuristic fast=heuristic reasoning=heuristic samples=200 -->
 # VN-ContractGuard — 200-Sample Ablation Evaluation Report
 
 ## 1. Classification & Trap Robustness
@@ -14,7 +14,7 @@
 
 | Mode | Citation P | Citation R | Citation Exact Match | Self-Correction Rate | Self-Correction Gain (vs Simple RAG) | Avg Latency (ms/sample) | MCP Tool Success Rate |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `zero_shot` | 0.0% | 0.0% | 0.0% | 0.0% | N/A | 0.1 | N/A |
-| `simple_rag` | 50.0% | 6.9% | 4.3% | 0.0% | N/A | 1.9 | 100.0% |
-| `agentic_rag` | 42.3% | 15.1% | 1.4% | 34.5% | +4.9% | 4.5 | 100.0% |
-| `full` | 76.1% | 47.9% | 45.7% | 34.5% | +21.0% | 4.4 | 100.0% |
+| `zero_shot` | 0.0% | 0.0% | 0.0% | 0.0% | N/A | 0.2 | N/A |
+| `simple_rag` | 45.5% | 6.9% | 4.3% | 0.0% | N/A | 7.7 | 100.0% |
+| `agentic_rag` | 42.3% | 15.1% | 1.4% | 34.5% | +4.9% | 16.5 | 100.0% |
+| `full` | 76.1% | 47.9% | 45.7% | 34.5% | +21.0% | 6.3 | 100.0% |

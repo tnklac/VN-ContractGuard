@@ -6,12 +6,14 @@ import json
 import re
 from typing import Any
 
+from vn_contractguard.agents.specialists import LABEL_GUIDE
 from vn_contractguard.llm.base import BaseLLMProvider
 from vn_contractguard.llm.providers import HeuristicOfflineProvider
 from vn_contractguard.models import (
     ClauseFinding,
     ContractType,
     DebateSummary,
+    LegalCitation,
     TraceEvent,
     UserRole,
 )
@@ -56,6 +58,9 @@ _TRICKY_SAFE_PATTERNS: tuple[tuple[str, str], ...] = (
 )
 
 
+_BREVITY = " Trả lời tối đa 120 từ, văn xuôi, không dùng bảng hay tiêu đề."
+
+
 class MultiAgentDebate:
     """Selective multi-agent debate to resolve edge cases and enforce Citation Guardrail."""
 
@@ -79,13 +84,28 @@ class MultiAgentDebate:
         user_role: UserRole,
         contract_type: ContractType,
         rule_violations: list[dict[str, Any]] | None = None,
+        evidence: list[LegalCitation] | None = None,
     ) -> tuple[ClauseFinding, list[TraceEvent]]:
         """Run Advocate vs Corporate Counsel -> Judge debate and enforce Citation Guardrail."""
         rule_violations = rule_violations or []
+        evidence = evidence or []
         trace: list[TraceEvent] = []
 
         if not self.should_trigger(finding):
             return finding, trace
+
+        # The regex safe-list replaces Counsel's reasoning only when no real LLM is used
+        tricky_safe_reason = (
+            self._match_tricky_safe(finding.original_text)
+            if isinstance(self.reasoning_llm, HeuristicOfflineProvider)
+            else None
+        )
+        law_context = "\n".join(c.prompt_text for c in evidence) or "Không có"
+        rule_context = "\n".join(f"- {rv['citation_key']}: {rv['message']}" for rv in rule_violations) or "Không có"
+        shared_context = (
+            f"Căn cứ pháp lý truy xuất được:\n{law_context}\n"
+            f"Vi phạm do công cụ kiểm tra số liệu phát hiện:\n{rule_context}\n"
+        )
 
         rounds = 0
         advocate_view = ""
@@ -97,7 +117,16 @@ class MultiAgentDebate:
                 f"[Vòng {r}] Vai trò cần bảo vệ: {user_role}. Loại HĐ: {contract_type}.\n"
                 f"Điều khoản ({finding.clause_id}): {finding.original_text}\n"
                 f"Đánh giá ban đầu: {finding.violation_type} ({finding.severity}).\n"
+                f"{shared_context}"
+            )
+            if counsel_view:
+                advocate_prompt += (
+                    f"Phản biện của CorporateCounsel ở vòng trước: {counsel_view}\n"
+                    "Hãy phản hồi trực tiếp phản biện này: điểm nào đúng, điểm nào sai và vì sao.\n"
+                )
+            advocate_prompt += (
                 "Hãy nêu lập luận ngắn gọn từ góc độ Advocate để bảo vệ quyền lợi hợp pháp cho vai trò này."
+                + _BREVITY
             )
             advocate_view = await self.fast_llm.generate(
                 prompt=advocate_prompt,
@@ -107,10 +136,11 @@ class MultiAgentDebate:
             counsel_prompt = (
                 f"[Vòng {r}] Kiểm tra ngoại lệ pháp lý & thông lệ thị trường cho điều khoản:\n"
                 f"{finding.original_text}\n"
+                f"{shared_context}"
                 f"Lập luận Advocate: {advocate_view}\n"
-                f"Vi phạm rule cứng: {len(rule_violations)}.\n"
                 "Hãy kiểm tra xem có ngoại lệ hợp pháp nào không (VD: 180 ngày cho quản lý doanh nghiệp, "
                 "85% lương thử việc, 8% phạt LTM, báo trước 45 ngày, đào tạo có hóa đơn, NDA 12 tháng)."
+                + _BREVITY
             )
             counsel_view = await self.fast_llm.generate(
                 prompt=counsel_prompt,
@@ -118,20 +148,27 @@ class MultiAgentDebate:
             )
 
             # Stop early if deterministic violation or clear tricky-safe match
-            if rule_violations or self._match_tricky_safe(finding.original_text):
+            if rule_violations or tricky_safe_reason:
                 break
 
-        tricky_safe_reason = self._match_tricky_safe(finding.original_text)
         judge_prompt = (
+            f"Vai trò người dùng: {user_role}. Loại HĐ: {contract_type}.\n"
             f"Điều khoản ({finding.clause_id}): {finding.original_text}\n"
+            f"{shared_context}"
             f"Đánh giá chuyên viên: {finding.violation_type} ({finding.severity})\n"
             f"AdvocateAgent: {advocate_view}\n"
             f"CorporateCounselAgent: {counsel_view}\n"
-            f"Vi phạm rule cứng: {len(rule_violations)}\n"
-            f"Số citation hiện có: {len(finding.legal_citations)}\n"
+            f"{LABEL_GUIDE}\n"
             "Hãy tổng hợp phán quyết cuối cùng dưới dạng JSON: "
-            "violation_type, severity, confidence_score, judge_verdict, suggested_redline."
+            "violation_type (chỉ nhận ILLEGAL|UNFAVORABLE|SAFE), severity (chỉ nhận LOW|MEDIUM|HIGH), "
+            "confidence_score (0.0-1.0), judge_verdict, suggested_redline."
         )
+        if rule_violations:
+            judge_prompt += (
+                "\nCông cụ so sánh số liệu chính xác nhưng có thể đọc nhầm câu chữ của điều khoản. "
+                "Thêm khóa tool_error: nếu mọi vi phạm công cụ nêu đều do đọc nhầm, trích đúng cụm từ bị đọc nhầm "
+                "và giải thích; nếu còn ít nhất một vi phạm đúng, để chuỗi rỗng và giữ violation_type là ILLEGAL."
+            )
         judge_raw = await self.reasoning_llm.generate(
             prompt=judge_prompt,
             system_prompt="Bạn là JudgeAgent (Reasoning tier) đưa ra phán quyết cuối cùng công bằng và chính xác.",
@@ -144,6 +181,7 @@ class MultiAgentDebate:
         final_redline = finding.suggested_redline
         judge_verdict = f"Giữ nguyên đánh giá {final_vt} sau tranh luận {rounds} vòng."
 
+        tool_error = ""
         parsed_judge = self._try_parse_json(judge_raw)
         if parsed_judge:
             judge_verdict = str(
@@ -165,6 +203,7 @@ class MultiAgentDebate:
                 raw_redline = str(parsed_judge.get("suggested_redline", "")).strip()
                 if raw_redline:
                     final_redline = raw_redline
+                tool_error = str(parsed_judge.get("tool_error") or "").strip()
 
         # Tricky SAFE overturn: when no hard deterministic rule violation exists and counsel spots statutory exception
         if not rule_violations and tricky_safe_reason is not None:
@@ -174,6 +213,9 @@ class MultiAgentDebate:
             counsel_view = tricky_safe_reason
             judge_verdict = f"Gỡ cờ oan thành SAFE: {tricky_safe_reason}"
             final_redline = "Điều khoản hợp pháp, không cần sửa đổi."
+        elif rule_violations and tool_error and final_vt != "ILLEGAL":
+            # Judge may only overturn the rule tool by naming the phrase it misread
+            judge_verdict = f"Bác cảnh báo của công cụ do đọc nhầm câu chữ: {tool_error}"
         elif rule_violations:
             final_vt = "ILLEGAL"
             final_sev = "HIGH"
@@ -181,7 +223,7 @@ class MultiAgentDebate:
             judge_verdict = f"Xác nhận ILLEGAL theo rule định lượng: {rule_violations[0].get('citation_key')}."
 
         # Citation Guardrail: every ILLEGAL finding MUST have >= 1 verified LegalCitation
-        citations = list(finding.legal_citations) if final_vt == "ILLEGAL" else []
+        citations = (finding.legal_citations or evidence[:2]) if final_vt == "ILLEGAL" else []
         if final_vt == "ILLEGAL" and len(citations) == 0:
             final_vt = "UNFAVORABLE"
             final_sev = "MEDIUM"

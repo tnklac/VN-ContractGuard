@@ -174,6 +174,7 @@ class ContractAuditGraph:
                 user_role=state["user_role"],
                 contract_type=state["contract_type"],
                 rule_violations=out.rule_violations,
+                evidence=out.evidence,
             )
             return updated, d_trace, True
 

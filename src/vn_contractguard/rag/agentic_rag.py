@@ -329,7 +329,8 @@ class AgenticRAG:
         prompt = (
             "Viết lại truy vấn pháp lý Việt Nam (chuyển ngôn ngữ đời thường sang thuật ngữ luật "
             "BLLĐ 2019 / BLDS 2015 / LTM 2005) cho điều khoản sau:\n"
-            f"{clause_text}"
+            f"{clause_text}\n"
+            "Chỉ trả về một dòng truy vấn tìm kiếm ngắn gọn (tối đa 40 từ), không giải thích."
         )
         llm_rewritten = (await self.fast_llm.generate(prompt=prompt)).strip()
         if mapped_terms:
@@ -349,6 +350,7 @@ class AgenticRAG:
                     law_short=str(item.get("law_short", "")),
                     article=str(item.get("article", "")),
                     summary=str(item.get("title") or item.get("content", "")[:180]),
+                    content=str(item.get("content", "")),
                     score=float(item.get("score", 0.5)),
                 )
             )

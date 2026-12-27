@@ -1,0 +1,162 @@
+"""Tests for behaviour specific to real (non-heuristic) LLM providers."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from vn_contractguard.agents.debate import MultiAgentDebate
+from vn_contractguard.agents.specialists import LABEL_GUIDE, SpecialistDispatcher
+from vn_contractguard.llm.base import BaseLLMProvider
+from vn_contractguard.mcp_client import MCPClientWrapper
+from vn_contractguard.models import Clause, ClauseFinding, LegalCitation
+from vn_contractguard.rag.agentic_rag import AgenticRAG
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class FakeLLM(BaseLLMProvider):
+    """Records prompts and returns a fixed verdict in JSON mode, numbered text otherwise."""
+
+    def __init__(self, violation_type: str, redline: str = "Câu thay thế.") -> None:
+        self.verdict = {
+            "violation_type": violation_type,
+            "severity": "LOW",
+            "confidence_score": 0.9,
+            "suggested_redline": redline,
+        }
+        self.calls: list[tuple[str, str]] = []
+
+    async def generate(self, prompt: str, system_prompt: str = "", json_mode: bool = False) -> str:
+        self.calls.append((system_prompt, prompt))
+        return json.dumps(self.verdict) if json_mode else f"Ý kiến số {len(self.calls)}"
+
+
+def _dispatcher(llm: FakeLLM) -> SpecialistDispatcher:
+    client = MCPClientWrapper("in_process")
+    return SpecialistDispatcher(fast_llm=llm, rag=AgenticRAG(client, llm), mcp_client=client)
+
+
+def _clause(text: str) -> Clause:
+    return Clause(clause_id="D1", title="Điều 1", text=text, category="probation_salary")
+
+
+def _finding(text: str, violation_type: str) -> ClauseFinding:
+    return ClauseFinding(
+        clause_id="D1",
+        original_text=text,
+        category="probation_salary",
+        severity="MEDIUM",
+        violation_type=violation_type,  # type: ignore[arg-type]
+        confidence_score=0.7,
+        rag_strategy_used="AGENTIC_RAG",
+    )
+
+
+ART_25 = LegalCitation(
+    law="Bộ luật Lao động 2019",
+    article="Điều 25",
+    summary="Thời gian thử việc",
+    content="Không quá 60 ngày đối với trình độ cao đẳng trở lên.",
+)
+
+
+@pytest.mark.asyncio
+async def test_specialist_prompt_contains_statutory_text() -> None:
+    llm = FakeLLM("SAFE")
+    await _dispatcher(llm).analyze_clause(
+        _clause("Thời gian thử việc là 45 ngày đối với kỹ sư trình độ đại học."),
+        "employee",
+        "labor_contract",
+        "simple_rag",
+    )
+    assert "Không quá 60 ngày" in llm.calls[-1][1]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("mode", ["zero_shot", "simple_rag", "agentic_rag", "full"])
+async def test_modes_share_label_guide_and_skip_regex_signals(mode: str) -> None:
+    llm = FakeLLM("SAFE")
+    out = await _dispatcher(llm).analyze_clause(
+        _clause("Bên A tự động gia hạn hợp đồng mặc nhiên, không cần thông báo."),
+        "freelancer",
+        "service_contract",
+        mode,  # type: ignore[arg-type]
+    )
+    assert LABEL_GUIDE in llm.calls[-1][1]
+    assert out.finding.violation_type == "SAFE"
+
+
+@pytest.mark.asyncio
+async def test_debate_shares_law_and_round_two_rebuts_counsel() -> None:
+    fast, judge = FakeLLM("SAFE"), FakeLLM("UNFAVORABLE")
+    await MultiAgentDebate(fast, judge, max_rounds=2).run(
+        _finding("Thử việc theo thỏa thuận.", "UNFAVORABLE"), "employee", "labor_contract", evidence=[ART_25]
+    )
+    prompts = [p for _, p in [*fast.calls, *judge.calls]]
+    assert len(prompts) == 5
+    assert all(ART_25.content in p for p in prompts)
+    assert all("tối đa 120 từ" in p for _, p in fast.calls)
+    assert "Ý kiến số 2" in fast.calls[2][1]
+    assert "ILLEGAL|UNFAVORABLE|SAFE" in judge.calls[0][1]
+
+
+@pytest.mark.asyncio
+async def test_judge_is_not_overridden_by_regex_safe_list() -> None:
+    text = "Giám đốc theo Luật Doanh nghiệp áp dụng thời gian thử việc 180 ngày, không trả lương."
+    updated, _ = await MultiAgentDebate(FakeLLM("SAFE"), FakeLLM("ILLEGAL")).run(
+        _finding(text, "UNFAVORABLE"), "employee", "labor_contract", evidence=[ART_25]
+    )
+    assert updated.violation_type == "ILLEGAL"
+    assert [c.citation_key for c in updated.legal_citations] == ["BLLĐ 2019 - Điều 25"]
+
+
+@pytest.mark.asyncio
+async def test_rule_violation_keeps_verdict_but_uses_llm_redline() -> None:
+    redline = "Thời gian thử việc là 60 ngày, hưởng 85% mức lương chính thức."
+    llm = FakeLLM("ILLEGAL", redline)
+    out = await _dispatcher(llm).analyze_clause(
+        _clause("Thời gian thử việc của kỹ sư trình độ đại học là 90 ngày."),
+        "employee",
+        "labor_contract",
+        "full",
+    )
+    assert out.finding.suggested_redline == redline
+
+    updated, _ = await MultiAgentDebate(llm, FakeLLM("SAFE", redline)).run(
+        out.finding, "employee", "labor_contract", out.rule_violations, out.evidence
+    )
+    assert updated.violation_type == "ILLEGAL"
+    assert updated.suggested_redline == redline
+
+
+@pytest.mark.asyncio
+async def test_judge_overturns_rule_tool_only_with_stated_misread() -> None:
+    text = "Đủ 12 tháng được nghỉ 12 ngày hằng năm; cứ đủ 05 năm được tăng thêm 01 ngày phép."
+    violations = [{"citation_key": "BLLĐ 2019 - Điều 113", "message": "Nghỉ phép năm 1 ngày thấp hơn 12 ngày."}]
+    judge = FakeLLM("SAFE", text)
+
+    kept, _ = await MultiAgentDebate(FakeLLM("SAFE"), judge).run(
+        _finding(text, "ILLEGAL"), "employee", "labor_contract", violations, [ART_25]
+    )
+    assert kept.violation_type == "ILLEGAL"
+
+    judge.verdict["tool_error"] = "'01 ngày phép' là mức tăng thêm theo thâm niên."
+    overturned, _ = await MultiAgentDebate(FakeLLM("SAFE"), judge).run(
+        _finding(text, "ILLEGAL"), "employee", "labor_contract", violations, [ART_25]
+    )
+    assert overturned.violation_type == "SAFE"
+    assert "01 ngày phép" in overturned.debate_summary.judge_verdict
+
+
+def test_law_store_covers_every_expected_citation() -> None:
+    laws = [
+        item
+        for path in (ROOT / "data" / "laws").glob("*.json")
+        for item in json.loads(path.read_text(encoding="utf-8"))
+    ]
+    available = {f"{item['law_short']} - {item['article']}" for item in laws}
+    samples = json.loads((ROOT / "eval" / "dataset_200.json").read_text(encoding="utf-8"))
+    assert {c for s in samples for c in s["expected_citations"]} <= available

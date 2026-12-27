@@ -139,7 +139,7 @@ Các model chính:
 - Dùng `mcp.server.fastmcp.FastMCP("vn-contractguard-legal")`.
 - **4 Tools:**
   1. `search_law_db(query: str, law_name: str = "all", top_k: int = 4) -> dict`: Trả về `{"results": [{"law", "law_short", "article", "title", "content", "score"}], "query": query}`.
-  2. `web_search_legal_update(query: str) -> dict`: Nếu có `TAVILY_API_KEY` thì gọi web API, ngược lại tra cứu kho `data/laws/legal_updates.json` (Nghị định 145/2020/NĐ-CP, Nghị định 74/2024/NĐ-CP lương tối thiểu vùng, Nghị định 12/2022/NĐ-CP xử phạt vi phạm lao động) để đảm bảo chạy ổn định offline.
+  2. `web_search_legal_update(query: str) -> dict`: Nếu có `TAVILY_API_KEY` thì gọi web API, ngược lại tra cứu kho `data/laws/legal_updates.json` (Nghị định 145/2020/NĐ-CP, Nghị định 293/2025/NĐ-CP lương tối thiểu vùng, Nghị định 283/2026/NĐ-CP xử phạt vi phạm lao động) để đảm bảo chạy ổn định offline.
   3. `check_labor_rules(...) -> dict`: Local deterministic rule-based checker trả về danh sách vi phạm định lượng (`violations: list[dict]`) với đúng `law_short` & `article`:
      - Thử việc (`Điều 25 BLLĐ 2019`): >180 ngày (quản lý doanh nghiệp), >60 ngày (cao đẳng trở lên), >30 ngày (trung cấp/công nhân kỹ thuật), >6 ngày (công việc khác). **Lưu ý mẫu gài:** Nếu `job_level == "enterprise_manager"` và `probation_days <= 180` thì HỢP LỆ!
      - Lương thử việc (`Điều 26 BLLĐ 2019`): `< 85%` lương chính thức -> `ILLEGAL`.
