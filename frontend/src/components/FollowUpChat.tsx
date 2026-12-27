@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Loader2, MessageSquare, Send } from "lucide-react";
+import { Loader2, Send } from "lucide-react";
 import type { ChatTurn } from "../types";
 
 interface FollowUpChatProps {
@@ -26,73 +26,61 @@ export function FollowUpChat({ turns, loading, onSend }: FollowUpChatProps) {
   };
 
   return (
-    <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-5">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <MessageSquare className="h-4 w-4 text-indigo-400" />
-          <h3 className="text-sm font-semibold text-white">
-            Hỏi đáp nối tiếp (SessionMemory + Reasoning LLM)
-          </h3>
-        </div>
-        <div className="flex flex-wrap gap-1.5">
+    <section className="bg-ink px-4 py-14 text-white sm:px-6">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="mb-5 text-3xl sm:text-4xl">Hỏi thêm về hợp đồng này</h2>
+        <div className="mb-4 flex flex-wrap gap-2">
           {QUICK_PROMPTS.map((q) => (
             <button
               key={q}
               type="button"
               disabled={loading}
               onClick={() => onSend(q)}
-              className="rounded-lg border border-slate-700/80 bg-slate-950/70 px-2.5 py-1 text-xs text-slate-300 transition hover:border-indigo-500/40 hover:text-indigo-200 disabled:opacity-50"
+              className="btn border-white/40 bg-transparent text-left font-normal text-white hover:bg-white/15"
             >
               {q}
             </button>
           ))}
         </div>
-      </div>
 
-      {turns.length > 0 && (
-        <div className="mb-4 max-h-64 space-y-3 overflow-y-auto rounded-xl border border-slate-800/80 bg-slate-950/60 p-4">
-          {turns.map((turn, idx) => (
-            <div
-              key={idx}
-              className={`flex ${
-                turn.role === "user" ? "justify-end" : "justify-start"
-              }`}
-            >
+        {turns.length > 0 && (
+          <div aria-live="polite" className="mb-4 space-y-3">
+            {turns.map((turn, idx) => (
               <div
-                className={`max-w-[85%] rounded-xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-wrap ${
-                  turn.role === "user"
-                    ? "bg-indigo-600 text-white"
-                    : "border border-slate-800 bg-slate-900 text-slate-200"
+                key={idx}
+                className={`w-fit max-w-[92%] whitespace-pre-wrap rounded-2xl px-5 py-3 ${
+                  turn.role === "user" ? "ml-auto bg-white/15" : "bg-white text-ink"
                 }`}
               >
                 {turn.content}
               </div>
-            </div>
-          ))}
-        </div>
-      )}
+            ))}
+          </div>
+        )}
 
-      <form onSubmit={handleSubmit} className="flex gap-2">
-        <input
-          type="text"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="Đặt câu hỏi về bất kỳ điều khoản nào trong báo cáo..."
-          className="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 outline-none focus:border-indigo-500"
-        />
-        <button
-          type="submit"
-          disabled={loading || input.trim().length < 2}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          {loading ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <Send className="h-4 w-4" />
-          )}
-          Gửi
-        </button>
-      </form>
-    </div>
+        <form onSubmit={handleSubmit} className="flex gap-2">
+          <input
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            aria-label="Câu hỏi về hợp đồng"
+            placeholder="Ví dụ: Tôi có phải nộp bằng gốc không?"
+            className="field flex-1 rounded-full"
+          />
+          <button
+            type="submit"
+            disabled={loading || input.trim().length < 2}
+            className="btn border-transparent"
+          >
+            {loading ? (
+              <Loader2 aria-hidden="true" className="h-5 w-5 animate-spin" />
+            ) : (
+              <Send aria-hidden="true" className="h-5 w-5" />
+            )}
+            Gửi
+          </button>
+        </form>
+      </div>
+    </section>
   );
 }
