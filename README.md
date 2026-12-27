@@ -50,10 +50,22 @@ uv run vn-contractguard audit path/to/contract.pdf --role employee --contract-ty
 
 ---
 
-## 4. Chạy Streamlit Web UI
+## 4. Chạy Web UI (React + Vite + Tailwind + FastAPI)
 
+### Cách 1 — Chạy gộp 1 port duy nhất (Khuyên dùng khi demo)
 ```bash
-uv run streamlit run app.py
+cd frontend && npm install && npm run build && cd ..
+uv run vn-contractguard serve --port 8000
+# Mở trình duyệt tại http://127.0.0.1:8000
+```
+
+### Cách 2 — Chạy chế độ phát triển (Hot Reload)
+```bash
+# Terminal 1: FastAPI backend (port 8000)
+uv run vn-contractguard serve --port 8000 --reload
+
+# Terminal 2: Vite React dev server (port 5173, tự proxy /api -> 8000)
+cd frontend && npm run dev
 ```
 
 ---

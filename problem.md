@@ -127,7 +127,7 @@ flowchart TD
     
     J --> AGG
     AGG --> MEM["Session Memory & Follow-up Q&A"]
-    AGG --> OUT["Final Report (JSON + Streamlit UI + MD/CLI)"]
+    AGG --> OUT["Final Report (JSON + React/Vite UI + FastAPI + MD/CLI)"]
 ```
 
 ### 4.2. Đặc tả chi tiết 3 thành phần kỹ thuật
@@ -179,7 +179,7 @@ Triển khai độc lập bằng Python (`mcp` SDK), hỗ trợ cả 2 transport
 - **Orchestration Framework:** `LangGraph` (`StateGraph`) + `langchain-core`.
 - **Protocol:** `MCP Python SDK` (`mcp`, hỗ trợ `in_process` và `stdio`).
 - **Retrieval & Metrics:** Hybrid TF-IDF word + char-ngram cosine retriever (`scikit-learn`, `numpy`), dễ mở rộng sang Vector DB (`ChromaDB`/`Qdrant`).
-- **Giao diện & CLI:** `Typer` + `Rich` (`vn-contractguard audit`, `vn-contractguard mcp-info`) và `Streamlit` (`app.py`).
+- **Giao diện & CLI:** `Typer` + `Rich` (`vn-contractguard audit`, `vn-contractguard mcp-info`, `vn-contractguard serve`), Backend `FastAPI` (`src/vn_contractguard/api.py`), và Frontend `React + Vite + TypeScript + Tailwind CSS` (`frontend/`).
 - **Kiểm thử & Lint:** `pytest`, `pytest-asyncio`, `ruff`.
 
 ### 4.5. Kế hoạch đánh giá (Evaluation Specs — 4 tầng & 200 mẫu)
