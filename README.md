@@ -1,94 +1,158 @@
 # VN-ContractGuard
 
-**Hệ thống Đa tác tử Rà soát Rủi ro Hợp đồng Việt Nam** (Hợp đồng Lao động & Hợp đồng Dịch vụ/Freelance) ứng dụng **Agentic RAG**, **LangGraph Hybrid Multi-Agent Debate**, và **Model Context Protocol (MCP)**.
+Công cụ rà soát hợp đồng lao động và hợp đồng dịch vụ tại Việt Nam. Dán hợp đồng vào, hệ thống cho biết điều nào **trái luật**, điều nào **bất lợi**, kèm căn cứ pháp lý và câu nên sửa.
 
----
+Đồ án môn CS311, sử dụng ba kỹ thuật: **Agentic RAG**, **Multi-Agent Debate** (LangGraph) và **MCP**.
 
-## 1. Kiến trúc & 3 Kỹ thuật cốt lõi
+## Chạy trên máy của bạn
 
-1. **MCP Legal Server & Client (`src/vn_contractguard/mcp_server/`, `mcp_client.py`):**
-   - `FastMCP("vn-contractguard-legal")` hỗ trợ cả `in_process` (nhanh cho đánh giá hàng loạt) và `stdio` subprocess chuẩn MCP.
-   - **Kho luật (`data/laws/`):** 38 điều trọng tâm BLLĐ 2019 (bao gồm Điều 40), 18 điều BLDS 2015 & LTM 2005, cùng các văn bản cập nhật 2025–2026 (NĐ 145/2020/NĐ-CP, NĐ 293/2025/NĐ-CP lương tối thiểu vùng 2026, NĐ 283/2026/NĐ-CP xử phạt lao động, LDN 2020).
-   - **4 Tools:** `search_law_db`, `web_search_legal_update`, `check_labor_rules` (kiểm tra định lượng BLLĐ 2019 & LTM 2005), `export_review_report`.
-   - **3 Resources:** `law://checklists/labor_contract`, `law://checklists/service_contract`, `law://templates/redline_clauses`.
-   - **1 Prompt:** `prompt_clause_audit`.
+### 1. Cài công cụ (chỉ làm một lần)
 
-2. **Adaptive & Corrective Agentic RAG (`src/vn_contractguard/rag/agentic_rag.py`):**
-   - **Adaptive Strategy Router:** Tự động chọn `NO_RETRIEVAL` (điều khoản hành chính thuần túy), `SIMPLE_RAG`, hoặc `AGENTIC_RAG` (có số liệu, chế tài, bảo mật, hoặc ngôn ngữ đời thường).
-   - **Full Statutory Context & Corrective Loop (`max_retries = 2`):** Truyền toàn văn điều luật (`LegalCitation.prompt_text`) vào LLM; tự chấm điểm liên quan, viết lại truy vấn ngắn gọn (`Rewrite Query`) hoặc fallback sang `web_search_legal_update`.
+| Công cụ | Windows | macOS / Linux |
+|---|---|---|
+| [Git](https://git-scm.com/downloads) | `winget install Git.Git` | có sẵn hoặc cài qua trình quản lý gói |
+| [uv](https://docs.astral.sh/uv/getting-started/installation/) | `winget install astral-sh.uv` | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
+| [Node.js](https://nodejs.org/) bản LTS | `winget install OpenJS.NodeJS.LTS` | tải từ trang chủ |
 
-3. **LangGraph Hybrid Multi-Agent Orchestration & Debate (`src/vn_contractguard/agents/`):**
-   - `StateGraph`: `parse_and_mask` (deterministic, 0 LLM — ẩn danh PII: CCCD, SĐT, Email, STK) $\rightarrow$ `parallel_specialist_analysis` (`asyncio.gather` on-demand theo 5 nhóm chuyên môn) $\rightarrow$ `selective_debate` (`AdvocateAgent` $\leftrightarrow$ `CorporateCounselAgent` có phản biện vòng 2 và chia sẻ toàn văn luật $\rightarrow$ `JudgeAgent` tầng Reasoning LLM với cơ chế `tool_error` & **Citation Guardrail**) $\rightarrow$ `synthesize_report`.
-   - `SessionMemory` + `FollowUpAgent` hỗ trợ hỏi đáp tiếp theo dựa trên báo cáo và MCP.
+Cài xong thì **mở lại terminal**. Không cần cài Python riêng, `uv` sẽ tự tải đúng phiên bản.
 
----
-
-## 2. Cài đặt với `uv`
+### 2. Tải code và cài thư viện
 
 ```bash
+git clone https://github.com/tnklac/VN-ContractGuard.git
+cd VN-ContractGuard
 uv sync --extra dev
+cd frontend
+npm ci
+npm run build
+cd ..
 ```
 
-Tuỳ chọn cấu hình LLM trong `.env` (mặc định `LLM_PROVIDER=heuristic` chạy hoàn toàn offline, không cần API key):
+### 3. Mở ứng dụng
+
+```bash
+uv run vn-contractguard serve --port 8000
+```
+
+Mở http://127.0.0.1:8000, bấm **Mẫu HĐ Lao động**, rồi bấm **Kiểm tra hợp đồng**. Nhấn `Ctrl + C` trong terminal để tắt.
+
+Khi chưa cấu hình gì, ứng dụng chạy ở chế độ **offline**: có kết quả ngay và miễn phí, nhưng chỉ dò từ khóa và lời tranh luận là câu soạn sẵn. Muốn dùng AI thật, làm tiếp bước 4.
+
+### 4. Dùng AI thật
+
+Tạo file `.env` từ file mẫu:
+
+```bash
+cp .env.example .env
+```
+
+Mở `.env` và điền theo **một** trong hai cách:
+
+**Gemini** (lấy key tại [Google AI Studio](https://aistudio.google.com/apikey), có gói miễn phí nhưng giới hạn số lượt gọi):
 
 ```env
-LLM_PROVIDER=heuristic   # hoặc gemini | openai | ollama
-FAST_MODEL=gemini-2.5-flash
-REASONING_MODEL=gemini-2.5-pro
+LLM_PROVIDER=gemini
+FAST_MODEL=gemini-3.5-flash-lite
+REASONING_MODEL=gemini-3.5-flash-lite
+GEMINI_API_KEY=key_của_bạn
 ```
 
----
+**DeepSeek** (trả phí, cũng dùng được cho dịch vụ khác tương thích OpenAI):
 
-## 3. Sử dụng CLI
-
-```bash
-# Kiểm tra MCP Tools, Resources, Prompts
-uv run vn-contractguard mcp-info
-
-# Rà soát hợp đồng và xuất báo cáo Markdown
-uv run vn-contractguard audit path/to/contract.pdf --role employee --contract-type auto --mode full --output report.md
+```env
+LLM_PROVIDER=openai
+FAST_MODEL=deepseek-flash
+REASONING_MODEL=deepseek-flash
+OPENAI_API_KEY=key_của_bạn
+OPENAI_BASE_URL=https://api.deepseek.com
 ```
 
----
+Tắt server rồi chạy lại bước 3. Trên web, giữ ô **LLM Provider** là **Mặc định (.env)**. Một hợp đồng 5 điều mất khoảng 1 đến 2 phút.
 
-## 4. Chạy Web UI (React + Vite + Tailwind + FastAPI)
+> Không đưa file `.env` lên GitHub và không gửi key vào nhóm chat. Git đã bỏ qua file này.
 
-### Cách 1 — Chạy gộp 1 port duy nhất (Khuyên dùng khi demo)
+### Cập nhật khi có code mới
+
 ```bash
-cd frontend && npm install && npm run build && cd ..
-uv run vn-contractguard serve --port 8000
-# Mở trình duyệt tại http://127.0.0.1:8000
+git switch main
+git pull
+uv sync --extra dev
+cd frontend
+npm ci
+npm run build
+cd ..
 ```
 
-### Cách 2 — Chạy chế độ phát triển (Hot Reload)
+### Lỗi thường gặp
+
+| Hiện tượng | Cách xử lý |
+|---|---|
+| Không nhận lệnh `uv` hoặc `npm` | Mở lại terminal sau khi cài |
+| PowerShell báo `running scripts is disabled` khi chạy `npm` | Dùng `npm.cmd` thay cho `npm` |
+| Trang web báo `Not Found` | Chưa build giao diện: làm lại phần `frontend` ở bước 2 rồi khởi động lại server |
+| Vẫn thấy giao diện cũ | Build lại giao diện rồi nhấn `Ctrl + F5` |
+| Cổng 8000 đang bận | Đổi thành `--port 8001` và mở địa chỉ tương ứng |
+| AI báo lỗi model | Kiểm tra tên model trong `.env` khớp với `LLM_PROVIDER` |
+| Gemini rất chậm hoặc báo lỗi 429 | Hết lượt miễn phí tạm thời, chờ vài phút hoặc dùng chế độ offline |
+
+## Hệ thống hoạt động thế nào
+
+```text
+Hợp đồng
+  → Che thông tin cá nhân, tách từng điều        (không dùng AI)
+  → Tra luật + công cụ kiểm tra số liệu           (Agentic RAG, MCP)
+  → Chuyên viên AI gắn nhãn
+  → Điều bị nghi ngờ thì tranh luận               (Advocate ↔ Counsel → Judge)
+  → Báo cáo: điểm an toàn, căn cứ, câu sửa
+```
+
+- **Agentic RAG:** tự chọn cách tra luật. Kết quả chưa sát thì viết lại câu hỏi rồi tra lại, tối đa 2 lần.
+- **Debate có chọn lọc:** chỉ mở khi điều khoản bị gắn nhãn xấu hoặc AI chưa chắc chắn. Judge chỉ được trích điều luật có trong kho. Không có điều nào áp dụng trực tiếp thì không kết luận "trái luật".
+- **MCP:** cung cấp 4 công cụ (tra luật, tra văn bản cập nhật, kiểm tra số liệu, xuất báo cáo), 3 tài nguyên và 1 prompt mẫu.
+- **Kho luật:** 63 mục trong `data/laws/`, gồm Bộ luật Lao động 2019, Bộ luật Dân sự 2015, Luật Thương mại 2005 và các văn bản liên quan.
+
+Chi tiết thiết kế nằm trong [SPECS.md](SPECS.md), mô tả bài toán trong [problem.md](problem.md).
+
+## Dành cho người phát triển
+
+```text
+src/vn_contractguard/   agents/ (chuyên viên, debate), rag/, mcp_server/, llm/, api.py, cli.py
+frontend/               giao diện React + Vite + Tailwind
+data/laws/              kho luật
+eval/                   bộ 200 câu và script đánh giá
+tests/                  test tự động
+```
+
+**Sửa giao diện và thấy thay đổi ngay:** chạy hai terminal rồi mở http://localhost:5173.
+
 ```bash
-# Terminal 1: FastAPI backend (port 8000)
+# Terminal 1
 uv run vn-contractguard serve --port 8000 --reload
 
-# Terminal 2: Vite React dev server (port 5173, tự proxy /api -> 8000)
-cd frontend && npm run dev
+# Terminal 2
+cd frontend
+npm run dev
 ```
 
----
-
-## 5. Chạy MCP Server qua `stdio`
+**Kiểm tra trước khi tạo Pull Request:**
 
 ```bash
-uv run python -m vn_contractguard.mcp_server.server
+uv run pytest
+uv run ruff check src tests eval
 ```
 
----
-
-## 6. Kiểm thử & Đánh giá 200 mẫu (Ablation Study)
+**Dùng bằng dòng lệnh:**
 
 ```bash
-# Chạy toàn bộ 40 unit, integration, API & Spy LLM tests
-uv run pytest -v
-uv run ruff check src/ tests/ eval/
+uv run vn-contractguard audit hop_dong.pdf --role employee --output report.md
+uv run vn-contractguard mcp-info
+uv run python -m vn_contractguard.mcp_server.server   # chạy MCP server qua stdio
+```
 
-# Chạy đánh giá 4 cấu hình (zero_shot, simple_rag, agentic_rag, full) offline trên 200 mẫu
+**Đánh giá 4 chế độ** (`zero_shot`, `simple_rag`, `agentic_rag`, `full`) trên 200 câu:
+
+```bash
 uv run python eval/run_eval.py --provider heuristic
-
-# Hoặc chạy với LLM thật (hỗ trợ --limit, --concurrency, --delay, --output-suffix)
-uv run python eval/run_eval.py --provider openai --fast-model gpt-4.1-mini --reasoning-model gpt-5.4-mini --limit 40 --concurrency 8 --output-suffix _openai
 ```
+
+Lệnh trên chạy offline, miễn phí và ghi đè kết quả trong `eval/results/`. Chạy với AI thật (`--provider openai`) sẽ **tốn tiền**, nên thử trước với `--limit 20 --output-suffix _thu`.
