@@ -267,6 +267,8 @@ class HeuristicOfflineProvider(BaseLLMProvider):
 
     @staticmethod
     def _analyze_json(prompt: str, combined: str) -> dict[str, Any]:
+        # Scan the clause only: statutory text after this marker also contains signal phrases
+        combined = combined.split("căn cứ pháp lý")[0]
         violation_type = "SAFE"
         severity = "LOW"
         confidence = 0.85
@@ -317,8 +319,9 @@ class HeuristicOfflineProvider(BaseLLMProvider):
 
     @staticmethod
     def _generate_text_response(prompt: str, combined: str) -> str:
-        if "advocate" in combined or "bảo vệ quyền lợi" in combined:
+        role = combined.split("\n", 1)[0]
+        if "advocate" in role:
             return "Cần bảo vệ quyền lợi hợp pháp và tránh các điều khoản bất lợi hoặc trái luật."
-        if "counsel" in combined or "ngoại lệ pháp lý" in combined:
+        if "counsel" in role:
             return "Cần đối chiếu ngoại lệ pháp lý (quản lý doanh nghiệp, thỏa thuận dân sự, ngưỡng 8% LTM) trước khi kết luận."
         return "Đã hoàn tất phân tích điều khoản dựa trên căn cứ pháp lý được truy xuất."

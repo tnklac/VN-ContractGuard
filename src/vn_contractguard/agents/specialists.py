@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any, Literal
 
 from vn_contractguard.llm.base import BaseLLMProvider
+from vn_contractguard.llm.providers import HeuristicOfflineProvider
 from vn_contractguard.mcp_client import MCPClientWrapper
 from vn_contractguard.mcp_server.rules import extract_and_check_clause
 from vn_contractguard.models import (
@@ -33,6 +34,16 @@ _SPECIALIST_NAMES: dict[ClauseCategory, str] = {
     "working_time_leave": "WorkingTimeLeaveSpecialist",
     "admin_general": "AdminGeneralSpecialist",
 }
+
+# Shared by every ablation mode so that modes differ only in the technique under test
+LABEL_GUIDE = (
+    "Định nghĩa nhãn:\n"
+    "- ILLEGAL: trái quy định bắt buộc của pháp luật.\n"
+    "- UNFAVORABLE: không trái luật nhưng gây bất lợi đáng kể cho vai trò người dùng.\n"
+    "- SAFE: hợp pháp và không gây bất lợi đáng kể.\n"
+    "suggested_redline phải là câu chữ thay thế hoàn chỉnh, dùng được ngay trong hợp đồng; "
+    "nếu SAFE thì giữ nguyên điều khoản."
+)
 
 _UNFAVORABLE_PATTERNS: tuple[tuple[str, str, str], ...] = (
     (
@@ -114,6 +125,7 @@ class SpecialistOutput:
     finding: ClauseFinding
     rag_retries: int = 0
     rule_violations: list[dict[str, Any]] = field(default_factory=list)
+    evidence: list[LegalCitation] = field(default_factory=list)
     trace: list[TraceEvent] = field(default_factory=list)
 
 
@@ -191,15 +203,14 @@ class SpecialistDispatcher:
                 )
             )
 
-        citations_context = "\n".join(
-            f"- {c.citation_key}: {c.summary}" for c in rag_result.citations
-        )
+        citations_context = "\n".join(c.prompt_text for c in rag_result.citations)
         prompt = (
             f"Vai trò người dùng: {user_role}\n"
             f"Loại hợp đồng: {contract_type}\n"
             f"Nhóm điều khoản: {clause.category}\n"
             f"Điều khoản ({clause.clause_id}):\n{clause.text}\n\n"
             f"Căn cứ pháp lý truy xuất được:\n{citations_context or 'Không có'}\n\n"
+            f"{LABEL_GUIDE}\n\n"
             "Hãy phân tích và trả về JSON gồm: violation_type (ILLEGAL|UNFAVORABLE|SAFE), "
             "severity (LOW|MEDIUM|HIGH), confidence_score (0.0-1.0), reason, suggested_redline."
         )
@@ -215,13 +226,16 @@ class SpecialistDispatcher:
         confidence: float = parsed["confidence_score"]
         redline: str = parsed["suggested_redline"]
         citations = list(rag_result.citations)
+        # Regex signals below stand in for language understanding only when no real LLM is used
+        is_offline = isinstance(self.fast_llm, HeuristicOfflineProvider)
 
         # Apply deterministic rule violations in full mode (prioritize exact statutory citations)
         if rule_violations:
+            if is_offline or violation_type != "ILLEGAL":
+                redline = rule_violations[0].get("message", redline)
             violation_type = "ILLEGAL"
             severity = "HIGH"
             confidence = max(confidence, 0.94)
-            redline = rule_violations[0].get("message", redline)
             verified_citations = [
                 LegalCitation(
                     law=rv["law"],
@@ -242,7 +256,7 @@ class SpecialistDispatcher:
             citations = deduped
 
         # In agentic_rag and full modes, refine colloquial traps & unfavorable patterns
-        if mode in ("agentic_rag", "full") and violation_type != "ILLEGAL":
+        if is_offline and mode in ("agentic_rag", "full") and violation_type != "ILLEGAL":
             lower = clause.text.lower()
             for pattern, law, article, msg in _COLLOQUIAL_ILLEGAL_SIGNALS:
                 if re.search(pattern, lower):
@@ -262,7 +276,7 @@ class SpecialistDispatcher:
                         )
                     break
 
-        if violation_type == "SAFE":
+        if is_offline and violation_type == "SAFE":
             lower = clause.text.lower()
             for pattern, _reason, suggested in _UNFAVORABLE_PATTERNS:
                 if re.search(pattern, lower):
@@ -306,6 +320,7 @@ class SpecialistDispatcher:
             finding=finding,
             rag_retries=rag_result.retries,
             rule_violations=rule_violations,
+            evidence=rag_result.citations,
             trace=trace,
         )
 
@@ -319,7 +334,8 @@ class SpecialistDispatcher:
     ) -> SpecialistOutput:
         prompt = (
             f"Vai trò: {user_role} | Loại HĐ: {contract_type}\n"
-            f"Điều khoản ({clause.clause_id}): {clause.text}\n"
+            f"Điều khoản ({clause.clause_id}): {clause.text}\n\n"
+            f"{LABEL_GUIDE}\n\n"
             "Trả về JSON: violation_type (ILLEGAL|UNFAVORABLE|SAFE), "
             "severity (LOW|MEDIUM|HIGH), confidence_score, reason, suggested_redline."
         )
