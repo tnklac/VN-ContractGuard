@@ -4,16 +4,17 @@ from __future__ import annotations
 
 import pytest
 
-from vn_contractguard.config import Settings
-from vn_contractguard.llm.factory import get_llm_providers
+from vn_contractguard.llm.base import BaseLLMProvider
 from vn_contractguard.mcp_client import MCPClientWrapper
 from vn_contractguard.models import Clause
 from vn_contractguard.rag.agentic_rag import AgenticRAG
 
 
 @pytest.mark.asyncio
-async def test_adaptive_strategy_selection(offline_settings: Settings) -> None:
-    fast_llm, _ = get_llm_providers(offline_settings)
+async def test_adaptive_strategy_selection(
+    stub_llm_providers: tuple[BaseLLMProvider, BaseLLMProvider],
+) -> None:
+    fast_llm, _ = stub_llm_providers
     rag = AgenticRAG(mcp_client=MCPClientWrapper("in_process"), fast_llm=fast_llm)
 
     c_admin = Clause(
@@ -34,8 +35,10 @@ async def test_adaptive_strategy_selection(offline_settings: Settings) -> None:
 
 
 @pytest.mark.asyncio
-async def test_agentic_rag_colloquial_rewrite_and_max_retries(offline_settings: Settings) -> None:
-    fast_llm, _ = get_llm_providers(offline_settings)
+async def test_agentic_rag_colloquial_rewrite_and_max_retries(
+    stub_llm_providers: tuple[BaseLLMProvider, BaseLLMProvider],
+) -> None:
+    fast_llm, _ = stub_llm_providers
     client = MCPClientWrapper("in_process")
     rag = AgenticRAG(mcp_client=client, fast_llm=fast_llm)
 
@@ -67,8 +70,10 @@ async def test_agentic_rag_colloquial_rewrite_and_max_retries(offline_settings: 
 
 
 @pytest.mark.asyncio
-async def test_simple_rag_single_step(offline_settings: Settings) -> None:
-    fast_llm, _ = get_llm_providers(offline_settings)
+async def test_simple_rag_single_step(
+    stub_llm_providers: tuple[BaseLLMProvider, BaseLLMProvider],
+) -> None:
+    fast_llm, _ = stub_llm_providers
     client = MCPClientWrapper("in_process")
     rag = AgenticRAG(mcp_client=client, fast_llm=fast_llm)
 

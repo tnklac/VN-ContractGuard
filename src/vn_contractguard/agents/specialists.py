@@ -9,7 +9,6 @@ from dataclasses import dataclass, field
 from typing import Any, Literal
 
 from vn_contractguard.llm.base import BaseLLMProvider
-from vn_contractguard.llm.providers import HeuristicOfflineProvider
 from vn_contractguard.mcp_client import MCPClientWrapper
 from vn_contractguard.mcp_server.rules import extract_and_check_clause
 from vn_contractguard.models import (
@@ -43,78 +42,6 @@ LABEL_GUIDE = (
     "- SAFE: hợp pháp và không gây bất lợi đáng kể.\n"
     "suggested_redline phải là câu chữ thay thế hoàn chỉnh, dùng được ngay trong hợp đồng; "
     "nếu SAFE thì giữ nguyên điều khoản."
-)
-
-_UNFAVORABLE_PATTERNS: tuple[tuple[str, str, str], ...] = (
-    (
-        r"(?:không cạnh tranh|nca|hạn chế cạnh tranh)[^.\n]{0,100}?(?:18\s*tháng|2\s*năm|3\s*năm|24\s*tháng|36\s*tháng|vĩnh viễn|không giới hạn|không\s*(?:có\s*)?(?:trợ cấp|bồi hoàn|thanh toán|chi trả))",
-        "Điều khoản không cạnh tranh (NCA) quá rộng hoặc kéo dài 2-3 năm mà không có khoản bù đắp tài chính.",
-        "Giới hạn phạm vi không cạnh tranh tối đa 6-12 tháng cho bí mật kinh doanh cốt lõi và bổ sung khoản trợ cấp bù đắp hợp lý.",
-    ),
-    (
-        r"(?:sở hữu trí tuệ|bản quyền|sản phẩm|tác phẩm|ý tưởng)[^.\n]{0,100}?(?:ngoài giờ|cá nhân|riêng tư|tất cả mọi|bất kỳ ý tưởng|thiết bị cá nhân)",
-        "Điều khoản chuyển giao quyền sở hữu trí tuệ bao trùm cả sản phẩm cá nhân làm ngoài giờ.",
-        "Giới hạn quyền SHTT thuộc về công ty chỉ đối với sản phẩm tạo ra trong phạm vi công việc và sử dụng tài nguyên của công ty.",
-    ),
-    (
-        r"(?:thanh toán|trả thù lao|chi trả)[^.\n]{0,60}?(?:90\s*ngày|120\s*ngày|sau khi.*khách hàng.*trả|chờ.*khách hàng)",
-        "Thời hạn thanh toán kéo dài 90-120 ngày hoặc phụ thuộc bên thứ ba gây rủi ro dòng tiền.",
-        "Rút ngắn thời hạn thanh toán xuống tối đa 15-30 ngày kể từ ngày nghiệm thu hợp lệ.",
-    ),
-    (
-        r"(?:tự động gia hạn|tự động tái ký)[^.\n]{0,100}?(?:không cần thông báo|mặc nhiên|trừ khi.*trước\s*(?:60|90)\s*ngày|khóa)",
-        "Bẫy tự động gia hạn hợp đồng thiếu cơ chế thông báo minh bạch.",
-        "Yêu cầu xác nhận bằng văn bản hoặc thông báo trước ít nhất 15-30 ngày trước khi gia hạn.",
-    ),
-    (
-        r"(?:đơn phương thay đổi|toàn quyền điều chỉnh|tùy ý sửa đổi|có quyền thay đổi mà không cần)[^.\n]{0,80}?(?:phạm vi|kpi|chỉ tiêu|lương|thù lao|địa điểm|công việc|giá)",
-        "Một bên có quyền đơn phương thay đổi phạm vi công việc, KPI hoặc thù lao mà không cần thỏa thuận.",
-        "Mọi thay đổi về phạm vi công việc, KPI hoặc thù lao phải được hai bên thống nhất bằng phụ lục văn bản.",
-    ),
-    (
-        r"(?:miễn trừ toàn bộ trách nhiệm|không chịu bất kỳ trách nhiệm|bồi thường toàn bộ.*không giới hạn|chỉ.*một bên.*chấm dứt|đơn phương chấm dứt bất cứ lúc nào mà không)",
-        "Trách nhiệm bồi thường, quyền chấm dứt hoặc miễn trừ trách nhiệm mất cân xứng giữa hai bên.",
-        "Quy định giới hạn trách nhiệm (Liability Cap) và quyền chấm dứt hợp đồng đối xứng cho cả hai bên.",
-    ),
-)
-
-_COLLOQUIAL_ILLEGAL_SIGNALS: tuple[tuple[str, str, str, str], ...] = (
-    (
-        r"(?:nghỉ ngang|bắt đền)[^.\n]{0,80}?(?:triệu|tháng lương|tiền|phạt)",
-        "Bộ luật Lao động 2019",
-        "Điều 35",
-        "Yêu cầu bồi thường/bắt đền tùy tiện khi người lao động nghỉ việc vượt quá phạm vi chi phí đào tạo thực tế (BLLĐ 2019 Điều 35, Điều 62).",
-    ),
-    (
-        r"(?:giữ\s*(?:bản gốc|bản chính)?\s*(?:bằng|cccd|cmnd|hộ chiếu)|làm tin)(?!.*không giữ)",
-        "Bộ luật Lao động 2019",
-        "Điều 17",
-        "Cấm giữ bản chính giấy tờ tùy thân, văn bằng, chứng chỉ hoặc yêu cầu đặt cọc làm tin (BLLĐ 2019 Điều 17).",
-    ),
-    (
-        r"(?:trừ thẳng vào lương|trừ\s*\d*%?\s*lương|cắt\s*(?:giảm\s*)?(?:\d*%?\s*)?(?:tiền\s*)?lương|phạt tiền|phạt trễ)(?!\s*(?:không|cấm))",
-        "Bộ luật Lao động 2019",
-        "Điều 127",
-        "Cấm áp dụng hình thức phạt tiền hoặc cắt/trừ lương thay cho xử lý kỷ luật lao động (BLLĐ 2019 Điều 127).",
-    ),
-    (
-        r"(?:không đóng bảo hiểm|tự lo bảo hiểm|tự đóng bhxh|gộp.*bảo hiểm.*vào lương|quy đổi.*bhxh.*vào lương)",
-        "Bộ luật Lao động 2019",
-        "Điều 168",
-        "Không được thỏa thuận trốn đóng hoặc gộp bảo hiểm xã hội bắt buộc vào lương (BLLĐ 2019 Điều 168).",
-    ),
-    (
-        r"(?:gia hạn thử việc|thử việc lần 2|thử việc lại)",
-        "Bộ luật Lao động 2019",
-        "Điều 25",
-        "Chỉ được thử việc một lần đối với một công việc (BLLĐ 2019 Điều 25).",
-    ),
-    (
-        r"(?:bầu bí|mang thai|thai sản|nuôi con dưới 12 tháng)[^.\n]{0,60}?(?:sa thải|chấm dứt|cho nghỉ|buộc thôi việc)",
-        "Bộ luật Lao động 2019",
-        "Điều 137",
-        "Cấm sa thải hoặc đơn phương chấm dứt HĐLĐ với lao động nữ vì lý do mang thai, nghỉ thai sản hoặc nuôi con dưới 12 tháng tuổi (BLLĐ 2019 Điều 137).",
-    ),
 )
 
 
@@ -226,12 +153,10 @@ class SpecialistDispatcher:
         confidence: float = parsed["confidence_score"]
         redline: str = parsed["suggested_redline"]
         citations = list(rag_result.citations)
-        # Regex signals below stand in for language understanding only when no real LLM is used
-        is_offline = isinstance(self.fast_llm, HeuristicOfflineProvider)
 
         # Apply deterministic rule violations in full mode (prioritize exact statutory citations)
         if rule_violations:
-            if is_offline or violation_type != "ILLEGAL":
+            if violation_type != "ILLEGAL":
                 redline = rule_violations[0].get("message", redline)
             violation_type = "ILLEGAL"
             severity = "HIGH"
@@ -246,7 +171,6 @@ class SpecialistDispatcher:
                 )
                 for rv in rule_violations
             ]
-            # Deduplicate verified citations while prioritizing them over noisy RAG hits
             seen_keys: set[str] = set()
             deduped: list[LegalCitation] = []
             for c in verified_citations:
@@ -254,37 +178,6 @@ class SpecialistDispatcher:
                     seen_keys.add(c.citation_key)
                     deduped.append(c)
             citations = deduped
-
-        # In agentic_rag and full modes, refine colloquial traps & unfavorable patterns
-        if is_offline and mode in ("agentic_rag", "full") and violation_type != "ILLEGAL":
-            lower = clause.text.lower()
-            for pattern, law, article, msg in _COLLOQUIAL_ILLEGAL_SIGNALS:
-                if re.search(pattern, lower):
-                    violation_type = "ILLEGAL"
-                    severity = "HIGH"
-                    confidence = max(confidence, 0.88)
-                    redline = msg
-                    if not any(c.article == article for c in citations):
-                        citations.insert(
-                            0,
-                            LegalCitation(
-                                law=law,
-                                article=article,
-                                summary=msg,
-                                score=0.95,
-                            ),
-                        )
-                    break
-
-        if is_offline and violation_type == "SAFE":
-            lower = clause.text.lower()
-            for pattern, _reason, suggested in _UNFAVORABLE_PATTERNS:
-                if re.search(pattern, lower):
-                    violation_type = "UNFAVORABLE"
-                    severity = "MEDIUM"
-                    confidence = max(confidence, 0.82)
-                    redline = suggested
-                    break
 
         # Keep citations focused strictly on statutory violations (ILLEGAL)
         if violation_type == "ILLEGAL":

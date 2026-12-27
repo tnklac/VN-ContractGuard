@@ -245,7 +245,6 @@ export function InputPanel({
                 className="field font-normal"
               >
                 <option value="default">Mặc định (.env)</option>
-                <option value="heuristic">Offline Heuristic (0ms, không tốn API)</option>
                 <option value="gemini">Google Gemini</option>
                 <option value="openai">OpenAI</option>
                 <option value="ollama">Ollama Local</option>
