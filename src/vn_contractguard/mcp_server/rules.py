@@ -26,6 +26,19 @@ def _make_violation(
     }
 
 
+_JOB_LEVEL_LABELS = {
+    "enterprise_manager": "người quản lý doanh nghiệp",
+    "college_plus": "công việc cần trình độ cao đẳng trở lên",
+    "vocational_tech": "công việc cần trình độ trung cấp, công nhân kỹ thuật",
+    "other": "công việc khác",
+}
+_TERM_TYPE_LABELS = {
+    "indefinite": "không xác định thời hạn",
+    "12_to_36_months": "xác định thời hạn từ 12 đến 36 tháng",
+    "under_12_months": "xác định thời hạn dưới 12 tháng",
+}
+
+
 def check_labor_rules(
     probation_days: int | None = None,
     job_level: str = "college_plus",
@@ -71,7 +84,7 @@ def check_labor_rules(
                     article="Điều 25",
                     message=(
                         f"Thời gian thử việc {probation_days} ngày vượt mức tối đa "
-                        f"{max_days} ngày đối với nhóm '{job_level}'."
+                        f"{max_days} ngày đối với {_JOB_LEVEL_LABELS.get(job_level, job_level)}."
                     ),
                 )
             )
@@ -188,7 +201,7 @@ def check_labor_rules(
                     article="Điều 35",
                     message=(
                         f"Thời hạn báo trước {termination_notice_days} ngày ngắn hơn mức tối thiểu "
-                        f"{min_notice} ngày đối với loại hợp đồng '{contract_term_type}'."
+                        f"{min_notice} ngày đối với hợp đồng {_TERM_TYPE_LABELS[contract_term_type]}."
                     ),
                 )
             )
