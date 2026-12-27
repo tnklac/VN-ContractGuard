@@ -35,7 +35,7 @@
 │       ├── App.tsx
 │       ├── api.ts
 │       ├── types.ts
-│       └── components/                 # InputPanel, SummaryCards, ClauseInspector, FollowUpChat
+│       └── components/                 # InputPanel, LoadingPanel, VerdictBanner, ClauseItem, ProcessView, FollowUpChat, TechDetails
 ├── data/
 │   └── laws/
 │       ├── blld_2019.json              # Bộ luật Lao động 2019 (38 điều trọng tâm, gồm Điều 40)
