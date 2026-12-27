@@ -12,6 +12,8 @@ import httpx
 from vn_contractguard.llm.base import BaseLLMProvider
 
 _RETRYABLE_STATUS = {429, 500, 502, 503, 504}
+# Free-tier Gemini allows few requests per minute: a burst would use up every retry
+_GEMINI_MAX_CONCURRENCY = 4
 _REASONING_PREFIXES = ("o1", "o3", "o4", "gpt-5")
 
 
@@ -27,6 +29,7 @@ class GeminiProvider(BaseLLMProvider):
         self.api_key = api_key
         self.model_name = model_name
         self.max_retries = max_retries
+        self._semaphore = asyncio.Semaphore(_GEMINI_MAX_CONCURRENCY)
         self.total_calls = 0
         self.total_prompt_tokens = 0
         self.total_completion_tokens = 0
@@ -52,7 +55,7 @@ class GeminiProvider(BaseLLMProvider):
 
         last_exc: Exception | None = None
         data: dict[str, Any] = {}
-        async with httpx.AsyncClient(timeout=90.0) as client:
+        async with self._semaphore, httpx.AsyncClient(timeout=90.0) as client:
             for attempt in range(self.max_retries + 1):
                 try:
                     resp = await client.post(url, json=payload, headers=headers)

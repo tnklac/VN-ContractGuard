@@ -13,18 +13,18 @@ export function VerdictBanner({ report }: { report: AuditReport }) {
   const [lead, highlight, note] = {
     ILLEGAL: [
       "Chưa nên ký.",
-      `Có ${counts.ILLEGAL} điều trái luật.`,
-      "Hãy yêu cầu sửa các điều bên dưới trước khi ký. Mỗi điều đều có câu sửa để bạn sao chép.",
+      `Có ${counts.ILLEGAL} mục trái luật.`,
+      "Hãy yêu cầu sửa các mục bên dưới trước khi ký. Mỗi mục đều có câu sửa để bạn sao chép.",
     ],
     UNFAVORABLE: [
       "Nên thương lượng.",
-      `Có ${counts.UNFAVORABLE} điều bất lợi.`,
-      "Không phát hiện điều trái luật, nhưng bạn nên đề nghị sửa các điều bất lợi bên dưới.",
+      `Có ${counts.UNFAVORABLE} mục bất lợi.`,
+      "Không phát hiện mục trái luật, nhưng bạn nên đề nghị sửa các mục bất lợi bên dưới.",
     ],
     SAFE: [
       "Hợp đồng ổn.",
       "Chưa phát hiện vấn đề.",
-      `Đã kiểm tra ${findings.length} điều, không thấy điều nào trái luật hoặc bất lợi.`,
+      `Đã kiểm tra ${findings.length} mục, không thấy mục nào trái luật hoặc bất lợi.`,
     ],
   }[worst];
 
@@ -71,7 +71,7 @@ export function VerdictBanner({ report }: { report: AuditReport }) {
                   <div className="flex items-center gap-2 text-base font-semibold">
                     <Icon aria-hidden="true" className="h-5 w-5" />
                     {label}
-                    <span className="ml-auto">{counts[type]} điều</span>
+                    <span className="ml-auto">{counts[type]} mục</span>
                   </div>
                   <div className="mt-1 h-2 overflow-hidden rounded-full bg-sand">
                     <div

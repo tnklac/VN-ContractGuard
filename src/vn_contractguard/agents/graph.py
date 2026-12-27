@@ -28,7 +28,11 @@ from vn_contractguard.models import (
     TraceEvent,
     UserRole,
 )
-from vn_contractguard.parser.document_parser import detect_contract_type, split_clauses
+from vn_contractguard.parser.document_parser import (
+    detect_contract_type,
+    normalize_text,
+    split_clauses,
+)
 from vn_contractguard.parser.pii_masker import PIIMasker
 from vn_contractguard.rag.agentic_rag import AgenticRAG
 
@@ -113,7 +117,7 @@ class ContractAuditGraph:
         return final_state["report"], final_state.get("masked_text", raw_text)
 
     async def _node_parse_and_mask(self, state: ContractAuditState) -> dict:
-        raw_text = state["raw_text"]
+        raw_text = normalize_text(state["raw_text"])
         masked_text, pii_count, _mapping = self.pii_masker.mask(raw_text)
         contract_type = state["contract_type"]
         if contract_type == "auto":
@@ -209,7 +213,15 @@ class ContractAuditGraph:
         unfavorable_count = sum(1 for f in findings if f.violation_type == "UNFAVORABLE")
         safe_count = sum(1 for f in findings if f.violation_type == "SAFE")
 
-        penalty = illegal_count * 25 + unfavorable_count * 10 + min(len(missing), 3) * 3
+        # A long article is split into parts ("D3-1", "D3-2"): deduct once, for its worst part
+        points = {"ILLEGAL": 25, "UNFAVORABLE": 10, "SAFE": 0}
+        article_penalty: dict[str, int] = {}
+        for f in findings:
+            article = f.clause_id.split("-")[0]
+            article_penalty[article] = max(
+                article_penalty.get(article, 0), points[f.violation_type]
+            )
+        penalty = sum(article_penalty.values()) + min(len(missing), 3) * 3
         safety_score = max(0, min(100, 100 - penalty))
 
         overall_risk: Severity = "LOW"

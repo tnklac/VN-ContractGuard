@@ -55,7 +55,8 @@
 │       ├── parser/
 │       │   ├── __init__.py
 │       │   ├── pii_masker.py           # Ẩn danh CCCD, SĐT, Email, STK ngân hàng
-│       │   └── document_parser.py      # Đọc PDF/DOCX/TXT + tách điều khoản (Clause Splitter)
+│       │   ├── docx_reader.py          # Đọc DOCX: bảng + số thứ tự tự động của Word
+│       │   └── document_parser.py      # Đọc PDF/TXT, chuẩn hóa Unicode, tách điều khoản theo cấu trúc
 │       ├── mcp_server/
 │       │   ├── __init__.py
 │       │   ├── law_store.py            # Kho luật + Hybrid Retriever (BM25/TF-IDF + char-ngram)
@@ -193,7 +194,7 @@ Các model chính:
      - `AdvocateAgent` (bảo vệ quyền lợi `user_role`; từ vòng 2 nhận trực tiếp `counsel_view` vòng 1 để phản biện)
      - `CorporateCounselAgent` (kiểm tra ngoại lệ pháp lý, thông lệ thị trường — giúp **gỡ lỗi oan / giảm False Positive** cho các mẫu gài hợp lệ)
      - `JudgeAgent` (tầng Reasoning LLM): Chốt `violation_type`, `severity`, `suggested_redline` theo `LABEL_GUIDE` chung; có thể bác bỏ cảnh báo của rule tool nếu chỉ rõ cụm từ bị đọc nhầm (`tool_error`), không bị regex `_TRICKY_SAFE_PATTERNS` ghi đè khi chạy AI thật, và bắt buộc áp dụng **Citation Guardrail** (mọi cảnh báo `ILLEGAL` phải có $\ge 1$ `LegalCitation`; điều khoản `SAFE`/`UNFAVORABLE` làm sạch `legal_citations = []`).
-  4. `synthesize_report`: Tổng hợp `AuditReport`, đối chiếu checklist từ MCP resource `law://checklists/...`, tính `safety_score`.
+  4. `synthesize_report`: Tổng hợp `AuditReport`, đối chiếu checklist từ MCP resource `law://checklists/...`, tính `safety_score` (mỗi Điều chỉ trừ điểm một lần, theo phần nặng nhất).
 - **Pipeline Modes (cho Ablation Study trong Eval):**
   - `mode="zero_shot"`: Chỉ 1 LLM/heuristic cơ bản, không RAG, không Debate, không MCP local rules.
   - `mode="simple_rag"`: Simple RAG 1 bước (top-3, không grade/rewrite), không Debate, không MCP local rules.

@@ -16,7 +16,7 @@ export function LoadingPanel() {
         Đang kiểm tra hợp đồng
       </h2>
       <p className="max-w-xl text-mute">
-        Hệ thống đang tra luật và tranh luận từng điều, có thể mất 1 đến 2 phút.
+        Hệ thống đang tra luật và tranh luận từng điều, thường mất 1 đến 2 phút, hợp đồng dài có thể lâu hơn.
       </p>
       <p>Đã chạy {elapsed} giây</p>
     </div>
