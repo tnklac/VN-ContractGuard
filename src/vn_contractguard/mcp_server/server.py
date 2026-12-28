@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -16,7 +17,11 @@ from vn_contractguard.mcp_server.rules import check_labor_rules as _check_labor_
 from vn_contractguard.mcp_server.rules import extract_and_check_clause
 
 mcp = FastMCP("vn-contractguard-legal")
-_LAW_STORE = LawStore()
+
+
+@cache
+def _law_store() -> LawStore:
+    return LawStore()
 
 
 @mcp.tool()
@@ -25,8 +30,8 @@ def search_law_db(
     law_name: str = "all",
     top_k: int = 4,
 ) -> dict[str, Any]:
-    """Search Vietnamese statutory articles (BLLĐ 2019, BLDS 2015, LTM 2005, Nghị định)."""
-    results = _LAW_STORE.search(query=query, law_name=law_name, top_k=top_k)
+    """Search by topic or article. Name historical editions explicitly, e.g. law_name="BLLĐ 2012"."""
+    results = _law_store().search(query=query, law_name=law_name, top_k=top_k)
     return {"results": results, "query": query}
 
 

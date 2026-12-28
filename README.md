@@ -117,7 +117,7 @@ Hợp đồng
 - **5 chuyên viên AI:** các điều khoản được phân theo từ khóa, một chuyên viên có thể nhận nhiều điều và xét từng điều riêng. Cả năm dùng chung một mô hình, khác nhau ở phần hướng dẫn chuyên môn.
 - **Debate có chọn lọc:** chỉ mở khi điều khoản bị gắn nhãn xấu hoặc AI chưa chắc chắn (độ tin cậy dưới 85%), mỗi điều tranh luận riêng trong 2 vòng. Judge chỉ được trích điều luật có trong kho. Không có điều nào áp dụng trực tiếp thì không kết luận "trái luật".
 - **MCP:** giao thức để 5 chuyên viên lấy kết quả tra luật và kiểm tra số liệu từ một server chạy riêng (`stdio`). Server còn có công cụ xuất báo cáo.
-- **Kho luật:** 63 mục trong `data/laws/`, gồm Bộ luật Lao động 2019, Bộ luật Dân sự 2015, Luật Thương mại 2005 và các văn bản liên quan.
+- **[Kho luật](data/laws/README.md)** có 3.311 điều từ 32 văn bản. Tra cứu mặc định dùng 24 văn bản. Tám văn bản lịch sử cần được chỉ rõ, ví dụ `search_law_db(query="Điều 23", law_name="BLLĐ 2012")`. Hệ thống không tự chọn luật theo ngày ký.
 
 Chi tiết thiết kế nằm trong [docs/SPECS.md](docs/SPECS.md), mô tả bài toán trong [docs/problem.md](docs/problem.md).
 

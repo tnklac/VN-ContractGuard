@@ -267,13 +267,15 @@ class MultiAgentDebate:
         return updated, trace
 
     async def _load_law_catalog(self, query: str) -> dict[str, LegalCitation]:
-        """Every article in the law store keyed by citation key, so the Judge cites from a closed list."""
+        """Relevant articles keyed by citation key, so the Judge cites from a closed list."""
         assert self.mcp_client is not None
-        raw = await self.mcp_client.call_tool("search_law_db", {"query": query, "top_k": 200})
+        raw = await self.mcp_client.call_tool("search_law_db", {"query": query, "top_k": 40})
         articles = [
             LegalCitation(
                 law=item["law"],
                 law_short=item["law_short"],
+                source_url=item.get("source_url", ""),
+                edition=item.get("edition", ""),
                 article=item["article"],
                 summary=item["title"],
                 content=item["content"],

@@ -21,10 +21,12 @@ Tài liệu tra cứu cho người sửa code. Bài toán và ý tưởng nằm 
 
 ```text
 VN-ContractGuard/
-├── data/laws/               63 mục luật
-│   ├── blld_2019.json           Bộ luật Lao động 2019 (38)
-│   ├── blds_2015_ltm_2005.json  Bộ luật Dân sự 2015, Luật Thương mại 2005 (18)
-│   └── legal_updates.json       Nghị định, Luật Doanh nghiệp 2020 (7)
+├── data/laws/               3.311 điều từ 32 văn bản
+│   ├── texts/                   Nội dung từng điều, phiên bản, nguồn và trang PDF
+│   ├── blld_2012.json           Từ khóa và tóm tắt BLLĐ 2012
+│   ├── blld_2019.json           Từ khóa và tóm tắt BLLĐ 2019
+│   ├── blds_2015_ltm_2005.json  Từ khóa và tóm tắt BLDS, LTM
+│   └── legal_updates.json       Từ khóa và tóm tắt văn bản liên quan
 ├── src/vn_contractguard/
 │   ├── parser/              đọc file, ẩn dữ liệu cá nhân, tách và phân loại điều khoản
 │   ├── agents/
@@ -163,7 +165,7 @@ Khi đó hệ thống viết lại câu hỏi bằng từ điển thuật ngữ 
 
 **Ràng buộc sau khi Judge kết luận:**
 - Công cụ đã báo vi phạm thì giữ `ILLEGAL`, trừ khi Judge chỉ ra đúng cụm từ bị đọc nhầm (`tool_error`).
-- Công cụ không báo vi phạm thì Judge chọn điều luật từ danh mục có sẵn; điều không có trong kho bị loại.
+- Công cụ không báo vi phạm thì Judge chọn từ tối đa 40 kết quả phù hợp do MCP trả về; điều không có trong kho bị loại.
 - `ILLEGAL` mà không có căn cứ thì hạ xuống `UNFAVORABLE`.
 
 ## 8. Cấu hình (`.env`)

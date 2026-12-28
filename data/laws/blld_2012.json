@@ -1,0 +1,38 @@
+[
+  {
+    "law": "Bộ luật Lao động 2012",
+    "law_short": "BLLĐ 2012",
+    "article": "Điều 23",
+    "title": "Nội dung hợp đồng lao động",
+    "content": "Các nội dung chính gồm thông tin nhận diện và địa chỉ các bên, người đại diện, việc làm, nơi làm, thời hạn, mức lương, phương thức và kỳ trả, phụ cấp và khoản bổ sung, nâng bậc và nâng lương, giờ làm và nghỉ, bảo hộ, bảo hiểm xã hội và y tế, đào tạo và nâng cao kỹ năng. Có thể thỏa thuận bằng văn bản về bảo vệ bí mật kinh doanh hoặc công nghệ đối với công việc liên quan trực tiếp. Nông, lâm, ngư, diêm nghiệp có ngoại lệ theo loại việc. Chính phủ quy định nội dung khi thuê giám đốc doanh nghiệp có vốn nhà nước.",
+    "keywords": ["nội dung hợp đồng", "mức lương", "kỳ trả lương", "địa điểm làm việc", "phụ cấp", "bảo hiểm"],
+    "source_url": "https://vanban.chinhphu.vn/?docid=163542&pageid=27160",
+    "historical": true,
+    "effective_from": "2013-05-01",
+    "effective_until": "2020-12-31"
+  },
+  {
+    "law": "Bộ luật Lao động 2012",
+    "law_short": "BLLĐ 2012",
+    "article": "Điều 104",
+    "title": "Thời giờ làm việc bình thường",
+    "content": "Theo chế độ ngày, giới hạn là 8 giờ/ngày và 48 giờ/tuần. Nếu tổ chức theo tuần thì tối đa 10 giờ/ngày và 48 giờ/tuần. Người sử dụng lao động phải thông báo cách bố trí theo giờ, ngày hoặc tuần. Nhà nước khuyến khích tuần 40 giờ. Công việc đặc biệt nặng nhọc, độc hại, nguy hiểm thuộc danh mục có giới hạn 6 giờ/ngày.",
+    "keywords": ["thời giờ làm việc", "giờ bình thường", "48 giờ", "8 giờ", "giờ/tuần", "giờ/ngày"],
+    "source_url": "https://vanban.chinhphu.vn/?docid=163542&pageid=27160",
+    "historical": true,
+    "effective_from": "2013-05-01",
+    "effective_until": "2020-12-31"
+  },
+  {
+    "law": "Bộ luật Lao động 2012",
+    "law_short": "BLLĐ 2012",
+    "article": "Điều 110",
+    "title": "Nghỉ hằng tuần",
+    "content": "Người lao động có ít nhất 24 giờ nghỉ liền mỗi tuần. Trường hợp đặc biệt do chu kỳ lao động không thể nghỉ mỗi tuần thì phải bảo đảm bình quân tối thiểu 4 ngày nghỉ mỗi tháng. Người sử dụng lao động chọn Chủ nhật hoặc một ngày cố định khác trong tuần và ghi vào nội quy.",
+    "keywords": ["nghỉ hằng tuần", "nghỉ hàng tuần", "nghỉ tuần", "24 giờ liên tục", "chủ nhật", "7 ngày/tuần"],
+    "source_url": "https://vanban.chinhphu.vn/?docid=163542&pageid=27160",
+    "historical": true,
+    "effective_from": "2013-05-01",
+    "effective_until": "2020-12-31"
+  }
+]
