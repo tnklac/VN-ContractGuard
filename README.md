@@ -67,7 +67,7 @@ OPENAI_API_KEY=key_của_bạn
 OPENAI_BASE_URL=https://api.deepseek.com
 ```
 
-Tắt server rồi chạy lại bước 3. Trên web, giữ ô **LLM Provider** là **Mặc định (.env)**. Hợp đồng 5 điều ngắn mất khoảng 1 đến 2 phút. Hợp đồng dài nhiều trang có thể mất 5 phút hoặc hơn với Gemini miễn phí, do giới hạn số lượt gọi mỗi phút.
+Tắt server rồi chạy lại bước 3. Hợp đồng 5 điều ngắn mất khoảng 1 đến 2 phút. Hợp đồng dài nhiều trang có thể mất 5 phút hoặc hơn với Gemini miễn phí, do giới hạn số lượt gọi mỗi phút.
 
 > Không đưa file `.env` lên GitHub và không gửi key vào nhóm chat. Git đã bỏ qua file này.
 

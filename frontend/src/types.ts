@@ -1,7 +1,5 @@
 export type UserRole = "employee" | "freelancer" | "employer";
 export type ContractType = "auto" | "labor_contract" | "service_contract";
-export type PipelineMode = "full" | "agentic_rag" | "simple_rag" | "zero_shot";
-export type ProviderChoice = "default" | "heuristic" | "gemini" | "openai" | "ollama";
 export type Severity = "LOW" | "MEDIUM" | "HIGH";
 export type ViolationType = "ILLEGAL" | "UNFAVORABLE" | "SAFE";
 export type RAGStrategy = "NO_RETRIEVAL" | "SIMPLE_RAG" | "AGENTIC_RAG";
@@ -75,19 +73,6 @@ export interface AuditResponse {
   reasoning_model: string;
   masked_text: string;
   report: AuditReport;
-}
-
-export interface HealthResponse {
-  status: string;
-  llm_provider: string;
-  fast_model: string;
-  reasoning_model: string;
-  mcp: {
-    transport: string;
-    tools: string[];
-    resources: string[];
-    prompts: string[];
-  };
 }
 
 export interface SampleContract {
