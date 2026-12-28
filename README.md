@@ -97,9 +97,10 @@ cd ..
 
 ## Hợp đồng nào dùng được
 
-- File Word (`.docx`), PDF có chữ, `.txt`, `.md`, hoặc dán văn bản. Đọc được cả bảng và số thứ tự tự động của Word.
+- File Word (`.docx`), PDF có chữ, PDF scan, `.txt`, `.md`, hoặc dán văn bản. Đọc được cả bảng và số thứ tự tự động của Word.
 - Nhận các kiểu tiêu đề `Điều 1`, `I.`, `1.`, `1/` và mục con `1.1`, `1.1.1`. Điều dài được tách theo mục con.
-- **Chưa hỗ trợ:** PDF scan hoặc ảnh chụp, file `.doc` cũ, hợp đồng chỉ có tiếng Anh. Hợp đồng không đánh số vẫn chạy nhưng chỉ được chia theo độ dài.
+- **PDF scan** được nhận dạng chữ ngay trên máy, mất khoảng 5 đến 10 giây mỗi hợp đồng. Bản scan mờ có thể bị đọc sai chữ, nên hãy đối chiếu lại với bản gốc.
+- **Chưa hỗ trợ:** ảnh chụp rời (`.jpg`, `.png`), file `.doc` cũ, hợp đồng chỉ có tiếng Anh. Hợp đồng không đánh số vẫn chạy nhưng chỉ được chia theo độ dài.
 
 ## Hệ thống hoạt động thế nào
 

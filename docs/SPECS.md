@@ -12,7 +12,7 @@ Tài liệu tra cứu cho người sửa code. Bài toán và ý tưởng nằm 
 | Điều phối agent | LangGraph |
 | Công cụ | MCP Python SDK, giao tiếp qua `stdio` |
 | Tra luật | scikit-learn (TF-IDF theo từ và theo cụm ký tự, cộng điểm khi khớp từ khóa hoặc số điều) |
-| Đọc file | pypdf, python-docx |
+| Đọc file | pypdf, python-docx; PDF scan dùng Tesseract chạy trên máy (tesserocr, pypdfium2) |
 | Backend, CLI | FastAPI, Typer |
 | Giao diện | React 19, Vite, TypeScript, Tailwind CSS 4 |
 | Kiểm thử | pytest, ruff |
@@ -47,7 +47,7 @@ VN-ContractGuard/
 │   ├── api.py               web backend
 │   └── cli.py               lệnh vn-contractguard
 ├── frontend/                giao diện web
-├── eval/                    script tính điểm
+├── eval/                    chấm điểm trên 20 hợp đồng scan (`run_eval.py`)
 ├── tests/                   test tự động
 └── docs/                    tài liệu
 ```

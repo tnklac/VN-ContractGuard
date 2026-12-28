@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from pathlib import Path
 from typing import Self
 
@@ -74,7 +75,8 @@ class ContractGuardPipeline:
         mode: PipelineMode = "full",
     ) -> AuditReport:
         """Parse a PDF/DOCX/TXT/MD contract file and run the full audit pipeline."""
-        text = parse_document(Path(file_path))
+        # Scanned pages take seconds to read, so keep the event loop free
+        text = await asyncio.to_thread(parse_document, Path(file_path))
         return await self.audit_text(
             text=text,
             user_role=user_role,

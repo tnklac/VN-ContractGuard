@@ -11,6 +11,7 @@ from pypdf import PdfReader
 
 from vn_contractguard.models import Clause, ClauseCategory, ContractType
 from vn_contractguard.parser.docx_reader import read_docx
+from vn_contractguard.parser.ocr import ocr_pages
 
 # Clauses with more Vietnamese text than this are split into smaller parts
 _MAX_CLAUSE_CHARS = 800
@@ -160,8 +161,11 @@ def _read_file_path(path: Path) -> str:
     if suffix in {".txt", ".md"}:
         return path.read_text(encoding="utf-8")
     if suffix == ".pdf":
-        reader = PdfReader(str(path))
-        pages = [page.extract_text() or "" for page in reader.pages]
+        pages = [page.extract_text() or "" for page in PdfReader(str(path)).pages]
+        scanned = [i for i, text in enumerate(pages) if not text.strip()]
+        if scanned:
+            for i, text in ocr_pages(path, scanned).items():
+                pages[i] = text
         return "\n".join(pages).strip()
     if suffix == ".docx":
         return read_docx(path)

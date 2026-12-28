@@ -144,5 +144,6 @@ Code đếm từ khóa để phân điều khoản. Một agent có thể nhận
 - **Phân điều khoản bằng từ khóa có thể nhầm nhóm.** Để giảm ảnh hưởng, mọi agent đều được dặn xét cả nội dung ngoài chuyên môn, và công cụ kiểm tra số liệu chạy cho mọi điều khoản.
 - **Chưa phát hiện mâu thuẫn giữa hai điều khoản**, vì mỗi điều được xét riêng. Có thể thêm một bước đối chiếu chéo trước khi làm báo cáo.
 - **Phạm vi áp dụng luật** cần được đối chiếu theo thời điểm. [Kho luật](../data/laws/README.md) phân biệt 24 văn bản mặc định với 8 văn bản lịch sử.
-- **Chưa đọc được** PDF scan, ảnh chụp và hợp đồng tiếng Anh.
+- **PDF scan** đọc được nhưng có thể sai chữ khi bản scan mờ. Chưa đọc được ảnh chụp rời và hợp đồng tiếng Anh.
+- **Nhãn đánh giá do AI đề xuất**, nên điểm đo mức khớp với nhãn, chưa phải độ đúng về pháp lý.
 - **Kết quả chỉ để tham khảo**, không thay thế tư vấn của luật sư.
