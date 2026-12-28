@@ -1,4 +1,4 @@
-"""FastMCP server exposing Vietnamese legal tools, checklists, and audit prompts."""
+"""FastMCP server exposing Vietnamese legal tools and checklists."""
 
 from __future__ import annotations
 
@@ -177,32 +177,6 @@ def checklist_service_contract() -> str:
         },
         ensure_ascii=False,
         indent=2,
-    )
-
-
-@mcp.resource("law://templates/redline_clauses")
-def template_redline_clauses() -> str:
-    """Standard compliant redline templates for common risky Vietnamese contract clauses."""
-    return json.dumps(
-        {
-            "probation_salary": "Tiền lương trong thời gian thử việc bằng ít nhất 85% mức lương chính thức của công việc đó (Điều 26 BLLĐ 2019).",
-            "id_retention": "Người sử dụng lao động chỉ đối chiếu bản sao chứng thực giấy tờ tùy thân và văn bằng, không giữ bản chính và không yêu cầu đặt cọc (Điều 17 BLLĐ 2019).",
-            "disciplinary_fine": "Mọi hành vi vi phạm kỷ luật được xử lý theo các hình thức tại Điều 124 BLLĐ 2019, không áp dụng phạt tiền hoặc cắt lương.",
-            "commercial_penalty": "Mức phạt vi phạm hợp đồng không vượt quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm (Điều 301 LTM 2005).",
-        },
-        ensure_ascii=False,
-        indent=2,
-    )
-
-
-@mcp.prompt()
-def prompt_clause_audit(clause_text: str, user_role: str = "employee") -> str:
-    """Prompt template for auditing a Vietnamese contract clause."""
-    return (
-        f"Bạn là chuyên gia pháp lý hợp đồng Việt Nam đang bảo vệ quyền lợi cho '{user_role}'.\n"
-        f"Hãy rà soát điều khoản sau theo BLLĐ 2019, BLDS 2015, và LTM 2005:\n\n"
-        f"{clause_text}\n\n"
-        "Trả về đánh giá: ILLEGAL / UNFAVORABLE / SAFE, kèm điều luật cụ thể và đề xuất sửa đổi."
     )
 
 

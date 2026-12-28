@@ -111,16 +111,15 @@ def audit_cmd(
 
 @app.command("mcp-info")
 def mcp_info_cmd() -> None:
-    """Inspect MCP server Tools, Resources, and Prompts."""
+    """Inspect MCP server Tools and Resources."""
 
     async def _inspect():
         async with MCPClientWrapper() as client:
             tools = await client.list_tools()
             resources = await client.list_resources()
-            prompts = await client.list_prompts()
-        return tools, resources, prompts
+        return tools, resources
 
-    tools, resources, prompts = asyncio.run(_inspect())
+    tools, resources = asyncio.run(_inspect())
 
     t_table = Table(title="MCP Tools")
     t_table.add_column("Name", style="cyan")
@@ -129,13 +128,10 @@ def mcp_info_cmd() -> None:
         t_table.add_row(t["name"], t["description"])
     console.print(t_table)
 
-    r_table = Table(title="MCP Resources & Prompts")
-    r_table.add_column("Type", style="magenta")
-    r_table.add_column("URI / Name", style="cyan")
+    r_table = Table(title="MCP Resources")
+    r_table.add_column("URI", style="cyan")
     for r in resources:
-        r_table.add_row("Resource", r["uri"])
-    for p in prompts:
-        r_table.add_row("Prompt", p["name"])
+        r_table.add_row(r["uri"])
     console.print(r_table)
 
 

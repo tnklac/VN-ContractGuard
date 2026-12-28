@@ -206,7 +206,6 @@ async def health() -> dict[str, Any]:
     client: MCPClientWrapper = app.state.mcp
     tools = await client.list_tools()
     resources = await client.list_resources()
-    prompts = await client.list_prompts()
 
     return {
         "status": "ok",
@@ -216,7 +215,6 @@ async def health() -> dict[str, Any]:
         "mcp": {
             "tools": [t["name"] for t in tools],
             "resources": [r["uri"] for r in resources],
-            "prompts": [p["name"] for p in prompts],
         },
     }
 

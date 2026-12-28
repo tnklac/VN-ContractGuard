@@ -1,4 +1,4 @@
-"""MCP client: every tool, resource and prompt goes to the MCP server process over stdio."""
+"""MCP client: every tool and resource goes to the MCP server process over stdio."""
 
 from __future__ import annotations
 
@@ -86,13 +86,6 @@ class MCPClientWrapper:
         res = await self._session.list_resources()
         return [{"uri": str(r.uri), "name": r.name or ""} for r in res.resources]
 
-    async def list_prompts(self) -> list[dict[str, Any]]:
-        """List available MCP prompts."""
-        await self.connect()
-        assert self._session is not None
-        res = await self._session.list_prompts()
-        return [{"name": p.name, "description": p.description or ""} for p in res.prompts]
-
     async def call_tool(
         self,
         name: str,
@@ -144,17 +137,3 @@ class MCPClientWrapper:
             return "\n".join(parts)
         except (KeyError, TypeError, ValueError, OSError, RuntimeError, MCPError) as exc:
             return json.dumps({"error": str(exc), "uri": uri}, ensure_ascii=False)
-
-    async def get_prompt(
-        self,
-        name: str,
-        arguments: dict[str, str] | None = None,
-    ) -> str:
-        """Render an MCP prompt."""
-        args = arguments or {}
-        await self.connect()
-        assert self._session is not None
-        res = await self._session.get_prompt(name, args)
-        return "\n".join(
-            getattr(m.content, "text", str(m.content)) for m in res.messages
-        )

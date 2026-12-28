@@ -35,7 +35,7 @@ VN-ContractGuard/
 │   ├── rag/agentic_rag.py   chọn cách tra luật, tra lại khi chưa sát
 │   ├── mcp_client.py        đường duy nhất để agent gọi công cụ
 │   ├── mcp_server/          MCP server, chạy ở tiến trình riêng
-│   │   ├── server.py            khai báo tools, resources, prompt
+│   │   ├── server.py            khai báo tools, resources
 │   │   ├── law_store.py         kho luật và tìm kiếm
 │   │   └── rules.py             so số liệu với luật
 │   ├── llm/                 Gemini, OpenAI/DeepSeek, Ollama
@@ -113,12 +113,7 @@ MCP là giao thức giữa 5 agent với phần tra luật (`search_law_db`) và
 | `check_labor_rules` | `clause_text`, `contract_type`, `contract_context` | Kiểm tra mọi điều khoản ở chế độ `full` |
 | `export_review_report` | `report_json`, `output_path`, `fmt` | Xuất báo cáo `.md` hoặc `.json` |
 
-**3 resources, 1 prompt**
-
-| Tên | Trạng thái |
-|---|---|
-| `law://checklists/labor_contract`, `law://checklists/service_contract` | Dùng để tìm nội dung bắt buộc còn thiếu |
-| `law://templates/redline_clauses`, `prompt_clause_audit` | Có sẵn cho MCP client khác, hệ thống chưa dùng tới |
+**2 resources:** `law://checklists/labor_contract` và `law://checklists/service_contract`, danh sách nội dung bắt buộc để tìm phần hợp đồng còn thiếu.
 
 ### Quy tắc trong `check_labor_rules`
 
