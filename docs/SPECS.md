@@ -1,235 +1,191 @@
-# Technical Specifications — VN-ContractGuard
+# Đặc tả kỹ thuật
 
-> **Vai trò tài liệu:** Đặc tả kỹ thuật chi tiết làm chuẩn duy nhất (Single Source of Truth) cho các thành viên `dev-core`, `dev-agents`, `tester`, và `reviewer`.
-
----
-
-## 1. Tổng quan hệ thống & Tech Stack
-
-- **Python Runtime:** Python `3.12` (quản lý bằng `uv`).
-- **Core Frameworks:**
-  - **Orchestration:** `langgraph` (`StateGraph`) + `langchain-core`
-  - **Protocol:** `mcp` (`FastMCP` server + MCP client)
-  - **Data Models:** `pydantic>=2.7`
-  - **Document Parsing:** `pypdf` (PDF), `python-docx` (DOCX)
-  - **Retrieval & Metrics:** `scikit-learn`, `numpy` (Vietnamese-aware TF-IDF + char-ngram hybrid BM25/cosine retriever, không phụ thuộc download model nặng, hỗ trợ pluggable embedding)
-  - **CLI & Web UI:** `typer`, `rich`, `fastapi`, `uvicorn`, và `frontend/` (`React 19 + Vite + TypeScript + Tailwind CSS v4`)
-  - **Testing:** `pytest`, `pytest-asyncio`, `ruff`
+Tài liệu tra cứu cho người sửa code. Bài toán và ý tưởng nằm trong [problem.md](problem.md).
 
 ---
 
-## 2. Cấu trúc thư mục chuẩn
+## 1. Công nghệ
+
+| Phần | Công nghệ |
+|---|---|
+| Ngôn ngữ | Python 3.12, quản lý bằng `uv` |
+| Điều phối agent | LangGraph |
+| Công cụ | MCP Python SDK, giao tiếp qua `stdio` |
+| Tra luật | scikit-learn (TF-IDF theo từ và theo cụm ký tự, cộng điểm khi khớp từ khóa hoặc số điều) |
+| Đọc file | pypdf, python-docx |
+| Backend, CLI | FastAPI, Typer |
+| Giao diện | React 19, Vite, TypeScript, Tailwind CSS 4 |
+| Kiểm thử | pytest, ruff |
+
+## 2. Cấu trúc thư mục
 
 ```text
-/home/cyme/tnisl/cs311/do_an_new/
-├── README.md
-├── pyproject.toml
-├── .env.example
-├── docs/
-│   ├── problem.md
-│   ├── SPECS.md
-│   ├── REVIEW.md
-│   └── Buổi 7_Agentic.pdf
-├── frontend/                           # React 19 + Vite + TypeScript + Tailwind CSS UI
-│   ├── package.json
-│   ├── vite.config.ts
-│   └── src/
-│       ├── App.tsx
-│       ├── api.ts
-│       ├── types.ts
-│       └── components/                 # InputPanel, LoadingPanel, VerdictBanner, ClauseItem, ProcessView, FollowUpChat, TechDetails
-├── data/
-│   └── laws/
-│       ├── blld_2019.json              # Bộ luật Lao động 2019 (38 điều trọng tâm, gồm Điều 40)
-│       ├── blds_2015_ltm_2005.json     # Bộ luật Dân sự 2015 & Luật Thương mại 2005
-│       └── legal_updates.json          # NĐ 145/2020, NĐ 293/2025, NĐ 283/2026, LDN 2020
-├── src/
-│   └── vn_contractguard/
-│       ├── __init__.py
-│       ├── api.py                      # FastAPI backend + SPA static server
-│       ├── config.py                   # Settings từ env (.env)
-│       ├── models.py                   # Pydantic v2 schemas (Input, Clause, Finding, AuditReport, State)
-│       ├── llm/
-│       │   ├── __init__.py
-│       │   ├── base.py                 # BaseLLMProvider interface
-│       │   ├── providers.py            # Gemini (Semaphore=4 + retryDelay), OpenAI-compatible, Ollama
-│       │   └── factory.py              # Model-tier factory (fast_llm vs reasoning_llm)
-│       ├── parser/
-│       │   ├── __init__.py
-│       │   ├── pii_masker.py           # Ẩn danh CCCD, SĐT, Email, STK ngân hàng
-│       │   ├── docx_reader.py          # Đọc DOCX: bảng + số thứ tự tự động của Word
-│       │   └── document_parser.py      # Đọc PDF/TXT, chuẩn hóa Unicode, tách điều khoản theo cấu trúc
-│       ├── mcp_server/
-│       │   ├── __init__.py
-│       │   ├── law_store.py            # Kho luật + Hybrid Retriever (BM25/TF-IDF + char-ngram)
-│       │   ├── rules.py                # Local deterministic rule-based checkers (BLLĐ 2019, BLDS/LTM)
-│       │   └── server.py               # FastMCP server (Tools, Resources, Prompts)
-│       ├── mcp_client.py               # MCPClientWrapper (stdio discovery + call metrics)
-│       ├── rag/
-│       │   ├── __init__.py
-│       │   └── agentic_rag.py          # Adaptive strategy + Corrective loop (Retrieve->Grade->Rewrite/Web)
-│       ├── agents/
-│       │   ├── __init__.py
-│       │   ├── specialists.py          # Parallel Specialist Agents theo nhóm điều khoản
-│       │   ├── debate.py               # Multi-Agent Debate (Advocate vs Counsel -> Judge)
-│       │   ├── memory.py               # Session memory + Follow-up Q&A agent
-│       │   └── graph.py                # LangGraph StateGraph Hybrid Orchestrator
-│       ├── pipeline.py                 # High-level E2E ContractGuardPipeline facade
-│       └── cli.py                      # CLI entrypoint (`vn-contractguard`)
-├── tests/
-│   ├── conftest.py
-│   ├── test_parser_and_pii.py
-│   ├── test_mcp_server_and_client.py
-│   ├── test_rules.py
-│   ├── test_agentic_rag.py
-│   ├── test_debate_and_graph.py
-│   ├── test_memory_and_cli.py
-│   ├── test_api.py
-│   ├── test_live_llm_prompts.py        # Spy LLM prompt tests & KB 17/17 coverage test
-│   └── test_e2e.py
-└── eval/
-    ├── generate_dataset.py             # Script sinh & kiểm định bộ 200 mẫu chuẩn
-    ├── dataset_200.json                # 200 mẫu (ILLEGAL, UNFAVORABLE, SAFE + mẫu gài)
-    ├── metrics.py                      # Precision/Recall/F1, FPR, Citation Acc, Self-Correction, Latency
-    ├── run_eval.py                     # Chạy 4 cấu hình Ablation Study trên 200 mẫu
-    └── results/
-        ├── eval_summary.json
-        └── eval_report.md
+VN-ContractGuard/
+├── data/laws/               63 mục luật
+│   ├── blld_2019.json           Bộ luật Lao động 2019 (38)
+│   ├── blds_2015_ltm_2005.json  Bộ luật Dân sự 2015, Luật Thương mại 2005 (18)
+│   └── legal_updates.json       Nghị định, Luật Doanh nghiệp 2020 (7)
+├── src/vn_contractguard/
+│   ├── parser/              đọc file, ẩn dữ liệu cá nhân, tách và phân loại điều khoản
+│   ├── agents/
+│   │   ├── graph.py             luồng LangGraph, tính điểm
+│   │   ├── specialists.py       5 agent chuyên viên
+│   │   ├── debate.py            Advocate, Counsel, Judge
+│   │   └── memory.py            hỏi đáp sau khi có báo cáo
+│   ├── rag/agentic_rag.py   chọn cách tra luật, tra lại khi chưa sát
+│   ├── mcp_client.py        đường duy nhất để agent gọi công cụ
+│   ├── mcp_server/          MCP server, chạy ở tiến trình riêng
+│   │   ├── server.py            khai báo tools, resources, prompt
+│   │   ├── law_store.py         kho luật và tìm kiếm
+│   │   └── rules.py             so số liệu với luật
+│   ├── llm/                 Gemini, OpenAI/DeepSeek, Ollama
+│   ├── models.py            kiểu dữ liệu dùng chung
+│   ├── config.py            đọc cấu hình từ .env
+│   ├── pipeline.py          gói toàn bộ luồng cho API, CLI và eval
+│   ├── api.py               web backend
+│   └── cli.py               lệnh vn-contractguard
+├── frontend/                giao diện web
+├── eval/                    bộ 200 câu, script đánh giá, kết quả
+├── tests/                   test tự động
+└── docs/                    tài liệu
 ```
 
----
+## 3. Dữ liệu chính (`models.py`)
 
-## 3. Đặc tả Data Models (`src/vn_contractguard/models.py`)
+| Kiểu | Giá trị |
+|---|---|
+| `UserRole` | `employee`, `freelancer`, `employer` |
+| `ContractType` | `labor_contract`, `service_contract`, `auto` |
+| `ViolationType` | `ILLEGAL`, `UNFAVORABLE`, `SAFE` |
+| `Severity` | `LOW`, `MEDIUM`, `HIGH` |
+| `ClauseCategory` | `probation_salary`, `termination_penalty`, `confidentiality_ip`, `working_time_leave`, `admin_general` |
+| `RAGStrategy` | `NO_RETRIEVAL`, `SIMPLE_RAG`, `AGENTIC_RAG` |
 
-Tất cả các module phải dùng chung các Pydantic v2 models sau:
+- **`Clause`**: một điều khoản, gồm `clause_id`, `title`, `text`, `category`, `context`. `context` là tên hợp đồng và chức danh, gửi kèm mọi điều vì thường chỉ được ghi ở một chỗ.
+- **`LegalCitation`**: một căn cứ pháp lý. `citation_key` có dạng `BLLĐ 2019 - Điều 25`, dùng khi chấm điểm trích dẫn.
+- **`ClauseFinding`**: kết quả của một điều khoản, gồm nhãn, mức độ, căn cứ, câu đề xuất sửa, độ tin cậy và `debate_summary` nếu có tranh luận.
+- **`AuditReport`**: báo cáo cuối, gồm điểm, số điều mỗi loại, danh sách `ClauseFinding`, nội dung còn thiếu, `reasoning_trace` và `metrics`.
 
-- `UserRole = Literal["employee", "freelancer", "employer"]`
-- `ContractType = Literal["labor_contract", "service_contract", "auto"]`
-- `Severity = Literal["LOW", "MEDIUM", "HIGH"]`
-- `ViolationType = Literal["ILLEGAL", "UNFAVORABLE", "SAFE"]`
-- `RAGStrategy = Literal["NO_RETRIEVAL", "SIMPLE_RAG", "AGENTIC_RAG"]`
-- `ClauseCategory = Literal["probation_salary", "termination_penalty", "confidentiality_ip", "working_time_leave", "admin_general"]`
+## 4. Luồng xử lý (`agents/graph.py`)
 
-Các model chính:
-1. `Clause(clause_id: str, title: str, text: str, category: ClauseCategory)`
-2. `LegalCitation(law: str, article: str, summary: str, content: str = "", score: float = 1.0, law_short: str = "")`
-   - **Chuẩn format `article`:** `"Điều 25"`, `"Điều 26"`, `"Điều 301"`...
-   - **Chuẩn format `law`:** `"Bộ luật Lao động 2019"`, `"Bộ luật Dân sự 2015"`, `"Luật Thương mại 2005"`, `"Nghị định 145/2020/NĐ-CP"`, `"Nghị định 293/2025/NĐ-CP"`, `"Nghị định 283/2026/NĐ-CP"`...
-   - **Chuẩn citation key để eval:** `f"{law_short} - {article}"` (VD: `"BLLĐ 2019 - Điều 25"`, `"BLDS 2015 - Điều 418"`, `"LTM 2005 - Điều 301"`).
-   - **Property `prompt_text`:** Ghép `citation_key`, `summary` và toàn văn `content` để truyền đầy đủ nội dung điều luật cho các LLM agent.
-3. `DebateSummary(advocate_view: str, counsel_view: str, judge_verdict: str, rounds: int)`
-4. `ClauseFinding`:
-   - `clause_id: str`
-   - `original_text: str`
-   - `category: ClauseCategory`
-   - `severity: Severity`
-   - `violation_type: ViolationType`
-   - `legal_citations: list[LegalCitation]`
-   - `debate_summary: DebateSummary | None = None`
-   - `suggested_redline: str`
-   - `confidence_score: float` (0.0–1.0)
-   - `rag_strategy_used: RAGStrategy`
-   - `self_corrected: bool = False`
-5. `TraceEvent(step: str, agent: str, detail: str, metadata: dict[str, Any] = {})`
-6. `AuditMetrics(latency_seconds: float, mcp_calls_total: int, mcp_calls_success: int, rag_retries_total: int, self_corrections: int, debate_triggered_count: int, estimated_tokens: int)`
-7. `AuditReport`:
-   - `contract_type: ContractType`
-   - `user_role: UserRole`
-   - `safety_score: int` (0–100)
-   - `overall_risk: Severity`
-   - `illegal_count: int`
-   - `unfavorable_count: int`
-   - `safe_count: int`
-   - `findings: list[ClauseFinding]`
-   - `missing_mandatory_clauses: list[str]` (đối chiếu với MCP resource checklist Điều 21 BLLĐ 2019)
-   - `reasoning_trace: list[TraceEvent]`
-   - `metrics: AuditMetrics`
-   - `pii_masked_count: int = 0`
+Bốn bước chạy lần lượt:
 
----
+| Bước | Việc làm | Dùng AI |
+|---|---|:-:|
+| `parse_and_mask` | Ẩn dữ liệu cá nhân, nhận diện loại hợp đồng, tách điều. Điều dài hơn 800 ký tự được tách thành `D3-1`, `D3-2`... | |
+| `parallel_specialist_analysis` | Tra luật, kiểm tra số liệu và gắn nhãn cho mọi điều cùng lúc | ✓ |
+| `selective_debate` | Tranh luận riêng từng điều có nhãn khác `SAFE` hoặc độ tin cậy dưới 0,85 | ✓ |
+| `synthesize_report` | Tính điểm, đối chiếu nội dung bắt buộc | |
 
-## 4. Đặc tả 3 kỹ thuật cốt lõi
+**Điểm an toàn** bắt đầu từ 100:
+- Mỗi điều `ILLEGAL` trừ 25, `UNFAVORABLE` trừ 10. Điều bị tách nhỏ chỉ trừ một lần, theo phần nặng nhất.
+- Mỗi nội dung bắt buộc còn thiếu trừ 3, tối đa 9.
 
-### 4.1. MCP Server (`src/vn_contractguard/mcp_server/server.py`) & Client (`mcp_client.py`)
-- Dùng `mcp.server.fastmcp.FastMCP("vn-contractguard-legal")`.
-- **4 Tools:**
-  1. `search_law_db(query: str, law_name: str = "all", top_k: int = 4) -> dict`: Trả về `{"results": [{"law", "law_short", "article", "title", "content", "score"}], "query": query}`.
-  2. `web_search_legal_update(query: str) -> dict`: Nếu có `TAVILY_API_KEY` thì gọi web API, ngược lại tra cứu kho `data/laws/legal_updates.json` (Nghị định 145/2020/NĐ-CP, Nghị định 293/2025/NĐ-CP lương tối thiểu vùng, Nghị định 283/2026/NĐ-CP xử phạt vi phạm lao động) để đảm bảo chạy ổn định offline.
-  3. `check_labor_rules(...) -> dict`: Local deterministic rule-based checker trả về danh sách vi phạm định lượng (`violations: list[dict]`) với đúng `law_short` & `article`:
-     - Thử việc (`Điều 25 BLLĐ 2019`): >180 ngày (quản lý doanh nghiệp), >60 ngày (cao đẳng trở lên), >30 ngày (trung cấp/công nhân kỹ thuật), >6 ngày (công việc khác). **Lưu ý mẫu gài:** Nếu `job_level == "enterprise_manager"` và `probation_days <= 180` thì HỢP LỆ!
-     - Lương thử việc (`Điều 26 BLLĐ 2019`): `< 85%` lương chính thức -> `ILLEGAL`.
-     - Giờ làm việc / làm thêm (`Điều 105, 107 BLLĐ 2019`): >8h/ngày hoặc >48h/tuần bình thường; làm thêm >4h/ngày hoặc >40h/tháng hoặc >200h/năm (trừ ngành đặc thù 300h) -> `ILLEGAL`.
-     - Phạt tiền / cắt lương thay xử lý kỷ luật (`Điều 127 BLLĐ 2019`): Cấm phạt tiền, cắt lương -> `ILLEGAL`.
-     - Giữ bản chính giấy tờ tùy thân / văn bằng / bắt đặt cọc tiền (`Điều 17 BLLĐ 2019`): Cấm -> `ILLEGAL`.
-     - Báo trước đơn phương chấm dứt HĐLĐ (`Điều 35, 36 BLLĐ 2019`): Không xác định thời hạn >= 45 ngày; xác định thời hạn 12–36 tháng >= 30 ngày; dưới 12 tháng >= 3 ngày làm việc.
-     - Phạt vi phạm hợp đồng thương mại (`Điều 301 LTM 2005`): > 8% phần nghĩa vụ bị vi phạm -> `ILLEGAL` (trong HĐ thương mại/dịch vụ B2B).
-     - Nghỉ phép năm (`Điều 113 BLLĐ 2019`): < 12 ngày/năm (điều kiện bình thường) -> `ILLEGAL`.
-     - Bảo hiểm xã hội (`Điều 168 BLLĐ 2019` / Luật BHXH): Thỏa thuận không đóng BHXH bắt buộc cho HĐLĐ >= 1 tháng -> `ILLEGAL`.
-     - Lao động nữ mang thai / nuôi con nhỏ dưới 12 tháng (`Điều 137 BLLĐ 2019`): Cấm sa thải/đơn phương chấm dứt vì lý do kết hôn, mang thai, nghỉ thai sản, nuôi con dưới 12 tháng -> `ILLEGAL`.
-  4. `export_review_report(report_json: str, output_path: str, fmt: str = "markdown") -> dict`: Xuất báo cáo ra `.md` hoặc `.json`.
-- **3 Resources:**
-  - `law://checklists/labor_contract`
-  - `law://checklists/service_contract`
-  - `law://templates/redline_clauses`
-- **1 Prompt:**
-  - `prompt_clause_audit`
-- **MCPClientWrapper (`mcp_client.py`):** Khởi động MCP server ở tiến trình riêng qua `mcp.client.stdio`; web, CLI, eval và test đều gọi công cụ qua giao thức MCP. Mất kết nối tới server thì dừng rà soát và báo lỗi. Tự động đếm `mcp_calls_total`, `mcp_calls_success`.
+**Mức rủi ro:** `HIGH` nếu có điều `ILLEGAL` hoặc điểm dưới 60; `MEDIUM` nếu có điều `UNFAVORABLE` hoặc điểm dưới 85; còn lại là `LOW`.
 
-### 4.2. Agentic RAG (`src/vn_contractguard/rag/agentic_rag.py`)
-- **Adaptive Strategy Router:**
-  - `admin_general` không chứa từ khóa chế tài/số liệu -> `NO_RETRIEVAL`.
-  - Điều khoản tiêu chuẩn, rõ nghĩa -> `SIMPLE_RAG` (1 lần `search_law_db`).
-  - Điều khoản có số liệu, chế tài, chấm dứt, bảo mật, hoặc ngôn ngữ đời thường -> `AGENTIC_RAG`.
-- **Corrective Loop (`max_retries = 2`):**
-  1. Gọi MCP tool `search_law_db(query)`.
-  2. `Grade Relevance`: Kiểm tra điểm liên quan và sự khớp khái niệm pháp lý (`relevant` vs `irrelevant`).
-  3. Nếu `irrelevant` và `retry < max_retries`:
-     - Lần 1: `Rewrite Query` — chuyển ngôn ngữ đời thường sang thuật ngữ pháp lý (VD: *"bắt đền tiền nghỉ ngang"* -> *"đơn phương chấm dứt hợp đồng lao động trái pháp luật bồi thường chi phí đào tạo"*, *"giữ bằng đại học"* -> *"giữ bản chính giấy tờ tùy thân văn bằng chứng chỉ Điều 17"*).
-     - Lần 2: Gọi MCP tool `web_search_legal_update(rewritten_query)` để bổ sung Nghị định/Thông tư.
-  4. Ghi lại `self_corrected = True` nếu bước rewrite/web search nâng trạng thái từ `irrelevant` lên `relevant`.
+**Bốn chế độ chạy.** Web luôn dùng `full`, các chế độ khác dùng cho CLI, API và đánh giá.
 
-### 4.3. Multi-Agent Hybrid Orchestration (`src/vn_contractguard/agents/`)
-- **LangGraph `StateGraph`** với các node:
-  1. `parse_and_mask`: Tách điều khoản & ẩn danh PII.
-  2. `parallel_specialist_analysis`: Chạy song song (`asyncio.gather`) các Specialist Agents theo nhóm điều khoản, kết hợp Agentic RAG + MCP `check_labor_rules`.
-  3. `selective_debate`: Chỉ kích hoạt với điều khoản bị gắn cờ (`violation_type != "SAFE"` hoặc `confidence_score < 0.85`). Chạy đủ `max_debate_rounds = 2` với `shared_context` (toàn văn điều luật `prompt_text` + kết quả `check_labor_rules`), giữ trọn `debate_transcript` qua các vòng:
-     - `AdvocateAgent` (bảo vệ quyền lợi `user_role`; với `employer` thì cảnh báo rủi ro phạt hành chính/vô hiệu; từ vòng 2 nhận trực tiếp `counsel_view` vòng 1 để phản biện)
-     - `CorporateCounselAgent` (kiểm tra ngoại lệ pháp lý tổng quát, thông lệ thị trường — giúp **gỡ lỗi oan / giảm False Positive**)
-     - `JudgeAgent` (tầng Reasoning LLM): Chốt `violation_type`, `severity`, `suggested_redline` theo `LABEL_GUIDE` chung; chọn trích dẫn từ `law_catalog` đóng của MCP; chỉ bác bỏ cảnh báo rule tool khi `tool_error` hợp lệ (`_normalize_tool_error` lọc sentinel và kiểm chứng trích dẫn khớp điều khoản); bắt buộc áp dụng **Citation Guardrail**.
-  4. `synthesize_report`: Tổng hợp `AuditReport`, đối chiếu checklist từ MCP resource `law://checklists/...`, tính `safety_score` (mỗi Điều chỉ trừ điểm một lần, theo phần nặng nhất).
-- **Pipeline Modes (cho Ablation Study trong Eval):**
-  - `mode="zero_shot"`: Chỉ 1 LLM cơ bản + `LABEL_GUIDE`, không RAG, không Debate, không MCP local rules.
-  - `mode="simple_rag"`: Simple RAG 1 bước (top-3, không grade/rewrite), không Debate, không MCP local rules.
-  - `mode="agentic_rag"`: Agentic RAG đầy đủ (adaptive + grade + rewrite + web fallback), không Debate, không MCP local rules.
-  - `mode="full"`: Full Hybrid System (Agentic RAG + Parallel + Multi-Agent Debate + MCP Local Rule Tools).
+| `mode` | `search_law_db` | Tự tra lại | `check_labor_rules` | Tranh luận |
+|---|:-:|:-:|:-:|:-:|
+| `zero_shot` | | | | |
+| `simple_rag` | ✓ | | | |
+| `agentic_rag` | ✓ | ✓ | | |
+| `full` | ✓ | ✓ | ✓ | ✓ |
 
----
+## 5. MCP
 
-## 5. Đặc tả LLM Provider (`src/vn_contractguard/llm/`)
+### Client (`mcp_client.py`)
 
-- Cấu hình qua `.env` (chỉ hỗ trợ LLM thật, không còn chế độ offline heuristic trong `src/`):
-  - `LLM_PROVIDER`: `"gemini"` (mặc định), `"openai"` (OpenAI / DeepSeek / OpenRouter qua `OPENAI_BASE_URL`), hoặc `"ollama"`.
-  - `FAST_MODEL`: VD `"gemini-3.5-flash-lite"` / `"gpt-4.1-mini"` / `"deepseek-flash"` / `"qwen2.5:7b"`.
-  - `REASONING_MODEL`: VD `"gemini-3-flash-preview"` / `"gpt-5.4-mini"` / `"deepseek-v4-pro"` / `"deepseek-r1:14b"`.
-- Kiểm thử tự động (`pytest`): sử dụng `StubLLMProvider` cô lập hoàn toàn trong `tests/conftest.py` (0 dòng code giả lập trong `src/`).
+- `MCPClientWrapper` khởi động server ở tiến trình riêng và giao tiếp qua `stdio`. Web, CLI và eval đều đi qua đây, **không có đường gọi thẳng hàm**.
+- Web giữ một kết nối dùng chung. Mỗi lần rà soát có bộ đếm lượt gọi riêng.
+- Mất kết nối thì dừng rà soát và báo lỗi.
+- Code quyết định gọi công cụ nào, không phải LLM.
 
----
+### Server (`mcp_server/server.py`)
 
-## 6. Đặc tả Testing & 200-Sample Evaluation (`tests/`, `eval/`)
+**4 tools**
 
-1. **Unit & Integration Tests (`pytest`):**
-   - Parser & PII masking (CCCD, phone, bank account, email, PDF/DOCX/TXT).
-   - MCP Server & Client (qua transport `stdio` thật, kiểm tra đủ Tools, Resources, Prompts).
-   - Local rules checker (đủ edge cases bao gồm mẫu gài hợp lệ).
-   - Agentic RAG (adaptive routing, corrective rewrite loop, web search fallback, max_retries guard).
-   - Multi-Agent Debate & LangGraph pipeline (parallel execution, selective debate, citation guardrail, memory follow-up Q&A).
-   - CLI & Full E2E test.
-2. **Dataset 200 mẫu (`eval/dataset_200.json`):**
-   - Tổng đúng **200 mẫu** (`id`: `S001`..`S200`), đa dạng ngữ cảnh (HĐ Lao động + HĐ Dịch vụ/Freelance), phân bố:
-     - **70 mẫu `ILLEGAL`** (gồm cả mẫu trực diện và mẫu gài dùng ngôn ngữ đời thường/lách luật để test Query Rewrite của Agentic RAG).
-     - **50 mẫu `UNFAVORABLE`** (hợp pháp nhưng bất lợi thương mại: NDA/NCA quá rộng không trợ cấp, thanh toán 90–120 ngày, tự động gia hạn, chuyển giao cả sản phẩm cá nhân ngoài giờ...).
-     - **80 mẫu `SAFE`** (trong đó có **ít nhất 25 mẫu gài hợp lệ / tricky safe cases**: VD thử việc 180 ngày cho Giám đốc công ty theo Luật Doanh nghiệp, lương thử việc đúng 85%, làm thêm giờ có sự đồng ý và trả 150%/200%/300%, phạt vi phạm thương mại 8%, báo trước 45 ngày với HĐ không xác định thời hạn, đào tạo có cam kết hoàn trả chi phí hợp lý có hóa đơn...).
-3. **Evaluation Script (`eval/run_eval.py`):**
-   - Chạy cả 4 cấu hình (`zero_shot`, `simple_rag`, `agentic_rag`, `full`) trên toàn bộ 200 mẫu.
-   - Tính đầy đủ các chỉ số: `Precision`, `Recall`, `F1 (ILLEGAL)`, `Macro-F1 (3 classes)`, `False Positive Rate (trên SAFE)`, `Citation Precision / Recall / Exact Match`, `Self-Correction Gain`, `Latency (ms/sample)`, `MCP Tool Success Rate`.
-   - Xuất bảng Markdown hoàn chỉnh ra `eval/results/eval_report.md` và JSON ra `eval/results/eval_summary.json`.
+| Tool | Tham số chính | Dùng khi |
+|---|---|---|
+| `search_law_db` | `query`, `law_name`, `top_k` | Tra luật, lấy danh mục điều luật cho Judge, hỏi đáp thêm |
+| `web_search_legal_update` | `query`, `top_k` | Tra lại lần 2. Có `TAVILY_API_KEY` thì tìm trên web, không có thì đọc `legal_updates.json` |
+| `check_labor_rules` | `clause_text`, `contract_type`, `contract_context` | Kiểm tra mọi điều khoản ở chế độ `full` |
+| `export_review_report` | `report_json`, `output_path`, `fmt` | Xuất báo cáo `.md` hoặc `.json` |
+
+**3 resources, 1 prompt**
+
+| Tên | Trạng thái |
+|---|---|
+| `law://checklists/labor_contract`, `law://checklists/service_contract` | Dùng để tìm nội dung bắt buộc còn thiếu |
+| `law://templates/redline_clauses`, `prompt_clause_audit` | Có sẵn cho MCP client khác, hệ thống chưa dùng tới |
+
+### Quy tắc trong `check_labor_rules`
+
+Code rút con số và dấu hiệu từ câu chữ, rồi so với luật. Vi phạm bất kỳ dòng nào thì nhãn là `ILLEGAL`.
+
+| Nội dung | Giới hạn | Căn cứ |
+|---|---|---|
+| Thời gian thử việc | 180 ngày (quản lý doanh nghiệp), 60 (cao đẳng trở lên), 30 (trung cấp), 6 (việc khác); chỉ thử việc một lần | Điều 25 BLLĐ |
+| Lương thử việc | Ít nhất 85% | Điều 26 BLLĐ |
+| Giờ làm bình thường | Tối đa 8 giờ/ngày, 48 giờ/tuần | Điều 105 BLLĐ |
+| Làm thêm | Tối đa 4 giờ/ngày, 40 giờ/tháng, 200 giờ/năm (ngành đặc thù 300) | Điều 107 BLLĐ |
+| Nghỉ phép năm | Ít nhất 12 ngày | Điều 113 BLLĐ |
+| Báo trước khi nghỉ việc | 45 ngày (không xác định thời hạn), 30 (12–36 tháng), 3 (dưới 12 tháng) | Điều 35 BLLĐ |
+| Công ty đơn phương chấm dứt | Phải có căn cứ và báo trước | Điều 36 BLLĐ |
+| Phạt tiền, cắt lương thay kỷ luật | Cấm | Điều 127 BLLĐ |
+| Giữ giấy tờ gốc, bắt đặt cọc | Cấm | Điều 17 BLLĐ |
+| Né bảo hiểm bắt buộc | Cấm | Điều 168 BLLĐ |
+| Sa thải vì kết hôn, mang thai, nuôi con nhỏ | Cấm | Điều 137 BLLĐ |
+| Phạt vi phạm hợp đồng thương mại | Tối đa 8% phần nghĩa vụ bị vi phạm | Điều 301 LTM |
+
+## 6. Agentic RAG (`rag/agentic_rag.py`)
+
+**Chọn cách tra:**
+- `NO_RETRIEVAL`: điều khoản nhóm `admin_general`, không có con số và không có từ khóa pháp lý.
+- `AGENTIC_RAG`: điều khoản có con số, có từ khóa rủi ro (phạt, đặt cọc, giữ bằng, tăng ca...), hoặc thuộc nhóm lương, chấm dứt, bảo mật.
+- `SIMPLE_RAG`: các điều còn lại, chỉ tra một lần.
+
+**Tra lại (tối đa 2 lần):** kết quả có điểm cao nhất dưới 0,25 bị coi là chưa sát. Với điều khoản dùng lời đời thường, ngưỡng của lần tra đầu là 0,35.
+1. Viết lại câu hỏi bằng từ điển thuật ngữ và `fast_llm`, rồi gọi lại `search_law_db`.
+2. Vẫn chưa sát thì gọi `web_search_legal_update`.
+
+## 7. Agents
+
+**Chuyên viên (`specialists.py`):** `classify_clause_category` đếm từ khóa để phân nhóm, không khớp thì vào `admin_general`. Cả 5 agent dùng `fast_llm`. Ở chế độ `full`, mỗi agent có hướng dẫn riêng trong `_SPECIALIST_FOCUS`; các chế độ khác dùng chung một prompt.
+
+**Tranh luận (`debate.py`):**
+
+| Agent | Mô hình | Vai trò |
+|---|---|---|
+| Advocate | `fast_llm` | Bảo vệ người dùng. Với `employer` thì cảnh báo nguy cơ bị phạt hoặc điều khoản vô hiệu |
+| Counsel | `fast_llm` | Tìm ngoại lệ hợp pháp |
+| Judge | `reasoning_llm` | Đọc biên bản đủ 2 vòng rồi kết luận |
+
+**Ràng buộc sau khi Judge kết luận:**
+- Công cụ đã báo vi phạm thì giữ `ILLEGAL`, trừ khi Judge chỉ ra đúng cụm từ bị đọc nhầm (`tool_error`).
+- Công cụ không báo vi phạm thì Judge chọn điều luật từ danh mục có sẵn; điều không có trong kho bị loại.
+- `ILLEGAL` mà không có căn cứ thì hạ xuống `UNFAVORABLE`.
+
+## 8. Cấu hình (`.env`)
+
+| Biến | Ý nghĩa |
+|---|---|
+| `LLM_PROVIDER` | `gemini`, `openai` (gồm DeepSeek, OpenRouter) hoặc `ollama` |
+| `FAST_MODEL` | Mô hình cho chuyên viên, Advocate, Counsel và viết lại câu hỏi |
+| `REASONING_MODEL` | Mô hình cho Judge và hỏi đáp thêm |
+| `GEMINI_API_KEY`, `OPENAI_API_KEY` | Bắt buộc có key ứng với `LLM_PROVIDER` |
+| `OPENAI_BASE_URL`, `OLLAMA_BASE_URL` | Địa chỉ dịch vụ |
+| `TAVILY_API_KEY` | Không bắt buộc, dùng để tìm văn bản cập nhật trên web |
+| `MAX_RAG_RETRIES`, `MAX_DEBATE_ROUNDS` | Mặc định đều là 2 |
+
+## 9. Kiểm thử và đánh giá
+
+- **Test (`tests/`):** dùng `StubLLMProvider` thay cho AI thật nên không tốn tiền. Phần gọi công cụ vẫn chạy qua MCP server thật.
+- **Đánh giá (`eval/run_eval.py`):** chạy 4 chế độ trên `dataset_200.json`, ghi kết quả vào `eval/results/`.
+
+| Nhóm chỉ số | Gồm |
+|---|---|
+| Phân loại | Precision, Recall, F1 của `ILLEGAL`; Macro-F1; tỷ lệ báo oan trên mẫu `SAFE` |
+| Trích dẫn | Precision, Recall, F1, tỷ lệ khớp hoàn toàn |
+| Tự sửa | Tỷ lệ tự sửa, mức tăng Macro-F1 so với `simple_rag` |
+| Vận hành | Thời gian mỗi mẫu, tỷ lệ gọi MCP thành công, số lượt gọi LLM, số token |
