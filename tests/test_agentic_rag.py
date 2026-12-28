@@ -40,7 +40,8 @@ async def test_agentic_rag_colloquial_rewrites_once(
 ) -> None:
     fast_llm, _ = stub_llm_providers
     async with MCPClientWrapper() as client:
-        rag = AgenticRAG(mcp_client=client, fast_llm=fast_llm)
+        # Force the retry path independently of the corpus ranking.
+        rag = AgenticRAG(mcp_client=client, fast_llm=fast_llm, relevance_threshold=1.0)
 
         clause = Clause(
             clause_id="D9",

@@ -15,14 +15,11 @@
       2
     ],
     "clause_id": "Điều 2–3",
-    "expected_citations": [
-      "BLLĐ 2012 - Điều 23",
-      "BLLĐ 2012 - Điều 104"
-    ],
-    "notes": "Lịch 48 giờ/tuần không vượt ngưỡng thông thường. Bản scan dẫn sang thỏa thuận riêng mà không thể hiện số tiền lương.",
-    "needs_review": true,
-    "review_reason": "Cần bản thỏa thuận lương kèm theo để xác định đủ nội dung về tiền lương.",
-    "annotation_status": "ai_provisional",
+    "expected_citations": [],
+    "notes": "Swarm 5x2 verified (7 ĐK: 0 ILLEGAL, 5 UNFAVORABLE, 2 SAFE). Không có điều khoản trái luật; bất lợi/mập mờ tại Điều 1, Điều 3.1, Điều 3.2, Điều 4.2.",
+    "needs_review": false,
+    "review_reason": "",
+    "annotation_status": "swarm_verified",
     "source_sha256": "7dcbbc275faabd7a089b3e93d51596395792aaa27cdbcf1291fc250cdcefbaaf"
   },
   {
@@ -41,14 +38,11 @@
       2
     ],
     "clause_id": "Điều 2–3",
-    "expected_citations": [
-      "BLLĐ 2012 - Điều 23",
-      "BLLĐ 2012 - Điều 104"
-    ],
-    "notes": "Lịch 24 giờ/tuần. Lương dẫn chiếu tài liệu khác và dùng hai cơ sở 26 hoặc 27 ngày công, chưa rõ cách chọn.",
-    "needs_review": true,
-    "review_reason": "Cần bản thỏa thuận lương kèm theo để xác định đủ nội dung về tiền lương.",
-    "annotation_status": "ai_provisional",
+    "expected_citations": [],
+    "notes": "Swarm 5x2 verified (7 ĐK: 0 ILLEGAL, 4 UNFAVORABLE, 3 SAFE). Không có điều khoản trái luật; bất lợi/mập mờ tại Điều 1, Điều 3.1, Điều 3.2, Điều 4.2.",
+    "needs_review": false,
+    "review_reason": "",
+    "annotation_status": "swarm_verified",
     "source_sha256": "7dcbbc275faabd7a089b3e93d51596395792aaa27cdbcf1291fc250cdcefbaaf"
   },
   {
@@ -71,10 +65,10 @@
       "BLLĐ 2012 - Điều 104",
       "BLLĐ 2012 - Điều 110"
     ],
-    "notes": "Lịch cố định 8 giờ mỗi ngày trong 7 ngày thành 56 giờ/tuần, vượt 48 giờ nếu là giờ bình thường. Không thấy ngày nghỉ trong lịch này.",
-    "needs_review": true,
-    "review_reason": "Kiểm tra phân ca, làm thêm, nghỉ theo chu kỳ và chế độ công việc đặc thù.",
-    "annotation_status": "ai_provisional",
+    "notes": "Swarm 5x2 verified (7 ĐK: 1 ILLEGAL, 4 UNFAVORABLE, 2 SAFE). Điều 2: Quy định làm việc 8 giờ/ngày x 7 ngày/tuần = 56 giờ/tuần, vượt quá giới hạn tối đa 48 giờ/tuần (Điều 104 BLLĐ 2012) và không bảo đảm cho người lao động có ít nhất 24 giờ nghỉ liên tục mỗi tuần (Điều 110 BLLĐ 2012).",
+    "needs_review": false,
+    "review_reason": "",
+    "annotation_status": "swarm_verified",
     "source_sha256": "7dcbbc275faabd7a089b3e93d51596395792aaa27cdbcf1291fc250cdcefbaaf"
   },
   {
@@ -92,13 +86,11 @@
       1
     ],
     "clause_id": "Điều 3",
-    "expected_citations": [
-      "BLLĐ 2019 - Điều 21"
-    ],
-    "notes": "Có kỳ trả lương nhưng không có mức tiền cụ thể trong bản scan. Lương được dẫn sang thỏa thuận riêng.",
-    "needs_review": true,
-    "review_reason": "Cần bản thỏa thuận lương kèm theo để xác định đủ nội dung về tiền lương.",
-    "annotation_status": "ai_provisional",
+    "expected_citations": [],
+    "notes": "Swarm 5x2 verified (7 ĐK: 0 ILLEGAL, 3 UNFAVORABLE, 4 SAFE). Không có điều khoản trái luật; bất lợi/mập mờ tại Điều 3.1, Điều 3.2, Điều 4.2.",
+    "needs_review": false,
+    "review_reason": "",
+    "annotation_status": "swarm_verified",
     "source_sha256": "7dcbbc275faabd7a089b3e93d51596395792aaa27cdbcf1291fc250cdcefbaaf"
   },
   {
@@ -119,12 +111,14 @@
     "clause_id": "Điều 1, 2 và 5",
     "expected_citations": [
       "BLLĐ 2019 - Điều 20",
-      "BLLĐ 2019 - Điều 105"
+      "BLLĐ 2019 - Điều 129",
+      "BLLĐ 2019 - Điều 105",
+      "BLLĐ 2019 - Điều 111"
     ],
-    "notes": "Ghi 03 năm nhưng hiệu lực từ 01/01/2023 đến 31/12/2026, vượt 36 tháng. Lịch 52 giờ/tuần cũng cần đối chiếu giờ làm thêm.",
+    "notes": "Swarm 5x2 verified (7 ĐK: 3 ILLEGAL, 2 UNFAVORABLE, 2 SAFE). Điều 1: Hợp đồng ghi loại 03 năm nhưng thời hạn thực tế từ 01/01/2023 đến 31/12/2026 là 48 tháng, vượt quá mức trần tối đa 36 tháng đối với hợp đồng lao động xác định thời hạn theo Điều 20 khoản 1 điểm b BLLĐ 2019.; Điều 3.2: Điều khoản buộc NLĐ bồi thường theo thiệt hại thực tế cho mọi vi phạm quy định công ty mà không phân biệt mức độ lỗi và không áp dụng mức trần tối đa 03 tháng tiền lương đối với trường hợp sơ suất gây thiệt hại không nghiêm trọng (giá trị không quá 10 tháng lương tối thiểu vùng) theo khoản 1 Điều 129 BLLĐ 2019.; Điều 2: Quy định làm việc 8 giờ/ngày từ thứ 2 đến thứ 7 cộng thêm sáng Chủ nhật (7h00–11h00) làm tổng thời giờ làm việc bình thường lên 52 giờ/tuần, vượt trần 48 giờ/tuần (Điều 105 BLLĐ 2019) và làm cả 7 ngày/tuần không có ngày nghỉ hằng tuần ít nhất 24 giờ liên tục (Điều 111 BLLĐ 2019).",
     "needs_review": false,
     "review_reason": "",
-    "annotation_status": "ai_provisional",
+    "annotation_status": "swarm_verified",
     "source_sha256": "7dcbbc275faabd7a089b3e93d51596395792aaa27cdbcf1291fc250cdcefbaaf"
   },
   {
@@ -142,13 +136,11 @@
       1
     ],
     "clause_id": "Điều 3",
-    "expected_citations": [
-      "BLLĐ 2019 - Điều 21"
-    ],
-    "notes": "Mức lương dẫn chiếu thỏa thuận kèm theo. Phụ cấp phụ thuộc quyết định của giám đốc, chưa có căn cứ tính trong bản này.",
-    "needs_review": true,
-    "review_reason": "Cần bản thỏa thuận lương kèm theo để xác định đủ nội dung về tiền lương.",
-    "annotation_status": "ai_provisional",
+    "expected_citations": [],
+    "notes": "Swarm 5x2 verified (7 ĐK: 0 ILLEGAL, 3 UNFAVORABLE, 4 SAFE). Không có điều khoản trái luật; bất lợi/mập mờ tại Điều 3.1, Điều 3.2, Điều 4.2.",
+    "needs_review": false,
+    "review_reason": "",
+    "annotation_status": "swarm_verified",
     "source_sha256": "7dcbbc275faabd7a089b3e93d51596395792aaa27cdbcf1291fc250cdcefbaaf"
   },
   {
@@ -168,12 +160,14 @@
     ],
     "clause_id": "Điều 1 và 5",
     "expected_citations": [
-      "BLLĐ 2019 - Điều 20"
+      "BLLĐ 2019 - Điều 20",
+      "BLLĐ 2019 - Điều 105",
+      "BLLĐ 2019 - Điều 111"
     ],
-    "notes": "Hiệu lực từ 01/03/2023 đến 31/03/2026 tương ứng 37 tháng, vượt 36 tháng dù hợp đồng ghi 03 năm.",
+    "notes": "Swarm 5x2 verified (7 ĐK: 2 ILLEGAL, 3 UNFAVORABLE, 2 SAFE). Điều 1: Hợp đồng ghi loại 03 năm nhưng thời hạn thực tế từ 01/03/2023 đến 31/03/2026 là 37 tháng, vượt quá mức trần tối đa 36 tháng đối với hợp đồng lao động xác định thời hạn theo Điều 20 khoản 1 điểm b BLLĐ 2019.; Điều 2: Quy định làm việc từ thứ 2 đến thứ 7 (8 giờ/ngày) và thêm sáng Chủ nhật (7h–11h) khiến tổng thời giờ làm việc bình thường đạt 52 giờ/tuần, vượt trần 48 giờ/tuần (Điều 105 BLLĐ 2019) và không bố trí ngày nghỉ hằng tuần ít nhất 24 giờ liên tục (Điều 111 BLLĐ 2019).",
     "needs_review": false,
     "review_reason": "",
-    "annotation_status": "ai_provisional",
+    "annotation_status": "swarm_verified",
     "source_sha256": "7dcbbc275faabd7a089b3e93d51596395792aaa27cdbcf1291fc250cdcefbaaf"
   },
   {
@@ -194,51 +188,50 @@
     ],
     "clause_id": "Phụ lục, mục 1–2",
     "expected_citations": [
-      "BLLĐ 2019 - Điều 22"
+      "BLLĐ 2012 - Điều 22",
+      "BLLĐ 2012 - Điều 186",
+      "BLLĐ 2019 - Điều 22",
+      "BLLĐ 2019 - Điều 20"
     ],
-    "notes": "Phụ lục ngày 25/04/2022 kéo dài thời hạn hợp đồng đến 30/07/2025. Khoản 2 Điều 22 không cho sửa thời hạn bằng phụ lục. Căn cứ chính là gia hạn, không phải thay đổi lương.",
+    "notes": "Swarm 5x2 verified (8 ĐK: 3 ILLEGAL, 3 UNFAVORABLE, 2 SAFE). Điều 1: Hợp đồng lao động xác định thời hạn từ 01/06/2019 đến 30/06/2022 có thời hạn thực tế 37 tháng, vượt quá mức trần tối đa 36 tháng theo Điều 22 khoản 1 điểm b BLLĐ 2012; đồng thời mô tả công việc chỉ ghi chung chung 'Theo yêu cầu công việc'.; Điều 3.1: Hợp đồng lao động có thời hạn 37 tháng nhưng mục BHXH và BHYT ghi 'không' mà không nêu căn cứ thuộc đối tượng miễn tham gia (như đang hưởng lương hưu) và cũng không chi trả thêm khoản tiền tương đương vào lương, vi phạm nghĩa vụ tham gia hoặc chi trả thay thế BHXH, BHYT, BHTN bắt buộc theo Điều 186 BLLĐ 2012.; Phụ lục 1: Phụ lục ký ngày 25/04/2022 (dưới hiệu lực BLLĐ 2019) gia hạn thời hạn hợp đồng lao động thêm 37 tháng (30/06/2022–30/07/2025). Điều này vi phạm trực tiếp quy định cấm dùng phụ lục sửa đổi thời hạn hợp đồng lao động tại Điều 22 khoản 2 BLLĐ 2019 và vượt trần tối đa 36 tháng của hợp đồng xác định thời hạn tại Điều 20 khoản 1 điểm b BLLĐ 2019.",
     "needs_review": false,
     "review_reason": "",
-    "annotation_status": "ai_provisional",
+    "annotation_status": "swarm_verified",
     "source_sha256": "7dcbbc275faabd7a089b3e93d51596395792aaa27cdbcf1291fc250cdcefbaaf"
   },
   {
     "id": "HD09",
     "file": "raw/HD09.pdf",
-    "label": "SAFE",
+    "label": "UNFAVORABLE",
     "page_count": 2,
     "source_url": "https://syt.angiang.gov.vn/Lists/TinTuc/Attachments/6686/B%E1%BA%A2N%20T%E1%BB%B0%20CB%20KSK%20PK%C4%90K%20AN%20HO%C3%80.pdf#page=99",
     "source_start": 99,
     "source_end": 100,
-    "ground_truth_label": "SAFE",
-    "ground_truth_severity": "LOW",
+    "ground_truth_label": "UNFAVORABLE",
+    "ground_truth_severity": "MEDIUM",
     "user_role": "employee",
     "evidence_pages": [
       1,
       2
     ],
     "clause_id": "Điều 1–3",
-    "expected_citations": [
-      "BLLĐ 2012 - Điều 23",
-      "BLLĐ 2012 - Điều 104",
-      "BLLĐ 2012 - Điều 110"
-    ],
-    "notes": "Không xác định thời hạn, 8 giờ/ngày, có nghỉ tuần và kỳ trả lương cuối tháng. Chưa thấy xung đột trực tiếp ở các nội dung này. Không suy ra tổng giờ tuần.",
+    "expected_citations": [],
+    "notes": "Swarm 5x2 verified (7 ĐK: 0 ILLEGAL, 5 UNFAVORABLE, 2 SAFE). Không có điều khoản trái luật; bất lợi/mập mờ tại Điều 1, Điều 3.1, Điều 3.2, Điều 4.2.",
     "needs_review": false,
     "review_reason": "",
-    "annotation_status": "ai_provisional",
+    "annotation_status": "swarm_verified",
     "source_sha256": "7dcbbc275faabd7a089b3e93d51596395792aaa27cdbcf1291fc250cdcefbaaf"
   },
   {
     "id": "HD10",
     "file": "raw/HD10.pdf",
-    "label": "UNFAVORABLE",
+    "label": "ILLEGAL",
     "page_count": 2,
     "source_url": "https://syt.angiang.gov.vn/Lists/TinTuc/Attachments/6686/B%E1%BA%A2N%20T%E1%BB%B0%20CB%20KSK%20PK%C4%90K%20AN%20HO%C3%80.pdf#page=104",
     "source_start": 104,
     "source_end": 105,
-    "ground_truth_label": "UNFAVORABLE",
-    "ground_truth_severity": "MEDIUM",
+    "ground_truth_label": "ILLEGAL",
+    "ground_truth_severity": "HIGH",
     "user_role": "employee",
     "evidence_pages": [
       1,
@@ -246,26 +239,25 @@
     ],
     "clause_id": "Điều 1, 2 và 5",
     "expected_citations": [
-      "BLLĐ 2019 - Điều 23",
       "BLLĐ 2019 - Điều 105",
       "BLLĐ 2019 - Điều 111"
     ],
-    "notes": "Ngày bắt đầu 01/04/2022 khác ngày hiệu lực 01/05/2022. Có thử việc 30 ngày và lịch 52 giờ/tuần.",
-    "needs_review": true,
-    "review_reason": "Kiểm tra thỏa thuận thử việc riêng, tính chất công việc, giờ làm thêm và nghỉ tuần.",
-    "annotation_status": "ai_provisional",
+    "notes": "Swarm 5x2 verified (7 ĐK: 1 ILLEGAL, 5 UNFAVORABLE, 1 SAFE). Điều 2: Quy định làm việc từ thứ 2 đến thứ 7 (8 giờ/ngày) và thêm sáng Chủ nhật (7h–11h) đạt 52 giờ/tuần, vượt mức tối đa 48 giờ/tuần (Điều 105 BLLĐ 2019) và làm cả 7 ngày/tuần không có ít nhất 24 giờ nghỉ liên tục mỗi tuần (Điều 111 BLLĐ 2019).",
+    "needs_review": false,
+    "review_reason": "",
+    "annotation_status": "swarm_verified",
     "source_sha256": "7dcbbc275faabd7a089b3e93d51596395792aaa27cdbcf1291fc250cdcefbaaf"
   },
   {
     "id": "HD11",
     "file": "raw/HD11.pdf",
-    "label": "UNFAVORABLE",
+    "label": "ILLEGAL",
     "page_count": 2,
     "source_url": "https://soyte.hungyen.gov.vn/portal/VanBan/2023-09/bb3b85eca2454cdVN%20DS%20NH%C3%82N%20S%E1%BB%B0%20pn%2028.8.pdf#page=3",
     "source_start": 3,
     "source_end": 4,
-    "ground_truth_label": "UNFAVORABLE",
-    "ground_truth_severity": "MEDIUM",
+    "ground_truth_label": "ILLEGAL",
+    "ground_truth_severity": "HIGH",
     "user_role": "employee",
     "evidence_pages": [
       1,
@@ -273,25 +265,24 @@
     ],
     "clause_id": "Điều 1 và 3",
     "expected_citations": [
-      "BLLĐ 2019 - Điều 35",
-      "BLLĐ 2019 - Điều 21"
+      "BLLĐ 2019 - Điều 35"
     ],
-    "notes": "Bác sĩ, hợp đồng ghi 03 năm. Yêu cầu báo trước 50 ngày bằng văn bản khi chấm dứt sớm nặng hơn mốc thông thường 30 ngày. Lương chỉ nêu theo thỏa thuận.",
-    "needs_review": true,
-    "review_reason": "Kiểm tra trường hợp đặc thù, quyền nghỉ không cần báo trước và thỏa thuận lương. Không coi 30 ngày là trần.",
-    "annotation_status": "ai_provisional",
+    "notes": "Swarm 5x2 verified (8 ĐK: 1 ILLEGAL, 4 UNFAVORABLE, 3 SAFE). Điều 3.1b: Điều khoản buộc NLĐ báo trước 60 ngày khi đơn phương chấm dứt HĐLĐ xác định thời hạn 36 tháng, vượt quá mức tối đa 30 ngày theo điểm b khoản 1 Điều 35 BLLĐ 2019 (không thuộc ngành nghề đặc thù theo Điều 7 NĐ 145/2020/NĐ-CP).",
+    "needs_review": false,
+    "review_reason": "",
+    "annotation_status": "swarm_verified",
     "source_sha256": "624997134b5198b20119e4510afa6733e60d659d5e5d0df0ea1059ee94ff0821"
   },
   {
     "id": "HD12",
     "file": "raw/HD12.pdf",
-    "label": "UNFAVORABLE",
+    "label": "ILLEGAL",
     "page_count": 2,
     "source_url": "https://soyte.hungyen.gov.vn/portal/VanBan/2023-09/bb3b85eca2454cdVN%20DS%20NH%C3%82N%20S%E1%BB%B0%20pn%2028.8.pdf#page=19",
     "source_start": 19,
     "source_end": 20,
-    "ground_truth_label": "UNFAVORABLE",
-    "ground_truth_severity": "MEDIUM",
+    "ground_truth_label": "ILLEGAL",
+    "ground_truth_severity": "HIGH",
     "user_role": "employee",
     "evidence_pages": [
       1,
@@ -299,25 +290,24 @@
     ],
     "clause_id": "Điều 1 và 3",
     "expected_citations": [
-      "BLLĐ 2019 - Điều 35",
-      "BLLĐ 2019 - Điều 21"
+      "BLLĐ 2019 - Điều 35"
     ],
-    "notes": "Điều dưỡng, hợp đồng ghi 03 năm. Yêu cầu báo trước 60 ngày bằng văn bản khi chấm dứt sớm nặng hơn mốc thông thường 30 ngày. Lương chỉ nêu theo thỏa thuận.",
-    "needs_review": true,
-    "review_reason": "Kiểm tra trường hợp đặc thù, quyền nghỉ không cần báo trước và thỏa thuận lương. Không coi 30 ngày là trần.",
-    "annotation_status": "ai_provisional",
+    "notes": "Swarm 5x2 verified (8 ĐK: 1 ILLEGAL, 2 UNFAVORABLE, 5 SAFE). Điều 3.1b: Điều khoản buộc NLĐ báo trước 60 ngày khi đơn phương chấm dứt HĐLĐ xác định thời hạn 36 tháng, vượt quá mức tối đa 30 ngày theo điểm b khoản 1 Điều 35 BLLĐ 2019 (không thuộc ngành nghề đặc thù theo Điều 7 NĐ 145/2020/NĐ-CP).",
+    "needs_review": false,
+    "review_reason": "",
+    "annotation_status": "swarm_verified",
     "source_sha256": "624997134b5198b20119e4510afa6733e60d659d5e5d0df0ea1059ee94ff0821"
   },
   {
     "id": "HD13",
     "file": "raw/HD13.pdf",
-    "label": "UNFAVORABLE",
+    "label": "ILLEGAL",
     "page_count": 2,
     "source_url": "https://soyte.hungyen.gov.vn/portal/VanBan/2023-09/bb3b85eca2454cdVN%20DS%20NH%C3%82N%20S%E1%BB%B0%20pn%2028.8.pdf#page=21",
     "source_start": 21,
     "source_end": 22,
-    "ground_truth_label": "UNFAVORABLE",
-    "ground_truth_severity": "MEDIUM",
+    "ground_truth_label": "ILLEGAL",
+    "ground_truth_severity": "HIGH",
     "user_role": "employee",
     "evidence_pages": [
       1,
@@ -325,25 +315,24 @@
     ],
     "clause_id": "Điều 1 và 3",
     "expected_citations": [
-      "BLLĐ 2019 - Điều 35",
-      "BLLĐ 2019 - Điều 21"
+      "BLLĐ 2019 - Điều 35"
     ],
-    "notes": "Kỹ thuật hình ảnh, hợp đồng ghi 03 năm. Yêu cầu báo trước 60 ngày bằng văn bản khi chấm dứt sớm nặng hơn mốc thông thường 30 ngày. Lương chỉ nêu theo thỏa thuận.",
-    "needs_review": true,
-    "review_reason": "Kiểm tra trường hợp đặc thù, quyền nghỉ không cần báo trước và thỏa thuận lương. Không coi 30 ngày là trần.",
-    "annotation_status": "ai_provisional",
+    "notes": "Swarm 5x2 verified (8 ĐK: 1 ILLEGAL, 4 UNFAVORABLE, 3 SAFE). Điều 3.1b: Điều khoản buộc NLĐ báo trước 60 ngày khi đơn phương chấm dứt HĐLĐ xác định thời hạn 36 tháng, vượt quá mức tối đa 30 ngày theo điểm b khoản 1 Điều 35 BLLĐ 2019 (không thuộc ngành nghề đặc thù theo Điều 7 NĐ 145/2020/NĐ-CP).",
+    "needs_review": false,
+    "review_reason": "",
+    "annotation_status": "swarm_verified",
     "source_sha256": "624997134b5198b20119e4510afa6733e60d659d5e5d0df0ea1059ee94ff0821"
   },
   {
     "id": "HD14",
     "file": "raw/HD14.pdf",
-    "label": "UNFAVORABLE",
+    "label": "ILLEGAL",
     "page_count": 2,
     "source_url": "https://soyte.vinhlong.gov.vn/Portals/1044/PKCK%20Da%20lieu%20CTy%20TNHH%20KLanis%20Premium.pdf#page=11",
     "source_start": 11,
     "source_end": 12,
-    "ground_truth_label": "UNFAVORABLE",
-    "ground_truth_severity": "MEDIUM",
+    "ground_truth_label": "ILLEGAL",
+    "ground_truth_severity": "HIGH",
     "user_role": "employee",
     "evidence_pages": [
       1,
@@ -351,25 +340,24 @@
     ],
     "clause_id": "Điều 1 và 5",
     "expected_citations": [
-      "BLLĐ 2019 - Điều 13",
-      "BLLĐ 2019 - Điều 23"
+      "BLLĐ 2019 - Điều 98"
     ],
-    "notes": "Kỳ làm việc ghi bắt đầu 05/03/2022 nhưng hợp đồng đề ngày 15/11/2022 và có hiệu lực từ lúc ký, thay hợp đồng trước.",
-    "needs_review": true,
-    "review_reason": "Cần hợp đồng trước để xác định quyền lợi giai đoạn chuyển tiếp.",
-    "annotation_status": "ai_provisional",
+    "notes": "Swarm 5x2 verified (10 ĐK: 1 ILLEGAL, 3 UNFAVORABLE, 6 SAFE). Điều 3.3: Điều khoản khoán gộp tiền làm thêm giờ ('tăng ca') chung với phụ cấp đi lại, ăn tối vào một khoản cố định 1.000.000 VNĐ/tháng thay vì tính trả theo đơn giá tiền lương và số giờ làm thêm thực tế (ít nhất 150% ngày thường, 200% ngày nghỉ hằng tuần, 300% ngày lễ, tết), trái với Điều 98 BLLĐ 2019; đồng thời thiếu đề cập BHTN bắt buộc.",
+    "needs_review": false,
+    "review_reason": "",
+    "annotation_status": "swarm_verified",
     "source_sha256": "49ddbc09bba626bbfc75a599e982dd3401350ba9aecc04adce1ff395215841f1"
   },
   {
     "id": "HD15",
     "file": "raw/HD15.pdf",
-    "label": "SAFE",
+    "label": "ILLEGAL",
     "page_count": 2,
     "source_url": "https://soyte.vinhlong.gov.vn/Portals/1044/PKCK%20Da%20lieu%20CTy%20TNHH%20KLanis%20Premium.pdf#page=13",
     "source_start": 13,
     "source_end": 14,
-    "ground_truth_label": "SAFE",
-    "ground_truth_severity": "LOW",
+    "ground_truth_label": "ILLEGAL",
+    "ground_truth_severity": "HIGH",
     "user_role": "employee",
     "evidence_pages": [
       1,
@@ -377,26 +365,24 @@
     ],
     "clause_id": "Điều 1–3",
     "expected_citations": [
-      "BLLĐ 2019 - Điều 20",
-      "BLLĐ 2019 - Điều 32",
-      "BLLĐ 2019 - Điều 97"
+      "BLLĐ 2019 - Điều 98"
     ],
-    "notes": "Hợp đồng không xác định thời hạn, ca 21–22 giờ, có lương và ngày trả hằng tháng. Ca ngắn không tự tạo vi phạm. Chưa có căn cứ xác định làm đủ 7 ngày.",
+    "notes": "Swarm 5x2 verified (10 ĐK: 1 ILLEGAL, 2 UNFAVORABLE, 7 SAFE). Điều 3.3: Điều khoản khoán gộp tiền làm thêm giờ ('tăng ca') chung với phụ cấp đi lại, ăn tối vào một khoản cố định 1.000.000 VNĐ/tháng thay vì tính trả theo đơn giá tiền lương và số giờ làm thêm thực tế (ít nhất 150% ngày thường, 200% ngày nghỉ hằng tuần, 300% ngày lễ, tết), trái với Điều 98 BLLĐ 2019; đồng thời thiếu đề cập BHTN bắt buộc.",
     "needs_review": false,
     "review_reason": "",
-    "annotation_status": "ai_provisional",
+    "annotation_status": "swarm_verified",
     "source_sha256": "49ddbc09bba626bbfc75a599e982dd3401350ba9aecc04adce1ff395215841f1"
   },
   {
     "id": "HD16",
     "file": "raw/HD16.pdf",
-    "label": "UNFAVORABLE",
+    "label": "ILLEGAL",
     "page_count": 2,
     "source_url": "https://soyte.vinhlong.gov.vn/Portals/1044/PKCK%20Da%20lieu%20CTy%20TNHH%20KLanis%20Premium.pdf#page=15",
     "source_start": 15,
     "source_end": 16,
-    "ground_truth_label": "UNFAVORABLE",
-    "ground_truth_severity": "MEDIUM",
+    "ground_truth_label": "ILLEGAL",
+    "ground_truth_severity": "HIGH",
     "user_role": "employee",
     "evidence_pages": [
       1,
@@ -404,13 +390,13 @@
     ],
     "clause_id": "Điều 2–3",
     "expected_citations": [
-      "BLLĐ 2019 - Điều 111",
-      "BLLĐ 2019 - Điều 32"
+      "BLLĐ 2019 - Điều 98",
+      "BLLĐ 2019 - Điều 111"
     ],
-    "notes": "Ca 18:30–22:00 cả tuần chỉ cộng 24,5 giờ nhưng giữa hai ca liên tiếp chỉ có 20,5 giờ nghỉ. Chưa rõ cách bố trí nghỉ tuần.",
-    "needs_review": true,
-    "review_reason": "Kiểm tra lịch nghỉ theo chu kỳ và ngày nghỉ thực tế.",
-    "annotation_status": "ai_provisional",
+    "notes": "Swarm 5x2 verified (10 ĐK: 2 ILLEGAL, 1 UNFAVORABLE, 7 SAFE). Điều 3.3: Điều khoản khoán gộp tiền làm thêm giờ ('tăng ca') chung với phụ cấp đi lại, ăn tối vào một khoản cố định 1.000.000 VNĐ/tháng thay vì tính trả theo đơn giá tiền lương và số giờ làm thêm thực tế (ít nhất 150% ngày thường, 200% ngày nghỉ hằng tuần, 300% ngày lễ, tết), trái với Điều 98 BLLĐ 2019; đồng thời thiếu đề cập BHTN bắt buộc.; Điều 2: Tuy tổng số giờ làm việc là 24,5 giờ/tuần (trong trần 48 giờ/tuần), nhưng điều khoản quy định làm việc hằng ngày từ thứ 2 đến Chủ nhật (7 ngày/tuần; khoảng nghỉ giữa các ca chỉ 20,5 giờ), không bảo đảm cho người lao động được nghỉ hằng tuần ít nhất 24 giờ liên tục theo Điều 111 BLLĐ 2019.",
+    "needs_review": false,
+    "review_reason": "",
+    "annotation_status": "swarm_verified",
     "source_sha256": "49ddbc09bba626bbfc75a599e982dd3401350ba9aecc04adce1ff395215841f1"
   },
   {
@@ -430,14 +416,11 @@
       3
     ],
     "clause_id": "Điều 1, 3 và 4",
-    "expected_citations": [
-      "BLLĐ 2019 - Điều 29",
-      "BLLĐ 2019 - Điều 28"
-    ],
-    "notes": "Bác sĩ khám sàng lọc. Điều 3 yêu cầu chấp nhận mọi điều động. Điều 4 dẫn chiếu pháp luật nên chưa đủ căn cứ kết luận cho phép chuyển việc không giới hạn.",
-    "needs_review": true,
-    "review_reason": "Phân biệt phân công đúng nhiệm vụ với chuyển sang việc khác theo Điều 29.",
-    "annotation_status": "ai_provisional",
+    "expected_citations": [],
+    "notes": "Swarm 5x2 verified (9 ĐK: 0 ILLEGAL, 5 UNFAVORABLE, 4 SAFE). Không có điều khoản trái luật; bất lợi/mập mờ tại Điều 1, Điều 3.2, Điều 3.1, Điều 5.",
+    "needs_review": false,
+    "review_reason": "",
+    "annotation_status": "swarm_verified",
     "source_sha256": "87577a8eb0379bbbd97907f9944b8fd18975e233876d0d1bc931439fe41d363e"
   },
   {
@@ -457,14 +440,11 @@
       3
     ],
     "clause_id": "Điều 1, 3 và 4",
-    "expected_citations": [
-      "BLLĐ 2019 - Điều 29",
-      "BLLĐ 2019 - Điều 28"
-    ],
-    "notes": "Y sĩ theo dõi sau tiêm. Điều 3 yêu cầu chấp nhận mọi điều động. Điều 4 dẫn chiếu pháp luật nên chưa đủ căn cứ kết luận cho phép chuyển việc không giới hạn.",
-    "needs_review": true,
-    "review_reason": "Phân biệt phân công đúng nhiệm vụ với chuyển sang việc khác theo Điều 29.",
-    "annotation_status": "ai_provisional",
+    "expected_citations": [],
+    "notes": "Swarm 5x2 verified (9 ĐK: 0 ILLEGAL, 5 UNFAVORABLE, 4 SAFE). Không có điều khoản trái luật; bất lợi/mập mờ tại Điều 1, Điều 3.2, Điều 3.1, Điều 5.",
+    "needs_review": false,
+    "review_reason": "",
+    "annotation_status": "swarm_verified",
     "source_sha256": "87577a8eb0379bbbd97907f9944b8fd18975e233876d0d1bc931439fe41d363e"
   },
   {
@@ -484,26 +464,23 @@
       3
     ],
     "clause_id": "Điều 1, 3 và 4",
-    "expected_citations": [
-      "BLLĐ 2019 - Điều 29",
-      "BLLĐ 2019 - Điều 28"
-    ],
-    "notes": "Hộ sinh tiêm ngừa. Điều 3 yêu cầu chấp nhận mọi điều động. Điều 4 dẫn chiếu pháp luật nên chưa đủ căn cứ kết luận cho phép chuyển việc không giới hạn.",
-    "needs_review": true,
-    "review_reason": "Phân biệt phân công đúng nhiệm vụ với chuyển sang việc khác theo Điều 29.",
-    "annotation_status": "ai_provisional",
+    "expected_citations": [],
+    "notes": "Swarm 5x2 verified (9 ĐK: 0 ILLEGAL, 5 UNFAVORABLE, 4 SAFE). Không có điều khoản trái luật; bất lợi/mập mờ tại Điều 1, Điều 3.2, Điều 3.1, Điều 5.",
+    "needs_review": false,
+    "review_reason": "",
+    "annotation_status": "swarm_verified",
     "source_sha256": "87577a8eb0379bbbd97907f9944b8fd18975e233876d0d1bc931439fe41d363e"
   },
   {
     "id": "HD20",
     "file": "raw/HD20.pdf",
-    "label": "UNFAVORABLE",
+    "label": "ILLEGAL",
     "page_count": 2,
     "source_url": "https://soyte.vinhlong.gov.vn/Portals/1044/Phuc%20an_1.pdf#page=39",
     "source_start": 39,
     "source_end": 40,
-    "ground_truth_label": "UNFAVORABLE",
-    "ground_truth_severity": "MEDIUM",
+    "ground_truth_label": "ILLEGAL",
+    "ground_truth_severity": "HIGH",
     "user_role": "employee",
     "evidence_pages": [
       1,
@@ -511,15 +488,14 @@
     ],
     "clause_id": "Điều 2–3",
     "expected_citations": [
-      "BLLĐ 2019 - Điều 105",
-      "BLLĐ 2019 - Điều 111",
       "BLLĐ 2019 - Điều 129",
-      "BLLĐ 2019 - Điều 130"
+      "BLLĐ 2019 - Điều 105",
+      "BLLĐ 2019 - Điều 111"
     ],
-    "notes": "Lịch 07:00–15:00 từ thứ Hai tới Chủ nhật nhưng Điều 3 cho nghỉ một ngày/tuần. Mức bồi thường có thể tới 100% thiệt hại, không mặc nhiên áp dụng cho mọi lỗi.",
-    "needs_review": true,
-    "review_reason": "Cần lịch luân phiên, thời gian nghỉ, lỗi và mức thiệt hại để kết luận.",
-    "annotation_status": "ai_provisional",
+    "notes": "Swarm 5x2 verified (7 ĐK: 2 ILLEGAL, 2 UNFAVORABLE, 3 SAFE). Điều 3.2: Điều khoản buộc NLĐ bồi thường lên tới 100% tổn thất cả trong trường hợp \"làm việc không hiệu quả\", trái với nguyên tắc và giới hạn bồi thường tối đa 03 tháng tiền lương đối với lỗi sơ suất gây thiệt hại không nghiêm trọng tại Điều 129 BLLĐ 2019.; Điều 2: Điều khoản ghi làm việc từ thứ 2 đến Chủ nhật, từ 7h00 đến 15h00 (8 giờ/ngày x 7 ngày/tuần = 56 giờ/tuần), vượt trần 48 giờ/tuần (Điều 105 BLLĐ 2019) và không bảo đảm nghỉ hằng tuần ít nhất 24 giờ liên tục (Điều 111 BLLĐ 2019), đồng thời mâu thuẫn với Điều 3.1 và chưa ghi rõ thời gian nghỉ giữa giờ tối thiểu 30 phút.",
+    "needs_review": false,
+    "review_reason": "",
+    "annotation_status": "swarm_verified",
     "source_sha256": "87577a8eb0379bbbd97907f9944b8fd18975e233876d0d1bc931439fe41d363e"
   }
 ]

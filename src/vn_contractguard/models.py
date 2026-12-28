@@ -20,6 +20,7 @@ ClauseCategory = Literal[
 ]
 
 _LAW_SHORT_MAP: dict[str, str] = {
+    "Bộ luật Lao động 2012": "BLLĐ 2012",
     "Bộ luật Lao động 2019": "BLLĐ 2019",
     "Bộ luật Dân sự 2015": "BLDS 2015",
     "Luật Thương mại 2005": "LTM 2005",
@@ -53,6 +54,8 @@ class LegalCitation(BaseModel):
     content: str = ""
     score: float = 1.0
     law_short: str = ""
+    source_url: str = ""
+    edition: str = ""
 
     @property
     def resolved_law_short(self) -> str:

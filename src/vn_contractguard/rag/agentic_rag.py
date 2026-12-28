@@ -312,6 +312,8 @@ class AgenticRAG:
                 LegalCitation(
                     law=str(item.get("law", "")),
                     law_short=str(item.get("law_short", "")),
+                    source_url=str(item.get("source_url", "")),
+                    edition=str(item.get("edition", "")),
                     article=str(item.get("article", "")),
                     summary=str(item.get("title") or item.get("content", "")[:180]),
                     content=str(item.get("content", "")),

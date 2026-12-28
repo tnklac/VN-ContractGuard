@@ -1,0 +1,1935 @@
+[
+  {
+    "contract_id": "HD01",
+    "clause_id": "Điều 1",
+    "category": "probation_salary",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Công việc phải làm chỉ ghi chung chung là 'Theo yêu cầu công việc', thiếu mô tả phạm vi công việc cụ thể, dễ dẫn đến việc người sử dụng lao động điều động công việc tùy tiện ngoài chuyên môn.",
+    "suggested_redline": "Hợp đồng lao động không xác định thời hạn; người lao động đảm nhận chức danh Bác sĩ, thực hiện công việc khám, chữa bệnh theo đúng phạm vi chuyên môn được phân công tại địa điểm làm việc quy định.",
+    "confidence_score": 0.92
+  },
+  {
+    "contract_id": "HD01",
+    "clause_id": "Điều 2",
+    "category": "working_time_leave",
+    "violation_type": "UNFAVORABLE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Tổng thời giờ làm việc 48 giờ/tuần (8 giờ/ngày x 6 ngày/tuần) phù hợp với Điều 104 và Điều 110 BLLĐ 2012, nhưng điều khoản không quy định cụ thể khung giờ làm việc trong ngày và ngày nghỉ hằng tuần cố định, gây thiếu rõ ràng và bất lợi cho người lao động trong việc sắp xếp thời gian.",
+    "suggested_redline": "Thời giờ làm việc là 8 giờ/ngày (sáng từ 7h00 đến 11h00, chiều từ 13h00 đến 17h00), 6 ngày/tuần từ thứ 2 đến thứ 7 (tổng 48 giờ/tuần), nghỉ hằng tuần vào ngày Chủ nhật. Dụng cụ làm việc được cấp phát theo yêu cầu công việc.",
+    "confidence_score": 0.92
+  },
+  {
+    "contract_id": "HD01",
+    "clause_id": "Điều 3.1",
+    "category": "probation_salary",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Mức lương chính không ghi con số cụ thể mà dẫn chiếu 'thỏa thuận kèm theo hợp đồng', chế độ nghỉ ngơi ghi 'theo thỏa thuận hai bên', và khoản tiền tương đương BHXH/BHYT/BHTN cho người lao động đang hưởng lương hưu chỉ ghi chung 'đã tính thẳng vào lương' mà không tách bạch tỷ lệ/số tiền cụ thể.",
+    "suggested_redline": "Ghi rõ mức lương chính bằng tiền Đồng Việt Nam (ví dụ: ... VNĐ/tháng), chế độ nghỉ ngơi bảo đảm tối thiểu theo BLLĐ, và tách riêng khoản chi trả thêm tương đương mức NSDLĐ đóng BHXH, BHYT, BHTN chi trả cùng kỳ lương cho người lao động đang hưởng lương hưu.",
+    "confidence_score": 0.94
+  },
+  {
+    "contract_id": "HD01",
+    "clause_id": "Điều 3.2",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản dẫn chiếu việc bồi thường vi phạm và vật chất theo nội quy công ty nhưng không nêu rõ giới hạn trách nhiệm và không dẫn chiếu tuân thủ quy định của Bộ luật Lao động (như trần bồi thường tại Điều 129), gây bất lợi và thiếu minh bạch cho NLĐ.",
+    "suggested_redline": "NLĐ hoàn thành công việc đã cam kết, chấp hành nội quy kỷ luật lao động và an toàn lao động hợp pháp của công ty. Việc bồi thường thiệt hại vật chất (nếu có) phải thực hiện theo đúng quy định của Bộ luật Lao động và nội quy lao động đã đăng ký.",
+    "confidence_score": 0.88
+  },
+  {
+    "contract_id": "HD01",
+    "clause_id": "Điều 4.1",
+    "category": "probation_salary",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định nghĩa vụ cơ bản của người sử dụng lao động (bảo đảm việc làm, thực hiện cam kết và thanh toán đầy đủ, đúng hạn), phù hợp pháp luật và bảo vệ quyền lợi người lao động.",
+    "suggested_redline": "NSDLĐ có nghĩa vụ bảo đảm việc làm và thực hiện đầy đủ các điều đã cam kết trong hợp đồng lao động. Đồng thời thanh toán đầy đủ, đúng thời hạn các chế độ và quyền lợi cho NLĐ theo hợp đồng lao động và thỏa ước lao động tập thể (nếu có).",
+    "confidence_score": 0.98
+  },
+  {
+    "contract_id": "HD01",
+    "clause_id": "Điều 4.2",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản trao quyền rộng cho NSDLĐ trong việc bố trí, điều chuyển, tạm ngừng việc mà không nêu rõ giới hạn thời hạn (tối đa 60 ngày làm việc cộng dồn/năm) và nghĩa vụ báo trước ít nhất 03 ngày làm việc theo luật định, dễ bị lạm dụng gây bất lợi cho NLĐ.",
+    "suggested_redline": "NSDLĐ có quyền điều hành NLĐ hoàn thành công việc theo hợp đồng; việc tạm thời chuyển NLĐ làm công việc khác so với hợp đồng hoặc tạm ngừng việc chỉ thực hiện trong trường hợp luật định, không quá 60 ngày làm việc cộng dồn trong 01 năm và phải báo trước ít nhất 03 ngày làm việc. Việc tạm hoãn, chấm dứt hợp đồng và xử lý kỷ luật thực hiện theo quy định pháp luật lao động.",
+    "confidence_score": 0.89
+  },
+  {
+    "contract_id": "HD01",
+    "clause_id": "Điều 5",
+    "category": "admin_general",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản hành chính chung/thủ tục thi hành hợp đồng bình thường, phù hợp quy định pháp luật và không gây bất lợi cho người lao động.",
+    "suggested_redline": "Những vấn đề lao động không ghi trong hợp đồng áp dụng theo thỏa ước lao động tập thể hoặc pháp luật lao động nếu chưa có thỏa ước. Hợp đồng lập thành 02 bản có giá trị ngang nhau, mỗi bên giữ 01 bản, có hiệu lực từ ngày 01/01/2020 (ký cùng ngày 01/01/2020), và các phụ lục hợp đồng ký kết sau này có giá trị như nội dung hợp đồng.",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD02",
+    "clause_id": "Điều 1",
+    "category": "probation_salary",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Công việc phải làm chỉ ghi chung chung là 'Theo yêu cầu công việc' và mục trình độ chuyên môn bị bỏ trống, thiếu mô tả phạm vi công việc cụ thể, dễ dẫn đến việc người sử dụng lao động điều động công việc tùy tiện ngoài chuyên môn.",
+    "suggested_redline": "Hợp đồng lao động không xác định thời hạn; người lao động đảm nhận chức danh Bác sĩ, thực hiện công việc khám, chữa bệnh theo đúng phạm vi chuyên môn được phân công tại địa điểm làm việc quy định.",
+    "confidence_score": 0.92
+  },
+  {
+    "contract_id": "HD02",
+    "clause_id": "Điều 2",
+    "category": "working_time_leave",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Thời giờ làm việc bán thời gian 4 giờ/ngày (7h–11h), 6 ngày/tuần từ thứ 2 đến thứ 7 (tổng 24 giờ/tuần), nghỉ Chủ nhật hằng tuần, hoàn toàn phù hợp Điều 104 và Điều 110 BLLĐ 2012, khung giờ và ngày nghỉ rõ ràng.",
+    "suggested_redline": "Thời giờ làm việc là 4 giờ/ngày (buổi sáng từ 7h đến 11h) và 6 ngày/tuần từ thứ 2 đến thứ 7 (tổng 24 giờ/tuần, làm việc bán thời gian). Dụng cụ làm việc được cấp phát theo yêu cầu công việc.",
+    "confidence_score": 0.98
+  },
+  {
+    "contract_id": "HD02",
+    "clause_id": "Điều 3.1",
+    "category": "probation_salary",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Mức lương chính không ghi con số cụ thể mà dẫn chiếu 'thỏa thuận kèm theo hợp đồng', chế độ nghỉ ngơi ghi 'theo thỏa thuận hai bên', và khoản tiền tương đương BHXH/BHYT/BHTN cho người lao động đang hưởng lương hưu chỉ ghi chung 'đã tính thẳng vào lương' mà không tách bạch tỷ lệ/số tiền cụ thể.",
+    "suggested_redline": "Ghi rõ mức lương chính bằng tiền Đồng Việt Nam (ví dụ: ... VNĐ/tháng), chế độ nghỉ ngơi bảo đảm tối thiểu theo BLLĐ, và tách riêng khoản chi trả thêm tương đương mức NSDLĐ đóng BHXH, BHYT, BHTN chi trả cùng kỳ lương cho người lao động đang hưởng lương hưu.",
+    "confidence_score": 0.94
+  },
+  {
+    "contract_id": "HD02",
+    "clause_id": "Điều 3.2",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản dẫn chiếu việc bồi thường vi phạm và vật chất theo nội quy công ty nhưng không nêu rõ giới hạn trách nhiệm và không dẫn chiếu tuân thủ quy định của Bộ luật Lao động (như trần bồi thường tại Điều 129), gây bất lợi và thiếu minh bạch cho NLĐ.",
+    "suggested_redline": "NLĐ hoàn thành công việc đã cam kết, chấp hành nội quy kỷ luật lao động và an toàn lao động hợp pháp của công ty. Việc bồi thường thiệt hại vật chất (nếu có) phải thực hiện theo đúng quy định của Bộ luật Lao động và nội quy lao động đã đăng ký.",
+    "confidence_score": 0.88
+  },
+  {
+    "contract_id": "HD02",
+    "clause_id": "Điều 4.1",
+    "category": "probation_salary",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định nghĩa vụ cơ bản của người sử dụng lao động (bảo đảm việc làm, thực hiện cam kết và thanh toán đầy đủ, đúng hạn), phù hợp pháp luật và bảo vệ quyền lợi người lao động.",
+    "suggested_redline": "NSDLĐ bảo đảm việc làm và thực hiện đầy đủ các cam kết trong hợp đồng lao động, đồng thời thanh toán đầy đủ, đúng thời hạn các chế độ, quyền lợi cho NLĐ theo hợp đồng và thỏa ước lao động tập thể (nếu có).",
+    "confidence_score": 0.98
+  },
+  {
+    "contract_id": "HD02",
+    "clause_id": "Điều 4.2",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản trao quyền rộng cho NSDLĐ trong việc bố trí, điều chuyển, tạm ngừng việc mà không nêu rõ giới hạn thời hạn (tối đa 60 ngày làm việc cộng dồn/năm) và nghĩa vụ báo trước ít nhất 03 ngày làm việc theo luật định, dễ bị lạm dụng gây bất lợi cho NLĐ.",
+    "suggested_redline": "NSDLĐ có quyền điều hành NLĐ hoàn thành công việc theo hợp đồng; việc tạm thời chuyển NLĐ làm công việc khác so với hợp đồng hoặc tạm ngừng việc chỉ thực hiện trong trường hợp luật định, không quá 60 ngày làm việc cộng dồn trong 01 năm và phải báo trước ít nhất 03 ngày làm việc. Việc tạm hoãn, chấm dứt hợp đồng và xử lý kỷ luật thực hiện theo quy định pháp luật lao động.",
+    "confidence_score": 0.89
+  },
+  {
+    "contract_id": "HD02",
+    "clause_id": "Điều 5",
+    "category": "admin_general",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản hành chính chung/thủ tục thi hành hợp đồng bình thường, phù hợp quy định pháp luật và không gây bất lợi cho người lao động.",
+    "suggested_redline": "Vấn đề không ghi trong hợp đồng áp dụng theo thỏa ước lao động tập thể hoặc pháp luật lao động. Hợp đồng lập thành 02 bản có giá trị ngang nhau, mỗi bên giữ 01 bản, hiệu lực và ký ngày 01/01/2020; các phụ lục hợp đồng ký kết có giá trị như nội dung hợp đồng.",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD03",
+    "clause_id": "Điều 1",
+    "category": "probation_salary",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Công việc phải làm chỉ ghi chung chung là 'Theo yêu cầu công việc', thiếu mô tả phạm vi công việc cụ thể, dễ dẫn đến việc người sử dụng lao động điều động công việc tùy tiện ngoài chuyên môn.",
+    "suggested_redline": "Hợp đồng lao động không xác định thời hạn; người lao động đảm nhận chức danh Bác sĩ, thực hiện công việc khám, chữa bệnh theo đúng phạm vi chuyên môn được phân công tại địa điểm làm việc quy định.",
+    "confidence_score": 0.92
+  },
+  {
+    "contract_id": "HD03",
+    "clause_id": "Điều 2",
+    "category": "working_time_leave",
+    "violation_type": "ILLEGAL",
+    "severity": "HIGH",
+    "legal_citations": [
+      {
+        "law": "Bộ luật Lao động 2012",
+        "law_short": "BLLĐ 2012",
+        "article": "Điều 104",
+        "summary": "Thời giờ làm việc bình thường",
+        "content": "Theo chế độ ngày, giới hạn là 8 giờ/ngày và 48 giờ/tuần. Nếu tổ chức theo tuần thì tối đa 10 giờ/ngày và 48 giờ/tuần. Người sử dụng lao động phải thông báo cách bố trí theo giờ, ngày hoặc tuần. Nhà nước khuyến khích tuần 40 giờ. Công việc đặc biệt nặng nhọc, độc hại, nguy hiểm thuộc danh mục có giới hạn 6 giờ/ngày.",
+        "source_url": "https://vanban.chinhphu.vn/?docid=163542&pageid=27160"
+      },
+      {
+        "law": "Bộ luật Lao động 2012",
+        "law_short": "BLLĐ 2012",
+        "article": "Điều 110",
+        "summary": "Nghỉ hằng tuần",
+        "content": "Người lao động có ít nhất 24 giờ nghỉ liền mỗi tuần. Trường hợp đặc biệt do chu kỳ lao động không thể nghỉ mỗi tuần thì phải bảo đảm bình quân tối thiểu 4 ngày nghỉ mỗi tháng. Người sử dụng lao động chọn Chủ nhật hoặc một ngày cố định khác trong tuần và ghi vào nội quy.",
+        "source_url": "https://vanban.chinhphu.vn/?docid=163542&pageid=27160"
+      }
+    ],
+    "reason": "Quy định làm việc 8 giờ/ngày x 7 ngày/tuần = 56 giờ/tuần, vượt quá giới hạn tối đa 48 giờ/tuần (Điều 104 BLLĐ 2012) và không bảo đảm cho người lao động có ít nhất 24 giờ nghỉ liên tục mỗi tuần (Điều 110 BLLĐ 2012).",
+    "suggested_redline": "Thời giờ làm việc là 8 giờ/ngày và tối đa 6 ngày/tuần từ thứ 2 đến thứ 7 (tổng 48 giờ/tuần), người lao động được nghỉ hằng tuần ít nhất 24 giờ liên tục vào ngày Chủ nhật. Dụng cụ làm việc được cấp phát theo yêu cầu công việc.",
+    "confidence_score": 0.99
+  },
+  {
+    "contract_id": "HD03",
+    "clause_id": "Điều 3.1",
+    "category": "probation_salary",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Mức lương chính không ghi con số cụ thể mà dẫn chiếu 'thỏa thuận kèm theo hợp đồng', chế độ nghỉ ngơi ghi 'theo thỏa thuận hai bên', và khoản tiền tương đương BHXH/BHYT/BHTN cho người lao động đang hưởng lương hưu chỉ ghi chung 'đã tính thẳng vào lương' mà không tách bạch tỷ lệ/số tiền cụ thể.",
+    "suggested_redline": "Ghi rõ mức lương chính bằng tiền Đồng Việt Nam (ví dụ: ... VNĐ/tháng), chế độ nghỉ ngơi bảo đảm tối thiểu theo BLLĐ, và tách riêng khoản chi trả thêm tương đương mức NSDLĐ đóng BHXH, BHYT, BHTN chi trả cùng kỳ lương cho người lao động đang hưởng lương hưu.",
+    "confidence_score": 0.94
+  },
+  {
+    "contract_id": "HD03",
+    "clause_id": "Điều 3.2",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản dẫn chiếu việc bồi thường vi phạm và vật chất theo nội quy công ty nhưng không nêu rõ giới hạn trách nhiệm và không dẫn chiếu tuân thủ quy định của Bộ luật Lao động (như trần bồi thường tại Điều 129), gây bất lợi và thiếu minh bạch cho NLĐ.",
+    "suggested_redline": "NLĐ hoàn thành công việc đã cam kết, chấp hành nội quy kỷ luật lao động và an toàn lao động hợp pháp của công ty. Việc bồi thường thiệt hại vật chất (nếu có) phải thực hiện theo đúng quy định của Bộ luật Lao động và nội quy lao động đã đăng ký.",
+    "confidence_score": 0.88
+  },
+  {
+    "contract_id": "HD03",
+    "clause_id": "Điều 4.1",
+    "category": "probation_salary",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định nghĩa vụ cơ bản của người sử dụng lao động (bảo đảm việc làm, thực hiện cam kết và thanh toán đầy đủ, đúng hạn), phù hợp pháp luật và bảo vệ quyền lợi người lao động.",
+    "suggested_redline": "NSDLĐ bảo đảm việc làm và thực hiện đầy đủ các cam kết trong hợp đồng lao động, thanh toán đầy đủ, đúng thời hạn các chế độ, quyền lợi cho NLĐ theo hợp đồng và thỏa ước lao động tập thể (nếu có).",
+    "confidence_score": 0.98
+  },
+  {
+    "contract_id": "HD03",
+    "clause_id": "Điều 4.2",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản trao quyền rộng cho NSDLĐ trong việc bố trí, điều chuyển, tạm ngừng việc mà không nêu rõ giới hạn thời hạn (tối đa 60 ngày làm việc cộng dồn/năm) và nghĩa vụ báo trước ít nhất 03 ngày làm việc theo luật định, dễ bị lạm dụng gây bất lợi cho NLĐ.",
+    "suggested_redline": "NSDLĐ có quyền điều hành NLĐ hoàn thành công việc theo hợp đồng; việc tạm thời chuyển NLĐ làm công việc khác so với hợp đồng hoặc tạm ngừng việc chỉ thực hiện trong trường hợp luật định, không quá 60 ngày làm việc cộng dồn trong 01 năm và phải báo trước ít nhất 03 ngày làm việc. Việc tạm hoãn, chấm dứt hợp đồng và xử lý kỷ luật thực hiện theo quy định pháp luật lao động.",
+    "confidence_score": 0.89
+  },
+  {
+    "contract_id": "HD03",
+    "clause_id": "Điều 5",
+    "category": "admin_general",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản hành chính chung/thủ tục thi hành hợp đồng bình thường, phù hợp quy định pháp luật và không gây bất lợi cho người lao động.",
+    "suggested_redline": "Vấn đề không ghi trong hợp đồng áp dụng theo thỏa ước lao động tập thể hoặc pháp luật lao động. Hợp đồng lập thành 02 bản có giá trị ngang nhau, mỗi bên giữ 01 bản, hiệu lực và ký ngày 01/01/2020; các phụ lục hợp đồng có giá trị như nội dung hợp đồng.",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD04",
+    "clause_id": "Điều 1",
+    "category": "probation_salary",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Loại hợp đồng, thời hạn (tối đa không quá 36 tháng), chế độ thử việc (không áp dụng) và phạm vi công việc chuyên môn được ghi nhận rõ ràng, phù hợp quy định pháp luật.",
+    "suggested_redline": "Hợp đồng lao động xác định thời hạn 01 năm, từ ngày 05/09/2023 đến ngày 05/09/2024, không thử việc. Địa điểm làm việc tại [PII], chức danh chuyên môn Bác sĩ (chức vụ để trống), công việc phải làm là khám bệnh, chữa bệnh nội khoa.",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD04",
+    "clause_id": "Điều 2",
+    "category": "working_time_leave",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Thời giờ làm việc 8 giờ/ngày (7h00–11h00 và 13h00–17h00, có nghỉ giữa giờ 2 giờ), từ thứ 2 đến thứ 7 (48 giờ/tuần), nghỉ Chủ nhật hằng tuần, tuân thủ đầy đủ Điều 105, Điều 109 và Điều 111 BLLĐ 2019.",
+    "suggested_redline": "Thời giờ làm việc là 8 giờ/ngày, từ thứ 2 đến thứ 7 (sáng 7h00–11h00, chiều 13h00–17h00; tổng 48 giờ/tuần). Dụng cụ làm việc được cấp phát theo yêu cầu công việc.",
+    "confidence_score": 0.98
+  },
+  {
+    "contract_id": "HD04",
+    "clause_id": "Điều 3.1",
+    "category": "probation_salary",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Mức lương chính không ghi con số cụ thể mà dẫn chiếu 'thỏa thuận kèm theo hợp đồng', chế độ nghỉ ngơi ghi 'theo thỏa thuận hai bên', và khoản tiền tương đương BHXH/BHYT/BHTN cho người lao động đang hưởng lương hưu chỉ ghi chung 'đã tính thẳng vào lương' mà không tách bạch tỷ lệ/số tiền cụ thể.",
+    "suggested_redline": "Ghi rõ mức lương chính bằng tiền Đồng Việt Nam (ví dụ: ... VNĐ/tháng), chế độ nghỉ ngơi bảo đảm tối thiểu theo BLLĐ, và tách riêng khoản chi trả thêm tương đương mức NSDLĐ đóng BHXH, BHYT, BHTN chi trả cùng kỳ lương cho người lao động đang hưởng lương hưu.",
+    "confidence_score": 0.94
+  },
+  {
+    "contract_id": "HD04",
+    "clause_id": "Điều 3.2",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản dẫn chiếu việc bồi thường vi phạm và vật chất theo nội quy công ty nhưng không nêu rõ giới hạn trách nhiệm và không dẫn chiếu tuân thủ quy định của Bộ luật Lao động (như trần bồi thường tại Điều 129), gây bất lợi và thiếu minh bạch cho NLĐ.",
+    "suggested_redline": "NLĐ hoàn thành công việc đã cam kết, chấp hành nội quy kỷ luật lao động và an toàn lao động hợp pháp của công ty. Việc bồi thường thiệt hại vật chất (nếu có) phải thực hiện theo đúng quy định của Bộ luật Lao động và nội quy lao động đã đăng ký.",
+    "confidence_score": 0.88
+  },
+  {
+    "contract_id": "HD04",
+    "clause_id": "Điều 4.1",
+    "category": "probation_salary",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định nghĩa vụ cơ bản của người sử dụng lao động (bảo đảm việc làm, thực hiện cam kết và thanh toán đầy đủ, đúng hạn), phù hợp pháp luật và bảo vệ quyền lợi người lao động.",
+    "suggested_redline": "NSDLĐ bảo đảm việc làm, thực hiện đầy đủ cam kết trong hợp đồng và thanh toán đầy đủ, đúng thời hạn các chế độ, quyền lợi cho NLĐ theo hợp đồng và thỏa ước lao động tập thể (nếu có).",
+    "confidence_score": 0.98
+  },
+  {
+    "contract_id": "HD04",
+    "clause_id": "Điều 4.2",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản trao quyền rộng cho NSDLĐ trong việc bố trí, điều chuyển, tạm ngừng việc mà không nêu rõ giới hạn thời hạn (tối đa 60 ngày làm việc cộng dồn/năm) và nghĩa vụ báo trước ít nhất 03 ngày làm việc theo luật định, dễ bị lạm dụng gây bất lợi cho NLĐ.",
+    "suggested_redline": "NSDLĐ có quyền điều hành NLĐ hoàn thành công việc theo hợp đồng; việc tạm thời chuyển NLĐ làm công việc khác so với hợp đồng hoặc tạm ngừng việc chỉ thực hiện trong trường hợp luật định, không quá 60 ngày làm việc cộng dồn trong 01 năm và phải báo trước ít nhất 03 ngày làm việc. Việc tạm hoãn, chấm dứt hợp đồng và xử lý kỷ luật thực hiện theo quy định pháp luật lao động.",
+    "confidence_score": 0.89
+  },
+  {
+    "contract_id": "HD04",
+    "clause_id": "Điều 5",
+    "category": "admin_general",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản hành chính chung/thủ tục thi hành hợp đồng bình thường, phù hợp quy định pháp luật và không gây bất lợi cho người lao động.",
+    "suggested_redline": "Vấn đề không ghi trong hợp đồng áp dụng theo thỏa ước lao động tập thể hoặc pháp luật lao động. Hợp đồng lập thành 02 bản có giá trị ngang nhau, mỗi bên giữ 01 bản, hiệu lực và ký ngày 05/09/2023; phụ lục hợp đồng có giá trị như nội dung hợp đồng.",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD05",
+    "clause_id": "Điều 1",
+    "category": "probation_salary",
+    "violation_type": "ILLEGAL",
+    "severity": "HIGH",
+    "legal_citations": [
+      {
+        "law": "Bộ luật Lao động 2019",
+        "law_short": "BLLĐ 2019",
+        "article": "Điều 20",
+        "summary": "Loại hợp đồng lao động",
+        "edition": "45/2019/QH14 · 18/VBHN-VPQH (2026)",
+        "source_url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/3/5/468971-1772684381_v1_1772690833_signed.pdf#page=9"
+      }
+    ],
+    "reason": "Hợp đồng ghi loại 03 năm nhưng thời hạn thực tế từ 01/01/2023 đến 31/12/2026 là 48 tháng, vượt quá mức trần tối đa 36 tháng đối với hợp đồng lao động xác định thời hạn theo Điều 20 khoản 1 điểm b BLLĐ 2019.",
+    "suggested_redline": "Hợp đồng lao động xác định thời hạn 36 tháng, từ ngày 01/01/2023 đến hết ngày 31/12/2025 (hoặc giao kết hợp đồng lao động không xác định thời hạn); công việc: khám chữa bệnh ngoại khoa và khám sức khỏe.",
+    "confidence_score": 0.99
+  },
+  {
+    "contract_id": "HD05",
+    "clause_id": "Điều 2",
+    "category": "working_time_leave",
+    "violation_type": "ILLEGAL",
+    "severity": "HIGH",
+    "legal_citations": [
+      {
+        "law": "Bộ luật Lao động 2019",
+        "law_short": "BLLĐ 2019",
+        "article": "Điều 105",
+        "summary": "Thời giờ làm việc bình thường",
+        "content": "Thời giờ làm việc bình thường không quá 08 giờ trong 01 ngày và không quá 48 giờ trong 01 tuần. Người sử dụng lao động có quyền quy định thời giờ làm việc theo ngày hoặc tuần nhưng phải thông báo cho người lao động biết; trường hợp theo tuần thì thời giờ làm việc bình thường không quá 10 giờ trong 01 ngày và không quá 48 giờ trong 01 tuần. Nhà nước khuyến khích người sử dụng lao động thực hiện tuần làm việc 40 giờ đối với người lao động.",
+        "source_url": ""
+      },
+      {
+        "law": "Bộ luật Lao động 2019",
+        "law_short": "BLLĐ 2019",
+        "article": "Điều 111",
+        "summary": "Nghỉ hằng tuần",
+        "content": "Mỗi tuần, người lao động được nghỉ ít nhất 24 giờ liên tục. Trong trường hợp đặc biệt do chu kỳ lao động không thể nghỉ hằng tuần thì người sử dụng lao động có trách nhiệm bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày.",
+        "source_url": ""
+      }
+    ],
+    "reason": "Quy định làm việc 8 giờ/ngày từ thứ 2 đến thứ 7 cộng thêm sáng Chủ nhật (7h00–11h00) làm tổng thời giờ làm việc bình thường lên 52 giờ/tuần, vượt trần 48 giờ/tuần (Điều 105 BLLĐ 2019) và làm cả 7 ngày/tuần không có ngày nghỉ hằng tuần ít nhất 24 giờ liên tục (Điều 111 BLLĐ 2019).",
+    "suggested_redline": "Thời giờ làm việc là 8 giờ/ngày từ Thứ 2 đến Thứ 7 (sáng 7h00–11h00, chiều 13h00–17h00; tổng tối đa 48 giờ/tuần). Người lao động được nghỉ hằng tuần ít nhất 24 giờ liên tục vào ngày Chủ nhật; nếu làm thêm giờ phải có sự đồng ý của người lao động và trả lương làm thêm giờ theo quy định pháp luật. NLĐ được cấp phát toàn bộ dụng cụ phục vụ công việc.",
+    "confidence_score": 0.99
+  },
+  {
+    "contract_id": "HD05",
+    "clause_id": "Điều 3.1",
+    "category": "probation_salary",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Khoản tiền tương đương BHXH/BHYT/BHTN được ghi 'tính thẳng vào lương vì đang hưởng lương hưu' nhưng không tách bạch số tiền cụ thể; chế độ nghỉ ngơi ghi theo quy định Nhà nước/nghỉ hàng tuần nhưng lại mâu thuẫn với Điều 2 (làm việc cả sáng Chủ nhật).",
+    "suggested_redline": "Ghi rõ mức lương chính theo tháng bằng VNĐ, tách riêng khoản chi trả thêm tương đương mức NSDLĐ đóng BHXH, BHYT, BHTN trả cùng kỳ lương, và bảo đảm nghỉ hằng tuần ít nhất 24 giờ liên tục theo quy định pháp luật.",
+    "confidence_score": 0.93
+  },
+  {
+    "contract_id": "HD05",
+    "clause_id": "Điều 3.2",
+    "category": "termination_penalty",
+    "violation_type": "ILLEGAL",
+    "severity": "HIGH",
+    "legal_citations": [
+      "BLLĐ 2019 - Điều 129"
+    ],
+    "reason": "Điều khoản buộc NLĐ bồi thường theo thiệt hại thực tế cho mọi vi phạm quy định công ty mà không phân biệt mức độ lỗi và không áp dụng mức trần tối đa 03 tháng tiền lương đối với trường hợp sơ suất gây thiệt hại không nghiêm trọng (giá trị không quá 10 tháng lương tối thiểu vùng) theo khoản 1 Điều 129 BLLĐ 2019.",
+    "suggested_redline": "NLĐ hoàn thành công việc đã cam kết, chấp hành lệnh điều hành sản xuất kinh doanh, nội quy kỷ luật lao động và an toàn lao động. Việc bồi thường thiệt hại vật chất thực hiện theo quy định tại Điều 129 và Điều 130 BLLĐ 2019 (trường hợp sơ suất gây thiệt hại không nghiêm trọng không quá 10 tháng lương tối thiểu vùng thì bồi thường tối đa 03 tháng tiền lương).",
+    "confidence_score": 0.95
+  },
+  {
+    "contract_id": "HD05",
+    "clause_id": "Điều 4.1",
+    "category": "probation_salary",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định nghĩa vụ cơ bản của người sử dụng lao động (bảo đảm việc làm, thực hiện cam kết và thanh toán đầy đủ, đúng hạn), phù hợp pháp luật và bảo vệ quyền lợi người lao động.",
+    "suggested_redline": "NSDLĐ bảo đảm việc làm, thực hiện đầy đủ các điều đã cam kết trong hợp đồng và thanh toán đầy đủ, đúng thời hạn các chế độ, quyền lợi cho NLĐ theo hợp đồng và thỏa ước lao động tập thể (nếu có).",
+    "confidence_score": 0.98
+  },
+  {
+    "contract_id": "HD05",
+    "clause_id": "Điều 4.2",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản trao quyền rộng cho NSDLĐ trong việc bố trí, điều chuyển, tạm ngừng việc mà không nêu rõ giới hạn thời hạn (tối đa 60 ngày làm việc cộng dồn/năm) và nghĩa vụ báo trước ít nhất 03 ngày làm việc theo luật định, dễ bị lạm dụng gây bất lợi cho NLĐ.",
+    "suggested_redline": "NSDLĐ có quyền điều hành NLĐ hoàn thành công việc theo hợp đồng; việc tạm thời chuyển NLĐ làm công việc khác so với hợp đồng hoặc tạm ngừng việc chỉ thực hiện trong trường hợp luật định, không quá 60 ngày làm việc cộng dồn trong 01 năm và phải báo trước ít nhất 03 ngày làm việc. Việc tạm hoãn, chấm dứt hợp đồng và xử lý kỷ luật thực hiện theo quy định pháp luật lao động.",
+    "confidence_score": 0.89
+  },
+  {
+    "contract_id": "HD05",
+    "clause_id": "Điều 5",
+    "category": "admin_general",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản hành chính chung/thủ tục thi hành hợp đồng bình thường, phù hợp quy định pháp luật và không gây bất lợi cho người lao động.",
+    "suggested_redline": "Vấn đề không ghi trong hợp đồng áp dụng theo thỏa ước lao động tập thể hoặc pháp luật lao động. Hợp đồng lập thành 02 bản có giá trị ngang nhau, mỗi bên giữ 01 bản, hiệu lực và ký ngày 01/01/2023; phụ lục hợp đồng có giá trị như nội dung hợp đồng.",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD06",
+    "clause_id": "Điều 1",
+    "category": "probation_salary",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Loại hợp đồng, thời hạn (tối đa không quá 36 tháng), chế độ thử việc (không áp dụng) và phạm vi công việc chuyên môn được ghi nhận rõ ràng, phù hợp quy định pháp luật.",
+    "suggested_redline": "Hợp đồng lao động xác định thời hạn 01 năm từ ngày 01/09/2024 đến ngày 31/08/2025, không thử việc. Địa điểm làm việc tại [PII], chức danh chuyên môn Bác sĩ (chức vụ để trống), công việc phải làm là khám bệnh, chữa bệnh Nội – Nhi khoa.",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD06",
+    "clause_id": "Điều 2",
+    "category": "working_time_leave",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Thời giờ làm việc 8 giờ/ngày (7h00–11h00 và 13h00–17h00), từ thứ 2 đến thứ 7 (48 giờ/tuần), nghỉ Chủ nhật hằng tuần, tuân thủ đầy đủ Điều 105, Điều 109 và Điều 111 BLLĐ 2019.",
+    "suggested_redline": "Thời giờ làm việc là 8 giờ/ngày, từ thứ 2 đến thứ 7 (sáng 7h00–11h00, chiều 13h00–17h00; tổng 48 giờ/tuần). Dụng cụ làm việc được cấp phát theo yêu cầu công việc.",
+    "confidence_score": 0.98
+  },
+  {
+    "contract_id": "HD06",
+    "clause_id": "Điều 3.1",
+    "category": "probation_salary",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Mức lương chính không ghi con số cụ thể mà dẫn chiếu 'thỏa thuận kèm theo hợp đồng', chế độ nghỉ ngơi ghi 'theo thỏa thuận hai bên', và khoản tiền tương đương BHXH/BHYT/BHTN cho người lao động đang hưởng lương hưu chỉ ghi chung 'đã tính thẳng vào lương' mà không tách bạch tỷ lệ/số tiền cụ thể.",
+    "suggested_redline": "Ghi rõ mức lương chính bằng tiền Đồng Việt Nam (ví dụ: ... VNĐ/tháng), chế độ nghỉ ngơi bảo đảm tối thiểu theo BLLĐ, và tách riêng khoản chi trả thêm tương đương mức NSDLĐ đóng BHXH, BHYT, BHTN chi trả cùng kỳ lương cho người lao động đang hưởng lương hưu.",
+    "confidence_score": 0.94
+  },
+  {
+    "contract_id": "HD06",
+    "clause_id": "Điều 3.2",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản dẫn chiếu việc bồi thường vi phạm và vật chất theo nội quy công ty nhưng không nêu rõ giới hạn trách nhiệm và không dẫn chiếu tuân thủ quy định của Bộ luật Lao động (như trần bồi thường tại Điều 129), gây bất lợi và thiếu minh bạch cho NLĐ.",
+    "suggested_redline": "NLĐ hoàn thành công việc đã cam kết, chấp hành nội quy kỷ luật lao động và an toàn lao động hợp pháp của công ty. Việc bồi thường thiệt hại vật chất (nếu có) phải thực hiện theo đúng quy định của Bộ luật Lao động và nội quy lao động đã đăng ký.",
+    "confidence_score": 0.88
+  },
+  {
+    "contract_id": "HD06",
+    "clause_id": "Điều 4.1",
+    "category": "probation_salary",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định nghĩa vụ cơ bản của người sử dụng lao động (bảo đảm việc làm, thực hiện cam kết và thanh toán đầy đủ, đúng hạn), phù hợp pháp luật và bảo vệ quyền lợi người lao động.",
+    "suggested_redline": "NSDLĐ bảo đảm việc làm, thực hiện đầy đủ cam kết trong hợp đồng và thanh toán đầy đủ, đúng thời hạn các chế độ, quyền lợi cho NLĐ theo hợp đồng và thỏa ước lao động tập thể (nếu có).",
+    "confidence_score": 0.98
+  },
+  {
+    "contract_id": "HD06",
+    "clause_id": "Điều 4.2",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản trao quyền rộng cho NSDLĐ trong việc bố trí, điều chuyển, tạm ngừng việc mà không nêu rõ giới hạn thời hạn (tối đa 60 ngày làm việc cộng dồn/năm) và nghĩa vụ báo trước ít nhất 03 ngày làm việc theo luật định, dễ bị lạm dụng gây bất lợi cho NLĐ.",
+    "suggested_redline": "NSDLĐ có quyền điều hành NLĐ hoàn thành công việc theo hợp đồng; việc tạm thời chuyển NLĐ làm công việc khác so với hợp đồng hoặc tạm ngừng việc chỉ thực hiện trong trường hợp luật định, không quá 60 ngày làm việc cộng dồn trong 01 năm và phải báo trước ít nhất 03 ngày làm việc. Việc tạm hoãn, chấm dứt hợp đồng và xử lý kỷ luật thực hiện theo quy định pháp luật lao động.",
+    "confidence_score": 0.89
+  },
+  {
+    "contract_id": "HD06",
+    "clause_id": "Điều 5",
+    "category": "admin_general",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản hành chính chung/thủ tục thi hành hợp đồng bình thường, phù hợp quy định pháp luật và không gây bất lợi cho người lao động.",
+    "suggested_redline": "Vấn đề không ghi trong hợp đồng áp dụng theo thỏa ước lao động tập thể hoặc pháp luật lao động. Hợp đồng lập thành 02 bản có giá trị ngang nhau, mỗi bên giữ 01 bản, hiệu lực và ký ngày 01/09/2024; phụ lục hợp đồng có giá trị như nội dung hợp đồng.",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD07",
+    "clause_id": "Điều 1",
+    "category": "probation_salary",
+    "violation_type": "ILLEGAL",
+    "severity": "HIGH",
+    "legal_citations": [
+      {
+        "law": "Bộ luật Lao động 2019",
+        "law_short": "BLLĐ 2019",
+        "article": "Điều 20",
+        "summary": "Loại hợp đồng lao động",
+        "edition": "45/2019/QH14 · 18/VBHN-VPQH (2026)",
+        "source_url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/3/5/468971-1772684381_v1_1772690833_signed.pdf#page=9"
+      }
+    ],
+    "reason": "Hợp đồng ghi loại 03 năm nhưng thời hạn thực tế từ 01/03/2023 đến 31/03/2026 là 37 tháng, vượt quá mức trần tối đa 36 tháng đối với hợp đồng lao động xác định thời hạn theo Điều 20 khoản 1 điểm b BLLĐ 2019.",
+    "suggested_redline": "Hợp đồng lao động xác định thời hạn 36 tháng, từ ngày 01/03/2023 đến hết ngày 28/02/2026; công việc: khám chuyên khoa tai mũi họng và khám sức khỏe.",
+    "confidence_score": 0.99
+  },
+  {
+    "contract_id": "HD07",
+    "clause_id": "Điều 2",
+    "category": "working_time_leave",
+    "violation_type": "ILLEGAL",
+    "severity": "HIGH",
+    "legal_citations": [
+      {
+        "law": "Bộ luật Lao động 2019",
+        "law_short": "BLLĐ 2019",
+        "article": "Điều 105",
+        "summary": "Thời giờ làm việc bình thường",
+        "content": "Thời giờ làm việc bình thường không quá 08 giờ trong 01 ngày và không quá 48 giờ trong 01 tuần. Người sử dụng lao động có quyền quy định thời giờ làm việc theo ngày hoặc tuần nhưng phải thông báo cho người lao động biết; trường hợp theo tuần thì thời giờ làm việc bình thường không quá 10 giờ trong 01 ngày và không quá 48 giờ trong 01 tuần. Nhà nước khuyến khích người sử dụng lao động thực hiện tuần làm việc 40 giờ đối với người lao động.",
+        "source_url": ""
+      },
+      {
+        "law": "Bộ luật Lao động 2019",
+        "law_short": "BLLĐ 2019",
+        "article": "Điều 111",
+        "summary": "Nghỉ hằng tuần",
+        "content": "Mỗi tuần, người lao động được nghỉ ít nhất 24 giờ liên tục. Trong trường hợp đặc biệt do chu kỳ lao động không thể nghỉ hằng tuần thì người sử dụng lao động có trách nhiệm bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày.",
+        "source_url": ""
+      }
+    ],
+    "reason": "Quy định làm việc từ thứ 2 đến thứ 7 (8 giờ/ngày) và thêm sáng Chủ nhật (7h–11h) khiến tổng thời giờ làm việc bình thường đạt 52 giờ/tuần, vượt trần 48 giờ/tuần (Điều 105 BLLĐ 2019) và không bố trí ngày nghỉ hằng tuần ít nhất 24 giờ liên tục (Điều 111 BLLĐ 2019).",
+    "suggested_redline": "Thời giờ làm việc từ thứ hai đến thứ bảy (sáng 7h00–11h00, chiều 13h00–17h00; tổng 48 giờ/tuần), nghỉ hằng tuần ít nhất 24 giờ liên tục vào ngày Chủ nhật. Dụng cụ làm việc cấp phát theo yêu cầu công việc.",
+    "confidence_score": 0.99
+  },
+  {
+    "contract_id": "HD07",
+    "clause_id": "Điều 3.1",
+    "category": "probation_salary",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Khoản tiền tương đương BHXH/BHYT/BHTN được ghi 'tính thẳng vào lương vì đang hưởng lương hưu' nhưng không tách bạch số tiền cụ thể; chế độ nghỉ ngơi ghi theo quy định Nhà nước/nghỉ hàng tuần nhưng lại mâu thuẫn với Điều 2 (làm việc cả sáng Chủ nhật) và mức lương chính 5.000.000 VNĐ thiếu đơn vị tính theo tháng.",
+    "suggested_redline": "Ghi rõ mức lương chính theo tháng bằng VNĐ, tách riêng khoản chi trả thêm tương đương mức NSDLĐ đóng BHXH, BHYT, BHTN trả cùng kỳ lương, và bảo đảm nghỉ hằng tuần ít nhất 24 giờ liên tục theo quy định pháp luật.",
+    "confidence_score": 0.93
+  },
+  {
+    "contract_id": "HD07",
+    "clause_id": "Điều 3.2",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản dẫn chiếu việc bồi thường vi phạm và vật chất theo nội quy công ty nhưng không nêu rõ giới hạn trách nhiệm và không dẫn chiếu tuân thủ quy định của Bộ luật Lao động (như trần bồi thường tại Điều 129), gây bất lợi và thiếu minh bạch cho NLĐ.",
+    "suggested_redline": "NLĐ hoàn thành công việc đã cam kết, chấp hành nội quy kỷ luật lao động và an toàn lao động hợp pháp của công ty. Việc bồi thường thiệt hại vật chất (nếu có) phải thực hiện theo đúng quy định của Bộ luật Lao động và nội quy lao động đã đăng ký.",
+    "confidence_score": 0.88
+  },
+  {
+    "contract_id": "HD07",
+    "clause_id": "Điều 4.1",
+    "category": "probation_salary",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định nghĩa vụ cơ bản của người sử dụng lao động (bảo đảm việc làm, thực hiện cam kết và thanh toán đầy đủ, đúng hạn), phù hợp pháp luật và bảo vệ quyền lợi người lao động.",
+    "suggested_redline": "NSDLĐ bảo đảm việc làm, thực hiện đầy đủ cam kết trong hợp đồng và thanh toán đầy đủ, đúng thời hạn các chế độ, quyền lợi cho NLĐ theo hợp đồng và thỏa ước lao động tập thể (nếu có).",
+    "confidence_score": 0.98
+  },
+  {
+    "contract_id": "HD07",
+    "clause_id": "Điều 4.2",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản trao quyền rộng cho NSDLĐ trong việc bố trí, điều chuyển, tạm ngừng việc mà không nêu rõ giới hạn thời hạn (tối đa 60 ngày làm việc cộng dồn/năm) và nghĩa vụ báo trước ít nhất 03 ngày làm việc theo luật định, dễ bị lạm dụng gây bất lợi cho NLĐ.",
+    "suggested_redline": "NSDLĐ có quyền điều hành NLĐ hoàn thành công việc theo hợp đồng; việc tạm thời chuyển NLĐ làm công việc khác so với hợp đồng hoặc tạm ngừng việc chỉ thực hiện trong trường hợp luật định, không quá 60 ngày làm việc cộng dồn trong 01 năm và phải báo trước ít nhất 03 ngày làm việc. Việc tạm hoãn, chấm dứt hợp đồng và xử lý kỷ luật thực hiện theo quy định pháp luật lao động.",
+    "confidence_score": 0.89
+  },
+  {
+    "contract_id": "HD07",
+    "clause_id": "Điều 5",
+    "category": "admin_general",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản hành chính chung/thủ tục thi hành hợp đồng bình thường, phù hợp quy định pháp luật và không gây bất lợi cho người lao động.",
+    "suggested_redline": "Vấn đề không ghi trong hợp đồng áp dụng theo thỏa ước lao động tập thể hoặc pháp luật lao động; nếu phát sinh vấn đề về hồ sơ hai bên cùng thảo luận bổ sung. Hợp đồng lập thành 02 bản, ký ngày 27/02/2023 và có hiệu lực từ ngày 01/03/2023; phụ lục hợp đồng có giá trị như nội dung hợp đồng.",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD08",
+    "clause_id": "Phụ lục 1",
+    "category": "probation_salary",
+    "violation_type": "ILLEGAL",
+    "severity": "HIGH",
+    "legal_citations": [
+      {
+        "law": "Bộ luật Lao động 2019",
+        "law_short": "BLLĐ 2019",
+        "article": "Điều 22",
+        "summary": "Phụ lục hợp đồng lao động",
+        "edition": "45/2019/QH14 · 18/VBHN-VPQH (2026)",
+        "source_url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/3/5/468971-1772684381_v1_1772690833_signed.pdf#page=10"
+      },
+      {
+        "law": "Bộ luật Lao động 2019",
+        "law_short": "BLLĐ 2019",
+        "article": "Điều 20",
+        "summary": "Loại hợp đồng lao động",
+        "edition": "45/2019/QH14 · 18/VBHN-VPQH (2026)",
+        "source_url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/3/5/468971-1772684381_v1_1772690833_signed.pdf#page=9"
+      }
+    ],
+    "reason": "Phụ lục ký ngày 25/04/2022 (dưới hiệu lực BLLĐ 2019) gia hạn thời hạn hợp đồng lao động thêm 37 tháng (30/06/2022–30/07/2025). Điều này vi phạm trực tiếp quy định cấm dùng phụ lục sửa đổi thời hạn hợp đồng lao động tại Điều 22 khoản 2 BLLĐ 2019 và vượt trần tối đa 36 tháng của hợp đồng xác định thời hạn tại Điều 20 khoản 1 điểm b BLLĐ 2019.",
+    "suggested_redline": "Hai bên giao kết hợp đồng lao động mới (không xác định thời hạn hoặc xác định thời hạn tối đa 36 tháng nếu đủ điều kiện) thay cho việc gia hạn bằng phụ lục; điều chỉnh mức lương chính lên 5.000.000 VNĐ/tháng từ tháng 07/2022.",
+    "confidence_score": 0.99
+  },
+  {
+    "contract_id": "HD08",
+    "clause_id": "Điều 1",
+    "category": "probation_salary",
+    "violation_type": "ILLEGAL",
+    "severity": "HIGH",
+    "legal_citations": [
+      {
+        "law": "Bộ luật Lao động 2012",
+        "law_short": "BLLĐ 2012",
+        "article": "Điều 22",
+        "summary": "Loại hợp đồng lao động",
+        "edition": "10/2012/QH13",
+        "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2012/09/10_laodong.doc"
+      }
+    ],
+    "reason": "Hợp đồng lao động xác định thời hạn từ 01/06/2019 đến 30/06/2022 có thời hạn thực tế 37 tháng, vượt quá mức trần tối đa 36 tháng theo Điều 22 khoản 1 điểm b BLLĐ 2012; đồng thời mô tả công việc chỉ ghi chung chung 'Theo yêu cầu công việc'.",
+    "suggested_redline": "Hợp đồng lao động xác định thời hạn 36 tháng, từ ngày 01/06/2019 đến hết ngày 31/05/2022; chức danh Bác sĩ, thực hiện công việc khám chữa bệnh theo đúng chuyên môn.",
+    "confidence_score": 0.99
+  },
+  {
+    "contract_id": "HD08",
+    "clause_id": "Điều 2",
+    "category": "admin_general",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản chỉ ghi thời gian làm việc 8 giờ/ngày nhưng không quy định rõ số ngày làm việc trong tuần, khung giờ làm việc và ngày nghỉ hằng tuần, gây thiếu rõ ràng và bất lợi cho người lao động khi xác định tổng thời giờ làm việc (nguy cơ vượt 48 giờ/tuần nếu làm 7 ngày/tuần).",
+    "suggested_redline": "Thời giờ làm việc bình thường là 08 giờ/ngày, từ thứ Hai đến thứ Sáu hoặc thứ Bảy (không quá 48 giờ/tuần), theo khung giờ cụ thể do hai bên thỏa thuận; người lao động được nghỉ hằng tuần ít nhất 24 giờ liên tục. Dụng cụ làm việc được cấp phát theo yêu cầu công việc.",
+    "confidence_score": 0.92
+  },
+  {
+    "contract_id": "HD08",
+    "clause_id": "Điều 3.1",
+    "category": "probation_salary",
+    "violation_type": "ILLEGAL",
+    "severity": "HIGH",
+    "legal_citations": [
+      {
+        "law": "Bộ luật Lao động 2012",
+        "law_short": "BLLĐ 2012",
+        "article": "Điều 186",
+        "summary": "Tham gia bảo hiểm xã hội, bảo hiểm y tế",
+        "edition": "10/2012/QH13",
+        "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2012/09/10_laodong.doc"
+      }
+    ],
+    "reason": "Hợp đồng lao động có thời hạn 37 tháng nhưng mục BHXH và BHYT ghi 'không' mà không nêu căn cứ thuộc đối tượng miễn tham gia (như đang hưởng lương hưu) và cũng không chi trả thêm khoản tiền tương đương vào lương, vi phạm nghĩa vụ tham gia hoặc chi trả thay thế BHXH, BHYT, BHTN bắt buộc theo Điều 186 BLLĐ 2012.",
+    "suggested_redline": "Người sử dụng lao động và người lao động tham gia đầy đủ BHXH, BHYT, BHTN bắt buộc theo quy định pháp luật (hoặc nếu người lao động đang hưởng lương hưu thì chi trả thêm cùng kỳ lương khoản tiền tương đương mức NSDLĐ đóng BHXH, BHYT, BHTN); ghi rõ mức lương chính 4.000.000 VNĐ/tháng.",
+    "confidence_score": 0.97
+  },
+  {
+    "contract_id": "HD08",
+    "clause_id": "Điều 3.2",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản dẫn chiếu việc bồi thường vi phạm và vật chất theo nội quy công ty nhưng không nêu rõ giới hạn trách nhiệm và không dẫn chiếu tuân thủ quy định của Bộ luật Lao động (như trần bồi thường tại Điều 129), gây bất lợi và thiếu minh bạch cho NLĐ.",
+    "suggested_redline": "NLĐ hoàn thành công việc đã cam kết, chấp hành nội quy kỷ luật lao động và an toàn lao động hợp pháp của công ty. Việc bồi thường thiệt hại vật chất (nếu có) phải thực hiện theo đúng quy định của Bộ luật Lao động và nội quy lao động đã đăng ký.",
+    "confidence_score": 0.88
+  },
+  {
+    "contract_id": "HD08",
+    "clause_id": "Điều 4.1",
+    "category": "probation_salary",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định nghĩa vụ cơ bản của người sử dụng lao động (bảo đảm việc làm, thực hiện cam kết và thanh toán đầy đủ, đúng hạn), phù hợp pháp luật và bảo vệ quyền lợi người lao động.",
+    "suggested_redline": "NSDLĐ bảo đảm việc làm, thực hiện đầy đủ cam kết trong hợp đồng và thanh toán đầy đủ, đúng thời hạn các chế độ, quyền lợi cho NLĐ theo hợp đồng và thỏa ước lao động tập thể (nếu có).",
+    "confidence_score": 0.98
+  },
+  {
+    "contract_id": "HD08",
+    "clause_id": "Điều 4.2",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản trao quyền rộng cho NSDLĐ trong việc bố trí, điều chuyển, tạm ngừng việc mà không nêu rõ giới hạn thời hạn (tối đa 60 ngày làm việc cộng dồn/năm) và nghĩa vụ báo trước ít nhất 03 ngày làm việc theo luật định, dễ bị lạm dụng gây bất lợi cho NLĐ.",
+    "suggested_redline": "NSDLĐ có quyền điều hành NLĐ hoàn thành công việc theo hợp đồng; việc tạm thời chuyển NLĐ làm công việc khác so với hợp đồng hoặc tạm ngừng việc chỉ thực hiện trong trường hợp luật định, không quá 60 ngày làm việc cộng dồn trong 01 năm và phải báo trước ít nhất 03 ngày làm việc. Việc tạm hoãn, chấm dứt hợp đồng và xử lý kỷ luật thực hiện theo quy định pháp luật lao động.",
+    "confidence_score": 0.89
+  },
+  {
+    "contract_id": "HD08",
+    "clause_id": "Điều 5",
+    "category": "admin_general",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản hành chính chung/thủ tục thi hành hợp đồng bình thường, phù hợp quy định pháp luật và không gây bất lợi cho người lao động.",
+    "suggested_redline": "Vấn đề không ghi trong hợp đồng áp dụng theo thỏa ước lao động tập thể hoặc pháp luật lao động. Hợp đồng lập thành 02 bản, hiệu lực và ký ngày 01/06/2019; phụ lục hợp đồng có giá trị như nội dung hợp đồng.",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD09",
+    "clause_id": "Điều 1",
+    "category": "probation_salary",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Công việc phải làm chỉ ghi chung chung là 'Theo yêu cầu công việc', thiếu mô tả phạm vi công việc cụ thể, dễ dẫn đến việc người sử dụng lao động điều động công việc tùy tiện ngoài chuyên môn.",
+    "suggested_redline": "Hợp đồng lao động không xác định thời hạn; người lao động đảm nhận chức danh Bác sĩ, thực hiện công việc khám, chữa bệnh theo đúng phạm vi chuyên môn được phân công tại địa điểm làm việc quy định.",
+    "confidence_score": 0.92
+  },
+  {
+    "contract_id": "HD09",
+    "clause_id": "Điều 2",
+    "category": "admin_general",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản chỉ ghi thời gian làm việc 8 giờ/ngày nhưng không quy định rõ số ngày làm việc trong tuần, khung giờ làm việc và ngày nghỉ hằng tuần, gây thiếu minh bạch và bất lợi cho người lao động trong việc kiểm soát thời giờ làm việc tối đa theo tuần.",
+    "suggested_redline": "Thời giờ làm việc bình thường là 08 giờ/ngày, từ thứ Hai đến thứ Sáu hoặc thứ Bảy (không quá 48 giờ/tuần), theo khung giờ cụ thể do hai bên thỏa thuận; người lao động được nghỉ hằng tuần ít nhất 24 giờ liên tục. Dụng cụ làm việc được cấp phát theo yêu cầu công việc.",
+    "confidence_score": 0.92
+  },
+  {
+    "contract_id": "HD09",
+    "clause_id": "Điều 3.1",
+    "category": "probation_salary",
+    "violation_type": "UNFAVORABLE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Mức lương chính thiếu đơn vị tính (VNĐ/tháng), các khoản phụ cấp ăn ở, điện thoại, xăng xe không nêu mức cụ thể, và điều khoản bảo hiểm chỉ nhắc BHXH, BHYT mà thiếu đề cập BHTN bắt buộc.",
+    "suggested_redline": "Ghi rõ mức lương chính 4.970.000 VNĐ/tháng, mức cụ thể của từng khoản phụ cấp (ăn ở, điện thoại, xăng xe) và tham gia đầy đủ BHXH, BHYT, BHTN theo đúng tỷ lệ luật định.",
+    "confidence_score": 0.92
+  },
+  {
+    "contract_id": "HD09",
+    "clause_id": "Điều 3.2",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản dẫn chiếu việc bồi thường vi phạm và vật chất theo nội quy công ty nhưng không nêu rõ giới hạn trách nhiệm và không dẫn chiếu tuân thủ quy định của Bộ luật Lao động (như trần bồi thường tại Điều 129), gây bất lợi và thiếu minh bạch cho NLĐ.",
+    "suggested_redline": "NLĐ hoàn thành công việc đã cam kết, chấp hành nội quy kỷ luật lao động và an toàn lao động hợp pháp của công ty. Việc bồi thường thiệt hại vật chất (nếu có) phải thực hiện theo đúng quy định của Bộ luật Lao động và nội quy lao động đã đăng ký.",
+    "confidence_score": 0.88
+  },
+  {
+    "contract_id": "HD09",
+    "clause_id": "Điều 4.1",
+    "category": "probation_salary",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định nghĩa vụ cơ bản của người sử dụng lao động (bảo đảm việc làm, thực hiện cam kết và thanh toán đầy đủ, đúng hạn), phù hợp pháp luật và bảo vệ quyền lợi người lao động.",
+    "suggested_redline": "NSDLĐ bảo đảm việc làm, thực hiện đầy đủ cam kết trong hợp đồng và thanh toán đầy đủ, đúng thời hạn các chế độ, quyền lợi cho NLĐ theo hợp đồng và thỏa ước lao động tập thể (nếu có).",
+    "confidence_score": 0.98
+  },
+  {
+    "contract_id": "HD09",
+    "clause_id": "Điều 4.2",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản trao quyền rộng cho NSDLĐ trong việc bố trí, điều chuyển, tạm ngừng việc mà không nêu rõ giới hạn thời hạn (tối đa 60 ngày làm việc cộng dồn/năm) và nghĩa vụ báo trước ít nhất 03 ngày làm việc theo luật định, dễ bị lạm dụng gây bất lợi cho NLĐ.",
+    "suggested_redline": "NSDLĐ có quyền điều hành NLĐ hoàn thành công việc theo hợp đồng; việc tạm thời chuyển NLĐ làm công việc khác so với hợp đồng hoặc tạm ngừng việc chỉ thực hiện trong trường hợp luật định, không quá 60 ngày làm việc cộng dồn trong 01 năm và phải báo trước ít nhất 03 ngày làm việc. Việc tạm hoãn, chấm dứt hợp đồng và xử lý kỷ luật thực hiện theo quy định pháp luật lao động.",
+    "confidence_score": 0.89
+  },
+  {
+    "contract_id": "HD09",
+    "clause_id": "Điều 5",
+    "category": "admin_general",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản hành chính chung/thủ tục thi hành hợp đồng bình thường, phù hợp quy định pháp luật và không gây bất lợi cho người lao động.",
+    "suggested_redline": "Vấn đề không ghi trong hợp đồng áp dụng theo thỏa ước lao động tập thể hoặc pháp luật lao động. Hợp đồng lập thành 02 bản, hiệu lực và ký ngày 01/01/2019; phụ lục hợp đồng có giá trị như nội dung hợp đồng.",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD10",
+    "clause_id": "Điều 1",
+    "category": "probation_salary",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản có mâu thuẫn về ngày bắt đầu (01/04/2022 so với ngày ký/hiệu lực 01/05/2022 tại Điều 5), thời gian thử việc 30 ngày (trong trần 60 ngày) nhưng thiếu ngày bắt đầu/kết thúc và mức lương thử việc, đồng thời mô tả công việc chung chung 'Theo yêu cầu công việc'.",
+    "suggested_redline": "Hợp đồng lao động không xác định thời hạn có hiệu lực từ ngày 01/05/2022; thử việc 30 ngày từ 01/05/2022 đến 30/05/2022 với mức lương bằng ít nhất 85% lương chính thức; công việc: thực hiện xét nghiệm y học theo chuyên môn.",
+    "confidence_score": 0.94
+  },
+  {
+    "contract_id": "HD10",
+    "clause_id": "Điều 2",
+    "category": "working_time_leave",
+    "violation_type": "ILLEGAL",
+    "severity": "HIGH",
+    "legal_citations": [
+      {
+        "law": "Bộ luật Lao động 2019",
+        "law_short": "BLLĐ 2019",
+        "article": "Điều 105",
+        "summary": "Thời giờ làm việc bình thường",
+        "content": "Thời giờ làm việc bình thường không quá 08 giờ trong 01 ngày và không quá 48 giờ trong 01 tuần. Người sử dụng lao động có quyền quy định thời giờ làm việc theo ngày hoặc tuần nhưng phải thông báo cho người lao động biết; trường hợp theo tuần thì thời giờ làm việc bình thường không quá 10 giờ trong 01 ngày và không quá 48 giờ trong 01 tuần. Nhà nước khuyến khích người sử dụng lao động thực hiện tuần làm việc 40 giờ đối với người lao động.",
+        "source_url": ""
+      },
+      {
+        "law": "Bộ luật Lao động 2019",
+        "law_short": "BLLĐ 2019",
+        "article": "Điều 111",
+        "summary": "Nghỉ hằng tuần",
+        "content": "Mỗi tuần, người lao động được nghỉ ít nhất 24 giờ liên tục. Trong trường hợp đặc biệt do chu kỳ lao động không thể nghỉ hằng tuần thì người sử dụng lao động có trách nhiệm bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày.",
+        "source_url": ""
+      }
+    ],
+    "reason": "Quy định làm việc từ thứ 2 đến thứ 7 (8 giờ/ngày) và thêm sáng Chủ nhật (7h–11h) đạt 52 giờ/tuần, vượt mức tối đa 48 giờ/tuần (Điều 105 BLLĐ 2019) và làm cả 7 ngày/tuần không có ít nhất 24 giờ nghỉ liên tục mỗi tuần (Điều 111 BLLĐ 2019).",
+    "suggested_redline": "Thời gian làm việc từ thứ hai đến thứ bảy (7h00–11h00 và 13h00–17h00; tổng 48 giờ/tuần), người lao động được nghỉ hằng tuần ít nhất 24 giờ liên tục vào ngày Chủ nhật. Dụng cụ làm việc cấp phát theo yêu cầu công việc.",
+    "confidence_score": 0.99
+  },
+  {
+    "contract_id": "HD10",
+    "clause_id": "Điều 3.1",
+    "category": "probation_salary",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Hợp đồng có thời gian thử việc 30 ngày nhưng không ghi mức/tỷ lệ lương thử việc (tối thiểu phải bằng 85% lương chính), chế độ nghỉ ngơi ghi 'theo thỏa thuận hai bên' và thiếu đề cập BHTN bắt buộc.",
+    "suggested_redline": "Ghi rõ tiền lương trong thời gian thử việc bằng ít nhất 85% mức lương chính 5.000.000 VNĐ/tháng, chế độ nghỉ ngơi tối thiểu theo BLLĐ 2019 và tham gia đầy đủ BHXH, BHYT, BHTN.",
+    "confidence_score": 0.94
+  },
+  {
+    "contract_id": "HD10",
+    "clause_id": "Điều 3.2",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản dẫn chiếu việc bồi thường vi phạm và vật chất theo nội quy công ty nhưng không nêu rõ giới hạn trách nhiệm và không dẫn chiếu tuân thủ quy định của Bộ luật Lao động (như trần bồi thường tại Điều 129), gây bất lợi và thiếu minh bạch cho NLĐ.",
+    "suggested_redline": "NLĐ hoàn thành công việc đã cam kết, chấp hành nội quy kỷ luật lao động và an toàn lao động hợp pháp của công ty. Việc bồi thường thiệt hại vật chất (nếu có) phải thực hiện theo đúng quy định của Bộ luật Lao động và nội quy lao động đã đăng ký.",
+    "confidence_score": 0.88
+  },
+  {
+    "contract_id": "HD10",
+    "clause_id": "Điều 4.1",
+    "category": "probation_salary",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định nghĩa vụ cơ bản của người sử dụng lao động (bảo đảm việc làm, thực hiện cam kết và thanh toán đầy đủ, đúng hạn), phù hợp pháp luật và bảo vệ quyền lợi người lao động.",
+    "suggested_redline": "NSDLĐ bảo đảm việc làm, thực hiện đầy đủ cam kết trong hợp đồng và thanh toán đầy đủ, đúng thời hạn các chế độ, quyền lợi cho NLĐ theo hợp đồng và thỏa ước lao động tập thể (nếu có).",
+    "confidence_score": 0.98
+  },
+  {
+    "contract_id": "HD10",
+    "clause_id": "Điều 4.2",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản trao quyền rộng cho NSDLĐ trong việc bố trí, điều chuyển, tạm ngừng việc mà không nêu rõ giới hạn thời hạn (tối đa 60 ngày làm việc cộng dồn/năm) và nghĩa vụ báo trước ít nhất 03 ngày làm việc theo luật định, dễ bị lạm dụng gây bất lợi cho NLĐ.",
+    "suggested_redline": "NSDLĐ có quyền điều hành NLĐ hoàn thành công việc theo hợp đồng; việc tạm thời chuyển NLĐ làm công việc khác so với hợp đồng hoặc tạm ngừng việc chỉ thực hiện trong trường hợp luật định, không quá 60 ngày làm việc cộng dồn trong 01 năm và phải báo trước ít nhất 03 ngày làm việc. Việc tạm hoãn, chấm dứt hợp đồng và xử lý kỷ luật thực hiện theo quy định pháp luật lao động.",
+    "confidence_score": 0.89
+  },
+  {
+    "contract_id": "HD10",
+    "clause_id": "Điều 5",
+    "category": "admin_general",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Ngày ký và ngày có hiệu lực của hợp đồng (01/05/2022) chậm hơn 01 tháng so với ngày bắt đầu làm việc ghi tại Điều 1 (01/04/2022), tạo ra khoảng trống pháp lý bất lợi cho người lao động về quyền lợi, tiền lương và bảo hiểm trong tháng 04/2022.",
+    "suggested_redline": "Những vấn đề không ghi trong hợp đồng áp dụng theo thỏa ước lao động tập thể hoặc pháp luật lao động. Hợp đồng lập thành 02 bản có giá trị ngang nhau, mỗi bên giữ 01 bản, có hiệu lực kể từ ngày người lao động bắt đầu làm việc (01/04/2022); phụ lục hợp đồng có giá trị như nội dung hợp đồng.",
+    "confidence_score": 0.91
+  },
+  {
+    "contract_id": "HD11",
+    "clause_id": "Điều 1",
+    "category": "probation_salary",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Loại hợp đồng, thời hạn (tối đa không quá 36 tháng), chế độ thử việc (không áp dụng) và phạm vi công việc chuyên môn được ghi nhận rõ ràng, phù hợp quy định pháp luật.",
+    "suggested_redline": "Hợp đồng lao động xác định thời hạn 03 năm từ ngày 26/08/2023 đến ngày 26/08/2026 (không ghi điều khoản thử việc). Địa điểm làm việc tại [PII], chức danh chuyên môn Bác sĩ, công việc phải làm là khám chữa bệnh đa khoa và siêu âm tổng quát.",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD11",
+    "clause_id": "Điều 2",
+    "category": "working_time_leave",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Thời giờ làm việc 8 giờ/ngày, 6 ngày/tuần (tổng 48 giờ/tuần), bố trí nghỉ cố định vào thứ 7 (24 giờ liên tục mỗi tuần), phù hợp Điều 105 và Điều 111 BLLĐ 2019.",
+    "suggested_redline": "Thời giờ làm việc là 08 giờ/ngày từ thứ 2 đến thứ 6 và Chủ nhật (tổng 6 ngày/tuần, 48 giờ/tuần, nghỉ thứ 7). Dụng cụ làm việc được cấp phát gồm thiết bị chuyên ngành.",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD11",
+    "clause_id": "Điều 3.1",
+    "category": "probation_salary",
+    "violation_type": "UNFAVORABLE",
+    "severity": "HIGH",
+    "legal_citations": [],
+    "reason": "Mức lương chính chỉ ghi 'thỏa thuận'/'theo thỏa thuận' mà không có con số cụ thể, chế độ nghỉ ngơi dẫn chiếu 'theo quy định của Công ty' và hợp đồng hoàn toàn thiếu điều khoản về BHXH, BHYT, BHTN bắt buộc (cũng như thiếu kỳ hạn trả lương ở HD11, HD13).",
+    "suggested_redline": "Ghi rõ mức lương chính bằng VNĐ/tháng, kỳ hạn trả lương cố định hằng tháng, chế độ nghỉ ngơi tối thiểu theo BLLĐ 2019 và cam kết tham gia đầy đủ BHXH, BHYT, BHTN theo quy định pháp luật.",
+    "confidence_score": 0.95
+  },
+  {
+    "contract_id": "HD11",
+    "clause_id": "Điều 3.1b",
+    "category": "termination_penalty",
+    "violation_type": "ILLEGAL",
+    "severity": "HIGH",
+    "legal_citations": [
+      "BLLĐ 2019 - Điều 35"
+    ],
+    "reason": "Điều khoản buộc NLĐ báo trước 60 ngày khi đơn phương chấm dứt HĐLĐ xác định thời hạn 36 tháng, vượt quá mức tối đa 30 ngày theo điểm b khoản 1 Điều 35 BLLĐ 2019 (không thuộc ngành nghề đặc thù theo Điều 7 NĐ 145/2020/NĐ-CP).",
+    "suggested_redline": "Khi đơn phương chấm dứt hợp đồng lao động trước thời hạn, NLĐ phải báo trước cho NSDLĐ ít nhất 30 ngày (đối với HĐLĐ xác định thời hạn từ 12 đến 36 tháng) hoặc 03 ngày làm việc (đối với HĐLĐ dưới 12 tháng) theo Điều 35 BLLĐ 2019; NSDLĐ thực hiện báo trước theo Điều 36 BLLĐ 2019.",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD11",
+    "clause_id": "Điều 3.2",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản dẫn chiếu việc bồi thường vi phạm và vật chất theo nội quy công ty nhưng không nêu rõ giới hạn trách nhiệm và không dẫn chiếu tuân thủ quy định của Bộ luật Lao động (như trần bồi thường tại Điều 129), gây bất lợi và thiếu minh bạch cho NLĐ.",
+    "suggested_redline": "NLĐ hoàn thành công việc đã cam kết, chấp hành nội quy kỷ luật lao động và an toàn lao động hợp pháp của công ty. Việc bồi thường thiệt hại vật chất (nếu có) phải thực hiện theo đúng quy định của Bộ luật Lao động và nội quy lao động đã đăng ký.",
+    "confidence_score": 0.88
+  },
+  {
+    "contract_id": "HD11",
+    "clause_id": "Điều 4.1",
+    "category": "probation_salary",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định nghĩa vụ cơ bản của người sử dụng lao động (bảo đảm việc làm, thực hiện cam kết và thanh toán đầy đủ, đúng hạn), phù hợp pháp luật và bảo vệ quyền lợi người lao động.",
+    "suggested_redline": "NSDLĐ bảo đảm việc làm, thực hiện đầy đủ các điều đã cam kết trong hợp đồng và thanh toán đầy đủ, đúng thời hạn các chế độ, quyền lợi cho NLĐ theo hợp đồng và thỏa ước lao động tập thể (nếu có).",
+    "confidence_score": 0.98
+  },
+  {
+    "contract_id": "HD11",
+    "clause_id": "Điều 4.2",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản trao quyền rộng cho NSDLĐ trong việc bố trí, điều chuyển, tạm ngừng việc mà không nêu rõ giới hạn thời hạn (tối đa 60 ngày làm việc cộng dồn/năm) và nghĩa vụ báo trước ít nhất 03 ngày làm việc theo luật định, dễ bị lạm dụng gây bất lợi cho NLĐ.",
+    "suggested_redline": "NSDLĐ có quyền điều hành NLĐ hoàn thành công việc theo hợp đồng; việc tạm thời chuyển NLĐ làm công việc khác so với hợp đồng hoặc tạm ngừng việc chỉ thực hiện trong trường hợp luật định, không quá 60 ngày làm việc cộng dồn trong 01 năm và phải báo trước ít nhất 03 ngày làm việc. Việc tạm hoãn, chấm dứt hợp đồng và xử lý kỷ luật thực hiện theo quy định pháp luật lao động.",
+    "confidence_score": 0.89
+  },
+  {
+    "contract_id": "HD11",
+    "clause_id": "Điều 5",
+    "category": "admin_general",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản tuyên bố hợp đồng chính chỉ mang tính nguyên tắc chung và các nội dung chi tiết chỉ có giá trị khi theo phụ lục hoặc hợp đồng chi tiết đính kèm, làm suy yếu hiệu lực ràng buộc trực tiếp của hợp đồng lao động và gây bất lợi cho người lao động nếu phụ lục chưa được lập hoặc thiếu rõ ràng.",
+    "suggested_redline": "Hợp đồng lao động này có giá trị pháp lý đầy đủ và ràng buộc trực tiếp hai bên đối với toàn bộ các điều khoản đã thỏa thuận; phụ lục hợp đồng (nếu có) chỉ dùng để quy định chi tiết hoặc sửa đổi, bổ sung một số điều, khoản nhưng không được sửa đổi thời hạn hợp đồng. Hợp đồng lập thành 02 bản có giá trị ngang nhau, mỗi bên giữ 01 bản, ký và có hiệu lực từ ngày 26/08/2023.",
+    "confidence_score": 0.93
+  },
+  {
+    "contract_id": "HD12",
+    "clause_id": "Điều 1",
+    "category": "probation_salary",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Loại hợp đồng, thời hạn (tối đa không quá 36 tháng), chế độ thử việc (không áp dụng) và phạm vi công việc chuyên môn được ghi nhận rõ ràng, phù hợp quy định pháp luật.",
+    "suggested_redline": "Hợp đồng lao động xác định thời hạn 03 năm từ ngày 25/08/2023 đến ngày 25/08/2026 (không ghi thử việc). Địa điểm làm việc tại [PII], chức danh chuyên môn và công việc phải làm đều ghi là Điều dưỡng trung học.",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD12",
+    "clause_id": "Điều 2",
+    "category": "working_time_leave",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Thời giờ làm việc 8 giờ/ngày, 6 ngày/tuần (tổng 48 giờ/tuần), bố trí nghỉ cố định vào thứ 6 (24 giờ liên tục mỗi tuần), phù hợp Điều 105 và Điều 111 BLLĐ 2019.",
+    "suggested_redline": "Thời giờ làm việc 08 giờ/ngày từ thứ 2 đến thứ 5, thứ 7 và Chủ nhật (tổng 6 ngày/tuần, 48 giờ/tuần, nghỉ thứ 6). Dụng cụ làm việc cấp phát gồm thiết bị chuyên ngành.",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD12",
+    "clause_id": "Điều 3.1",
+    "category": "probation_salary",
+    "violation_type": "UNFAVORABLE",
+    "severity": "HIGH",
+    "legal_citations": [],
+    "reason": "Mức lương chính chỉ ghi 'thỏa thuận'/'theo thỏa thuận' mà không có con số cụ thể, chế độ nghỉ ngơi dẫn chiếu 'theo quy định của Công ty' và hợp đồng hoàn toàn thiếu điều khoản về BHXH, BHYT, BHTN bắt buộc (cũng như thiếu kỳ hạn trả lương ở HD11, HD13).",
+    "suggested_redline": "Ghi rõ mức lương chính bằng VNĐ/tháng, kỳ hạn trả lương cố định hằng tháng, chế độ nghỉ ngơi tối thiểu theo BLLĐ 2019 và cam kết tham gia đầy đủ BHXH, BHYT, BHTN theo quy định pháp luật.",
+    "confidence_score": 0.95
+  },
+  {
+    "contract_id": "HD12",
+    "clause_id": "Điều 3.1b",
+    "category": "termination_penalty",
+    "violation_type": "ILLEGAL",
+    "severity": "HIGH",
+    "legal_citations": [
+      "BLLĐ 2019 - Điều 35"
+    ],
+    "reason": "Điều khoản buộc NLĐ báo trước 60 ngày khi đơn phương chấm dứt HĐLĐ xác định thời hạn 36 tháng, vượt quá mức tối đa 30 ngày theo điểm b khoản 1 Điều 35 BLLĐ 2019 (không thuộc ngành nghề đặc thù theo Điều 7 NĐ 145/2020/NĐ-CP).",
+    "suggested_redline": "Khi đơn phương chấm dứt hợp đồng lao động trước thời hạn, NLĐ phải báo trước cho NSDLĐ ít nhất 30 ngày (đối với HĐLĐ xác định thời hạn từ 12 đến 36 tháng) hoặc 03 ngày làm việc (đối với HĐLĐ dưới 12 tháng) theo Điều 35 BLLĐ 2019; NSDLĐ thực hiện báo trước theo Điều 36 BLLĐ 2019.",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD12",
+    "clause_id": "Điều 3.2",
+    "category": "termination_penalty",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định nghĩa vụ hoàn thành công việc, chấp hành quy định chuyên môn, kỷ luật và an toàn lao động phù hợp pháp luật.",
+    "suggested_redline": "NLĐ hoàn thành công việc đã cam kết trong hợp đồng lao động, chấp hành quy định điều hành khám bệnh, chữa bệnh, nội quy kỷ luật lao động và an toàn lao động.",
+    "confidence_score": 0.93
+  },
+  {
+    "contract_id": "HD12",
+    "clause_id": "Điều 4.1",
+    "category": "probation_salary",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định nghĩa vụ cơ bản của người sử dụng lao động (bảo đảm việc làm, thực hiện cam kết và thanh toán đầy đủ, đúng hạn), phù hợp pháp luật và bảo vệ quyền lợi người lao động.",
+    "suggested_redline": "NSDLĐ bảo đảm việc làm, thực hiện đầy đủ cam kết trong hợp đồng, thanh toán đầy đủ và đúng thời hạn các chế độ, quyền lợi theo hợp đồng và thỏa ước lao động tập thể (nếu có), đồng thời tạo điều kiện thuận lợi, nhanh chóng khi chấm dứt hợp đồng.",
+    "confidence_score": 0.98
+  },
+  {
+    "contract_id": "HD12",
+    "clause_id": "Điều 4.2",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản trao quyền rộng cho NSDLĐ trong việc bố trí, điều chuyển, tạm ngừng việc mà không nêu rõ giới hạn thời hạn (tối đa 60 ngày làm việc cộng dồn/năm) và nghĩa vụ báo trước ít nhất 03 ngày làm việc theo luật định, dễ bị lạm dụng gây bất lợi cho NLĐ.",
+    "suggested_redline": "NSDLĐ có quyền điều hành NLĐ hoàn thành công việc theo hợp đồng; việc tạm thời chuyển NLĐ làm công việc khác so với hợp đồng hoặc tạm ngừng việc chỉ thực hiện trong trường hợp luật định, không quá 60 ngày làm việc cộng dồn trong 01 năm và phải báo trước ít nhất 03 ngày làm việc. Việc tạm hoãn, chấm dứt hợp đồng và xử lý kỷ luật thực hiện theo quy định pháp luật lao động.",
+    "confidence_score": 0.89
+  },
+  {
+    "contract_id": "HD12",
+    "clause_id": "Điều 5",
+    "category": "admin_general",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản hành chính chung/thủ tục thi hành hợp đồng bình thường, phù hợp quy định pháp luật và không gây bất lợi cho người lao động.",
+    "suggested_redline": "Những vấn đề không ghi trong hợp đồng áp dụng theo quy định của pháp luật lao động hiện hành. Hợp đồng lập thành 02 bản có giá trị ngang nhau, mỗi bên giữ 01 bản, ký và có hiệu lực từ ngày 25/08/2023.",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD13",
+    "clause_id": "Điều 1",
+    "category": "probation_salary",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Loại hợp đồng, thời hạn (tối đa không quá 36 tháng), chế độ thử việc (không áp dụng) và phạm vi công việc chuyên môn được ghi nhận rõ ràng, phù hợp quy định pháp luật.",
+    "suggested_redline": "Hợp đồng lao động xác định thời hạn 03 năm từ ngày 26/08/2023 đến ngày 26/08/2026 (không ghi thử việc). Địa điểm làm việc tại [PII], chức danh chuyên môn và công việc phải làm là Cử nhân kỹ thuật hình ảnh y học.",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD13",
+    "clause_id": "Điều 2",
+    "category": "working_time_leave",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Thời giờ làm việc 8 giờ/ngày, 6 ngày/tuần (tổng 48 giờ/tuần), bố trí nghỉ cố định vào thứ 6 (24 giờ liên tục mỗi tuần), phù hợp Điều 105 và Điều 111 BLLĐ 2019.",
+    "suggested_redline": "Thời giờ làm việc 08 giờ/ngày từ thứ 2 đến thứ 5, thứ 7 và Chủ nhật (tổng 6 ngày/tuần, 48 giờ/tuần, nghỉ thứ 6). Dụng cụ làm việc cấp phát gồm thiết bị chuyên ngành.",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD13",
+    "clause_id": "Điều 3.1",
+    "category": "probation_salary",
+    "violation_type": "UNFAVORABLE",
+    "severity": "HIGH",
+    "legal_citations": [],
+    "reason": "Mức lương chính chỉ ghi 'thỏa thuận'/'theo thỏa thuận' mà không có con số cụ thể, chế độ nghỉ ngơi dẫn chiếu 'theo quy định của Công ty' và hợp đồng hoàn toàn thiếu điều khoản về BHXH, BHYT, BHTN bắt buộc (cũng như thiếu kỳ hạn trả lương ở HD11, HD13).",
+    "suggested_redline": "Ghi rõ mức lương chính bằng VNĐ/tháng, kỳ hạn trả lương cố định hằng tháng, chế độ nghỉ ngơi tối thiểu theo BLLĐ 2019 và cam kết tham gia đầy đủ BHXH, BHYT, BHTN theo quy định pháp luật.",
+    "confidence_score": 0.95
+  },
+  {
+    "contract_id": "HD13",
+    "clause_id": "Điều 3.1b",
+    "category": "termination_penalty",
+    "violation_type": "ILLEGAL",
+    "severity": "HIGH",
+    "legal_citations": [
+      "BLLĐ 2019 - Điều 35"
+    ],
+    "reason": "Điều khoản buộc NLĐ báo trước 60 ngày khi đơn phương chấm dứt HĐLĐ xác định thời hạn 36 tháng, vượt quá mức tối đa 30 ngày theo điểm b khoản 1 Điều 35 BLLĐ 2019 (không thuộc ngành nghề đặc thù theo Điều 7 NĐ 145/2020/NĐ-CP).",
+    "suggested_redline": "Khi đơn phương chấm dứt hợp đồng lao động trước thời hạn, NLĐ phải báo trước cho NSDLĐ ít nhất 30 ngày (đối với HĐLĐ xác định thời hạn từ 12 đến 36 tháng) hoặc 03 ngày làm việc (đối với HĐLĐ dưới 12 tháng) theo Điều 35 BLLĐ 2019; NSDLĐ thực hiện báo trước theo Điều 36 BLLĐ 2019.",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD13",
+    "clause_id": "Điều 3.2",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản dẫn chiếu việc bồi thường vi phạm và vật chất theo nội quy công ty nhưng không nêu rõ giới hạn trách nhiệm và không dẫn chiếu tuân thủ quy định của Bộ luật Lao động (như trần bồi thường tại Điều 129), gây bất lợi và thiếu minh bạch cho NLĐ.",
+    "suggested_redline": "NLĐ hoàn thành công việc đã cam kết, chấp hành nội quy kỷ luật lao động và an toàn lao động hợp pháp của công ty. Việc bồi thường thiệt hại vật chất (nếu có) phải thực hiện theo đúng quy định của Bộ luật Lao động và nội quy lao động đã đăng ký.",
+    "confidence_score": 0.88
+  },
+  {
+    "contract_id": "HD13",
+    "clause_id": "Điều 4.1",
+    "category": "probation_salary",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định nghĩa vụ cơ bản của người sử dụng lao động (bảo đảm việc làm, thực hiện cam kết và thanh toán đầy đủ, đúng hạn), phù hợp pháp luật và bảo vệ quyền lợi người lao động.",
+    "suggested_redline": "NSDLĐ bảo đảm việc làm, thực hiện đầy đủ cam kết trong hợp đồng và thanh toán đầy đủ, đúng thời hạn các chế độ, quyền lợi cho NLĐ theo hợp đồng và thỏa ước lao động tập thể (nếu có).",
+    "confidence_score": 0.98
+  },
+  {
+    "contract_id": "HD13",
+    "clause_id": "Điều 4.2",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản trao quyền rộng cho NSDLĐ trong việc bố trí, điều chuyển, tạm ngừng việc mà không nêu rõ giới hạn thời hạn (tối đa 60 ngày làm việc cộng dồn/năm) và nghĩa vụ báo trước ít nhất 03 ngày làm việc theo luật định, dễ bị lạm dụng gây bất lợi cho NLĐ.",
+    "suggested_redline": "NSDLĐ có quyền điều hành NLĐ hoàn thành công việc theo hợp đồng; việc tạm thời chuyển NLĐ làm công việc khác so với hợp đồng hoặc tạm ngừng việc chỉ thực hiện trong trường hợp luật định, không quá 60 ngày làm việc cộng dồn trong 01 năm và phải báo trước ít nhất 03 ngày làm việc. Việc tạm hoãn, chấm dứt hợp đồng và xử lý kỷ luật thực hiện theo quy định pháp luật lao động.",
+    "confidence_score": 0.89
+  },
+  {
+    "contract_id": "HD13",
+    "clause_id": "Điều 5",
+    "category": "admin_general",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản tuyên bố hợp đồng chính chỉ mang tính nguyên tắc chung và các nội dung chi tiết chỉ có giá trị khi theo phụ lục hoặc hợp đồng chi tiết đính kèm, làm suy yếu hiệu lực ràng buộc trực tiếp của hợp đồng lao động và gây bất lợi cho người lao động nếu phụ lục chưa được lập hoặc thiếu rõ ràng.",
+    "suggested_redline": "Hợp đồng lao động này có giá trị pháp lý đầy đủ và ràng buộc trực tiếp hai bên đối với toàn bộ các điều khoản đã thỏa thuận; phụ lục hợp đồng (nếu có) chỉ dùng để quy định chi tiết hoặc sửa đổi, bổ sung một số điều, khoản nhưng không được sửa đổi thời hạn hợp đồng. Hợp đồng lập thành 02 bản có giá trị ngang nhau, mỗi bên giữ 01 bản, ký và có hiệu lực từ ngày 26/08/2023.",
+    "confidence_score": 0.93
+  },
+  {
+    "contract_id": "HD14",
+    "clause_id": "Điều 1",
+    "category": "probation_salary",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Hợp đồng ký ngày 15/11/2022 nhưng ghi thời hạn hồi tố từ 05/03/2022 đến 04/03/2023, gây mập mờ về thời điểm phát sinh quyền và nghĩa vụ của người lao động trước ngày ký.",
+    "suggested_redline": "Hợp đồng lao động xác định thời hạn 12 tháng, ghi rõ thời điểm có hiệu lực thống nhất từ ngày bắt đầu làm việc thực tế (05/03/2022) hoặc từ ngày ký kết (15/11/2022) đến hết 12 tháng.",
+    "confidence_score": 0.92
+  },
+  {
+    "contract_id": "HD14",
+    "clause_id": "Điều 2",
+    "category": "admin_general",
+    "violation_type": "UNFAVORABLE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định làm việc từ 18h30 đến 22h00 (3,5 giờ/ngày) nhưng không ghi rõ số ngày làm việc trong tuần và ngày nghỉ hằng tuần, gây thiếu rõ ràng cho người lao động về lịch làm việc và quyền nghỉ hằng tuần.",
+    "suggested_redline": "Thời gian làm việc hằng ngày từ 18h30 đến 22h00 (3,5 giờ/ngày), thực hiện từ thứ Hai đến thứ Sáu hoặc thứ Bảy hằng tuần, bảo đảm người lao động được nghỉ ít nhất 24 giờ liên tục mỗi tuần. Điều kiện an toàn và vệ sinh lao động tại nơi làm việc thực hiện theo quy định hiện hành của Nhà nước.",
+    "confidence_score": 0.9
+  },
+  {
+    "contract_id": "HD14",
+    "clause_id": "Điều 3.1",
+    "category": "termination_penalty",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản ghi nhận quyền, nghĩa vụ cơ bản và thủ tục sửa đổi/chấm dứt hợp đồng phù hợp quy định của Bộ luật Lao động 2019, không gây bất lợi cho NLĐ.",
+    "suggested_redline": "NLĐ chịu sự điều hành trực tiếp của Ban Giám đốc công ty và hai bác sĩ [PII], hoàn thành các công việc trong hợp đồng lao động, và chấp hành nghiêm túc nội quy, quy chế đơn vị, kỷ luật lao động, an toàn lao động và thỏa ước lao động tập thể.",
+    "confidence_score": 0.94
+  },
+  {
+    "contract_id": "HD14",
+    "clause_id": "Điều 3.2",
+    "category": "termination_penalty",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản ghi nhận quyền, nghĩa vụ cơ bản và thủ tục sửa đổi/chấm dứt hợp đồng phù hợp quy định của Bộ luật Lao động 2019, không gây bất lợi cho NLĐ.",
+    "suggested_redline": "NLĐ có quyền đề xuất, khiếu nại, thay đổi, tạm hoãn và chấm dứt hợp đồng lao động theo quy định của pháp luật lao động hiện hành.",
+    "confidence_score": 0.94
+  },
+  {
+    "contract_id": "HD14",
+    "clause_id": "Điều 3.3",
+    "category": "probation_salary",
+    "violation_type": "ILLEGAL",
+    "severity": "HIGH",
+    "legal_citations": [
+      {
+        "law": "Bộ luật Lao động 2019",
+        "law_short": "BLLĐ 2019",
+        "article": "Điều 98",
+        "summary": "Tiền lương làm thêm giờ, làm việc vào ban đêm",
+        "edition": "45/2019/QH14 · 18/VBHN-VPQH (2026)",
+        "source_url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/3/5/468971-1772684381_v1_1772690833_signed.pdf#page=40"
+      }
+    ],
+    "reason": "Điều khoản khoán gộp tiền làm thêm giờ ('tăng ca') chung với phụ cấp đi lại, ăn tối vào một khoản cố định 1.000.000 VNĐ/tháng thay vì tính trả theo đơn giá tiền lương và số giờ làm thêm thực tế (ít nhất 150% ngày thường, 200% ngày nghỉ hằng tuần, 300% ngày lễ, tết), trái với Điều 98 BLLĐ 2019; đồng thời thiếu đề cập BHTN bắt buộc.",
+    "suggested_redline": "Tách riêng phụ cấp đi lại, ăn tối 1.000.000 VNĐ/tháng; tiền lương làm thêm giờ được tính riêng theo thực tế và trả ít nhất 150% (ngày thường), 200% (ngày nghỉ hằng tuần), 300% (ngày lễ, tết) theo Điều 98 BLLĐ 2019; tham gia đầy đủ BHXH, BHYT, BHTN.",
+    "confidence_score": 0.98
+  },
+  {
+    "contract_id": "HD14",
+    "clause_id": "Điều 3.3b",
+    "category": "termination_penalty",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản ghi nhận quyền, nghĩa vụ cơ bản và thủ tục sửa đổi/chấm dứt hợp đồng phù hợp quy định của Bộ luật Lao động 2019, không gây bất lợi cho NLĐ.",
+    "suggested_redline": "Khi người lao động hoặc người sử dụng lao động muốn chấm dứt hợp đồng lao động trước thời hạn thì phải thông báo theo quy định của luật lao động.",
+    "confidence_score": 0.94
+  },
+  {
+    "contract_id": "HD14",
+    "clause_id": "Điều 4.1",
+    "category": "probation_salary",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định nghĩa vụ cơ bản của người sử dụng lao động (bảo đảm việc làm, thực hiện cam kết và thanh toán đầy đủ, đúng hạn), phù hợp pháp luật và bảo vệ quyền lợi người lao động.",
+    "suggested_redline": "NSDLĐ thực hiện đầy đủ điều kiện cần thiết đã cam kết để NLĐ làm việc hiệu quả, bảo đảm việc làm và thanh toán đầy đủ, dứt điểm các chế độ, quyền lợi đã cam kết trong hợp đồng lao động.",
+    "confidence_score": 0.98
+  },
+  {
+    "contract_id": "HD14",
+    "clause_id": "Điều 4.2",
+    "category": "termination_penalty",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định quyền điều hành, điều chuyển tạm thời, tạm hoãn, chấm dứt hợp đồng và kỷ luật của NSDLĐ đều giới hạn theo đúng quy định pháp luật lao động hiện hành.",
+    "suggested_redline": "NSDLĐ có quyền điều chuyển tạm thời NLĐ, tạm ngừng việc, thay đổi, tạm hoãn, chấm dứt hợp đồng lao động và áp dụng các biện pháp kỷ luật theo quy định của pháp luật lao động.",
+    "confidence_score": 0.91
+  },
+  {
+    "contract_id": "HD14",
+    "clause_id": "Điều 5",
+    "category": "admin_general",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Ngày ký và hiệu lực hợp đồng (15/11/2022) mâu thuẫn với ngày bắt đầu thời hạn hợp đồng tại Điều 1 (05/03/2022, chênh lệch hơn 08 tháng), đồng thời ghi nhận thay thế hợp đồng đã ký trước đây, gây rủi ro và thiếu rõ ràng về quyền lợi của người lao động trong giai đoạn từ 05/03/2022 đến 15/11/2022.",
+    "suggested_redline": "Hợp đồng lao động này được ký kết ngày 15/11/2022, có hiệu lực áp dụng kể từ ngày bắt đầu làm việc (05/03/2022) và bảo toàn đầy đủ các quyền lợi về lương, bảo hiểm, thâm niên của người lao động phát sinh từ thời điểm đó.",
+    "confidence_score": 0.91
+  },
+  {
+    "contract_id": "HD14",
+    "clause_id": "Điều 6",
+    "category": "admin_general",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản hành chính chung/thủ tục thi hành hợp đồng bình thường, phù hợp quy định pháp luật và không gây bất lợi cho người lao động.",
+    "suggested_redline": "Hợp đồng lập thành 02 bản, mỗi bên giữ 01 bản, làm tại [PII].",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD15",
+    "clause_id": "Điều 1",
+    "category": "probation_salary",
+    "violation_type": "UNFAVORABLE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Hợp đồng lao động không xác định thời hạn nhưng không ghi ngày bắt đầu thực hiện hợp đồng tại Điều 1, gây thiếu rõ ràng về mốc tính thâm niên và quyền lợi.",
+    "suggested_redline": "Hợp đồng lao động không xác định thời hạn kể từ ngày 15/11/2022; Hợp đồng lao động không xác định thời hạn (không ghi ngày bắt đầu cụ thể tại Điều 1 và không ghi thử việc). Địa điểm làm việc tại [PII], chức vụ và công việc phải làm là Bác sĩ điều trị chuyên khoa Da liễu.",
+    "confidence_score": 0.9
+  },
+  {
+    "contract_id": "HD15",
+    "clause_id": "Điều 2",
+    "category": "admin_general",
+    "violation_type": "UNFAVORABLE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định làm việc từ 21h00 đến 22h00 (01 giờ/ngày) nhưng không ghi rõ số ngày làm việc trong tuần và ngày nghỉ hằng tuần, gây thiếu rõ ràng cho người lao động về lịch làm việc và quyền nghỉ ngơi.",
+    "suggested_redline": "Thời gian làm việc hằng ngày từ 21h00 đến 22h00 (01 giờ/ngày), thực hiện vào các ngày làm việc trong tuần do hai bên thỏa thuận cụ thể và bảo đảm người lao động được nghỉ ít nhất 24 giờ liên tục mỗi tuần. Điều kiện an toàn và vệ sinh lao động tại nơi làm việc thực hiện theo quy định hiện hành của Nhà nước.",
+    "confidence_score": 0.9
+  },
+  {
+    "contract_id": "HD15",
+    "clause_id": "Điều 3.1",
+    "category": "termination_penalty",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản ghi nhận quyền, nghĩa vụ cơ bản và thủ tục sửa đổi/chấm dứt hợp đồng phù hợp quy định của Bộ luật Lao động 2019, không gây bất lợi cho NLĐ.",
+    "suggested_redline": "NLĐ chịu sự điều hành trực tiếp của bác sĩ [PII] và Ban Giám đốc công ty, hoàn thành công việc theo hợp đồng và chấp hành nghiêm túc nội quy, quy chế đơn vị, kỷ luật lao động, an toàn lao động và thỏa ước lao động tập thể.",
+    "confidence_score": 0.94
+  },
+  {
+    "contract_id": "HD15",
+    "clause_id": "Điều 3.2",
+    "category": "termination_penalty",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản ghi nhận quyền, nghĩa vụ cơ bản và thủ tục sửa đổi/chấm dứt hợp đồng phù hợp quy định của Bộ luật Lao động 2019, không gây bất lợi cho NLĐ.",
+    "suggested_redline": "NLĐ có quyền đề xuất, khiếu nại, thay đổi, tạm hoãn, chấm dứt hợp đồng lao động theo pháp luật lao động hiện hành. Ngoài ra, NLĐ có quyền nghỉ các ngày không tính công hoặc thay đổi, giảm giờ làm việc nhưng phải báo trước Ban Giám đốc và nằm trong khung giờ đã ký kết.",
+    "confidence_score": 0.94
+  },
+  {
+    "contract_id": "HD15",
+    "clause_id": "Điều 3.3",
+    "category": "probation_salary",
+    "violation_type": "ILLEGAL",
+    "severity": "HIGH",
+    "legal_citations": [
+      {
+        "law": "Bộ luật Lao động 2019",
+        "law_short": "BLLĐ 2019",
+        "article": "Điều 98",
+        "summary": "Tiền lương làm thêm giờ, làm việc vào ban đêm",
+        "edition": "45/2019/QH14 · 18/VBHN-VPQH (2026)",
+        "source_url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/3/5/468971-1772684381_v1_1772690833_signed.pdf#page=40"
+      }
+    ],
+    "reason": "Điều khoản khoán gộp tiền làm thêm giờ ('tăng ca') chung với phụ cấp đi lại, ăn tối vào một khoản cố định 1.000.000 VNĐ/tháng thay vì tính trả theo đơn giá tiền lương và số giờ làm thêm thực tế (ít nhất 150% ngày thường, 200% ngày nghỉ hằng tuần, 300% ngày lễ, tết), trái với Điều 98 BLLĐ 2019; đồng thời thiếu đề cập BHTN bắt buộc.",
+    "suggested_redline": "Tách riêng phụ cấp đi lại, ăn tối 1.000.000 VNĐ/tháng; tiền lương làm thêm giờ được tính riêng theo thực tế và trả ít nhất 150% (ngày thường), 200% (ngày nghỉ hằng tuần), 300% (ngày lễ, tết) theo Điều 98 BLLĐ 2019; tham gia đầy đủ BHXH, BHYT, BHTN.",
+    "confidence_score": 0.98
+  },
+  {
+    "contract_id": "HD15",
+    "clause_id": "Điều 3.3b",
+    "category": "termination_penalty",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản ghi nhận quyền, nghĩa vụ cơ bản và thủ tục sửa đổi/chấm dứt hợp đồng phù hợp quy định của Bộ luật Lao động 2019, không gây bất lợi cho NLĐ.",
+    "suggested_redline": "Khi người lao động hoặc người sử dụng lao động muốn chấm dứt hợp đồng lao động trước thời hạn thì phải thông báo theo quy định của luật lao động.",
+    "confidence_score": 0.94
+  },
+  {
+    "contract_id": "HD15",
+    "clause_id": "Điều 4.1",
+    "category": "probation_salary",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định nghĩa vụ cơ bản của người sử dụng lao động (bảo đảm việc làm, thực hiện cam kết và thanh toán đầy đủ, đúng hạn), phù hợp pháp luật và bảo vệ quyền lợi người lao động.",
+    "suggested_redline": "NSDLĐ thực hiện đầy đủ điều kiện cần thiết đã cam kết để NLĐ làm việc hiệu quả, bảo đảm việc làm và thanh toán đầy đủ, dứt điểm các chế độ, quyền lợi đã cam kết trong hợp đồng lao động.",
+    "confidence_score": 0.98
+  },
+  {
+    "contract_id": "HD15",
+    "clause_id": "Điều 4.2",
+    "category": "termination_penalty",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định quyền điều hành, điều chuyển tạm thời, tạm hoãn, chấm dứt hợp đồng và kỷ luật của NSDLĐ đều giới hạn theo đúng quy định pháp luật lao động hiện hành.",
+    "suggested_redline": "NSDLĐ có quyền điều chuyển tạm thời NLĐ, tạm ngừng việc, thay đổi, tạm hoãn, chấm dứt hợp đồng lao động và áp dụng các biện pháp kỷ luật theo quy định của pháp luật lao động.",
+    "confidence_score": 0.91
+  },
+  {
+    "contract_id": "HD15",
+    "clause_id": "Điều 5",
+    "category": "admin_general",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản hành chính chung/thủ tục thi hành hợp đồng bình thường, phù hợp quy định pháp luật và không gây bất lợi cho người lao động.",
+    "suggested_redline": "Hợp đồng lao động có hiệu lực từ ngày ký (15/11/2022).",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD15",
+    "clause_id": "Điều 6",
+    "category": "admin_general",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản hành chính chung/thủ tục thi hành hợp đồng bình thường, phù hợp quy định pháp luật và không gây bất lợi cho người lao động.",
+    "suggested_redline": "Hợp đồng lập thành 02 bản, mỗi bên giữ 01 bản, làm tại [PII].",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD16",
+    "clause_id": "Điều 1",
+    "category": "probation_salary",
+    "violation_type": "UNFAVORABLE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Hợp đồng lao động không xác định thời hạn nhưng không ghi ngày bắt đầu thực hiện hợp đồng tại Điều 1, gây thiếu rõ ràng về mốc tính thâm niên và quyền lợi.",
+    "suggested_redline": "Hợp đồng lao động không xác định thời hạn kể từ ngày 15/11/2022; Hợp đồng lao động không xác định thời hạn (không ghi ngày bắt đầu cụ thể tại Điều 1 và không ghi thử việc). Địa điểm làm việc tại [PII], chức vụ Bác sĩ chịu trách nhiệm chuyên môn, công việc là chịu trách nhiệm chuyên môn phòng khám, thăm khám và điều trị chuyên khoa Da liễu.",
+    "confidence_score": 0.9
+  },
+  {
+    "contract_id": "HD16",
+    "clause_id": "Điều 2",
+    "category": "working_time_leave",
+    "violation_type": "ILLEGAL",
+    "severity": "HIGH",
+    "legal_citations": [
+      {
+        "law": "Bộ luật Lao động 2019",
+        "law_short": "BLLĐ 2019",
+        "article": "Điều 111",
+        "summary": "Nghỉ hằng tuần",
+        "content": "Mỗi tuần, người lao động được nghỉ ít nhất 24 giờ liên tục. Trong trường hợp đặc biệt do chu kỳ lao động không thể nghỉ hằng tuần thì người sử dụng lao động có trách nhiệm bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày.",
+        "source_url": ""
+      }
+    ],
+    "reason": "Tuy tổng số giờ làm việc là 24,5 giờ/tuần (trong trần 48 giờ/tuần), nhưng điều khoản quy định làm việc hằng ngày từ thứ 2 đến Chủ nhật (7 ngày/tuần; khoảng nghỉ giữa các ca chỉ 20,5 giờ), không bảo đảm cho người lao động được nghỉ hằng tuần ít nhất 24 giờ liên tục theo Điều 111 BLLĐ 2019.",
+    "suggested_redline": "Thời gian làm việc từ 18h30 đến 22h00, tối đa 6 ngày/tuần từ thứ 2 đến thứ 7 (21 giờ/tuần); người lao động được nghỉ hằng tuần ít nhất 24 giờ liên tục vào ngày Chủ nhật. Điều kiện an toàn và vệ sinh lao động tại nơi làm việc theo quy định hiện hành của Nhà nước.",
+    "confidence_score": 0.98
+  },
+  {
+    "contract_id": "HD16",
+    "clause_id": "Điều 3.1",
+    "category": "termination_penalty",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản ghi nhận quyền, nghĩa vụ cơ bản và thủ tục sửa đổi/chấm dứt hợp đồng phù hợp quy định của Bộ luật Lao động 2019, không gây bất lợi cho NLĐ.",
+    "suggested_redline": "NLĐ chịu sự điều hành trực tiếp của Ban Giám đốc công ty, hoàn thành công việc trong hợp đồng và chấp hành nghiêm túc nội quy, quy chế đơn vị, kỷ luật lao động, an toàn lao động và thỏa ước lao động tập thể.",
+    "confidence_score": 0.94
+  },
+  {
+    "contract_id": "HD16",
+    "clause_id": "Điều 3.2",
+    "category": "termination_penalty",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản ghi nhận quyền, nghĩa vụ cơ bản và thủ tục sửa đổi/chấm dứt hợp đồng phù hợp quy định của Bộ luật Lao động 2019, không gây bất lợi cho NLĐ.",
+    "suggested_redline": "NLĐ có quyền đề xuất, khiếu nại, thay đổi, tạm hoãn và chấm dứt hợp đồng lao động theo quy định của pháp luật lao động hiện hành.",
+    "confidence_score": 0.94
+  },
+  {
+    "contract_id": "HD16",
+    "clause_id": "Điều 3.3",
+    "category": "probation_salary",
+    "violation_type": "ILLEGAL",
+    "severity": "HIGH",
+    "legal_citations": [
+      {
+        "law": "Bộ luật Lao động 2019",
+        "law_short": "BLLĐ 2019",
+        "article": "Điều 98",
+        "summary": "Tiền lương làm thêm giờ, làm việc vào ban đêm",
+        "edition": "45/2019/QH14 · 18/VBHN-VPQH (2026)",
+        "source_url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/3/5/468971-1772684381_v1_1772690833_signed.pdf#page=40"
+      }
+    ],
+    "reason": "Điều khoản khoán gộp tiền làm thêm giờ ('tăng ca') chung với phụ cấp đi lại, ăn tối vào một khoản cố định 1.000.000 VNĐ/tháng thay vì tính trả theo đơn giá tiền lương và số giờ làm thêm thực tế (ít nhất 150% ngày thường, 200% ngày nghỉ hằng tuần, 300% ngày lễ, tết), trái với Điều 98 BLLĐ 2019; đồng thời thiếu đề cập BHTN bắt buộc.",
+    "suggested_redline": "Tách riêng phụ cấp đi lại, ăn tối 1.000.000 VNĐ/tháng; tiền lương làm thêm giờ được tính riêng theo thực tế và trả ít nhất 150% (ngày thường), 200% (ngày nghỉ hằng tuần), 300% (ngày lễ, tết) theo Điều 98 BLLĐ 2019; tham gia đầy đủ BHXH, BHYT, BHTN.",
+    "confidence_score": 0.98
+  },
+  {
+    "contract_id": "HD16",
+    "clause_id": "Điều 3.3b",
+    "category": "termination_penalty",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản ghi nhận quyền, nghĩa vụ cơ bản và thủ tục sửa đổi/chấm dứt hợp đồng phù hợp quy định của Bộ luật Lao động 2019, không gây bất lợi cho NLĐ.",
+    "suggested_redline": "Khi người lao động hoặc người sử dụng lao động muốn chấm dứt hợp đồng lao động trước thời hạn thì phải thông báo theo quy định của luật lao động.",
+    "confidence_score": 0.94
+  },
+  {
+    "contract_id": "HD16",
+    "clause_id": "Điều 4.1",
+    "category": "probation_salary",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định nghĩa vụ cơ bản của người sử dụng lao động (bảo đảm việc làm, thực hiện cam kết và thanh toán đầy đủ, đúng hạn), phù hợp pháp luật và bảo vệ quyền lợi người lao động.",
+    "suggested_redline": "NSDLĐ thực hiện đầy đủ điều kiện cần thiết đã cam kết để NLĐ làm việc hiệu quả, bảo đảm việc làm và thanh toán đầy đủ, dứt điểm các chế độ, quyền lợi đã cam kết trong hợp đồng lao động.",
+    "confidence_score": 0.98
+  },
+  {
+    "contract_id": "HD16",
+    "clause_id": "Điều 4.2",
+    "category": "termination_penalty",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định quyền điều hành, điều chuyển tạm thời, tạm hoãn, chấm dứt hợp đồng và kỷ luật của NSDLĐ đều giới hạn theo đúng quy định pháp luật lao động hiện hành.",
+    "suggested_redline": "NSDLĐ có quyền điều chuyển tạm thời NLĐ, tạm ngừng việc, thay đổi, tạm hoãn, chấm dứt hợp đồng lao động và áp dụng các biện pháp kỷ luật theo quy định của pháp luật lao động.",
+    "confidence_score": 0.91
+  },
+  {
+    "contract_id": "HD16",
+    "clause_id": "Điều 5",
+    "category": "admin_general",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản hành chính chung/thủ tục thi hành hợp đồng bình thường, phù hợp quy định pháp luật và không gây bất lợi cho người lao động.",
+    "suggested_redline": "Hợp đồng lao động có hiệu lực từ ngày ký (15/11/2022).",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD16",
+    "clause_id": "Điều 6",
+    "category": "admin_general",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản hành chính chung/thủ tục thi hành hợp đồng bình thường, phù hợp quy định pháp luật và không gây bất lợi cho người lao động.",
+    "suggested_redline": "Hợp đồng lập thành 02 bản, mỗi bên giữ 01 bản, làm tại [PII].",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD17",
+    "clause_id": "Điều 1",
+    "category": "probation_salary",
+    "violation_type": "UNFAVORABLE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Ngoài nhiệm vụ chuyên môn chính, điều khoản còn ràng buộc người lao động 'hoàn thành các công việc khác tùy yêu cầu hoạt động của cơ sở' mà không giới hạn phạm vi liên quan đến chuyên môn, tạo rủi ro bị điều động việc ngoài hợp đồng.",
+    "suggested_redline": "Hợp đồng lao động không xác định thời hạn; người lao động thực hiện công việc đúng chức danh chuyên môn và các công việc liên quan trực tiếp đến chuyên môn theo phân công hợp lý của Chủ cơ sở.",
+    "confidence_score": 0.9
+  },
+  {
+    "contract_id": "HD17",
+    "clause_id": "Điều 2",
+    "category": "working_time_leave",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Khung giờ làm việc 3 giờ/ngày không vượt trần ngày, nhưng điều khoản không quy định rõ số ngày làm việc trong tuần cũng như ngày nghỉ hằng tuần ít nhất 24 giờ liên tục, tạo rủi ro bị yêu cầu làm cả 7 ngày/tuần và gây bất lợi cho người lao động.",
+    "suggested_redline": "Thời gian làm việc buổi sáng từ 6 giờ đến 7 giờ và buổi trưa từ 11 giờ đến 13 giờ (tổng 03 giờ/ngày, bán thời gian), làm việc tối đa 06 ngày/tuần từ thứ 2 đến thứ 7 (18 giờ/tuần) và nghỉ hằng tuần ít nhất 24 giờ liên tục vào ngày Chủ nhật.",
+    "confidence_score": 0.93
+  },
+  {
+    "contract_id": "HD17",
+    "clause_id": "Điều 3.1",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản yêu cầu NLĐ \"sẵn sàng chấp nhận mọi sự điều động khi có yêu cầu\" và bồi thường theo quy chế, nội quy Phòng khám mà không nêu giới hạn thời hạn điều chuyển tạm thời hay trần bồi thường luật định, tạo rủi ro bất lợi cho NLĐ.",
+    "suggested_redline": "NLĐ thực hiện công việc chuyên môn theo hợp đồng và chấp hành sự điều chuyển tạm thời trong phạm vi pháp luật lao động cho phép (không quá 60 ngày làm việc cộng dồn/năm và báo trước ít nhất 03 ngày làm việc); việc bồi thường thiệt hại (nếu có) thực hiện theo quy định của Bộ luật Lao động 2019.",
+    "confidence_score": 0.88
+  },
+  {
+    "contract_id": "HD17",
+    "clause_id": "Điều 3.2",
+    "category": "probation_salary",
+    "violation_type": "UNFAVORABLE",
+    "severity": "HIGH",
+    "legal_citations": [],
+    "reason": "Chế độ nâng lương và chế độ nghỉ ngơi chỉ ghi chung 'Theo thỏa thuận' (không bảo đảm tối thiểu nghỉ hằng tuần, phép năm, lễ Tết), đồng thời hợp đồng hoàn toàn thiếu điều khoản về BHXH, BHYT, BHTN bắt buộc và trang bị bảo hộ lao động.",
+    "suggested_redline": "Bổ sung rõ chế độ nâng lương định kỳ, nghỉ hằng tuần ít nhất 24 giờ liên tục, nghỉ phép năm 12 ngày và lễ Tết hưởng nguyên lương theo BLLĐ 2019, trang bị đầy đủ bảo hộ lao động và tham gia BHXH, BHYT, BHTN bắt buộc.",
+    "confidence_score": 0.95
+  },
+  {
+    "contract_id": "HD17",
+    "clause_id": "Điều 4.1",
+    "category": "probation_salary",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định nghĩa vụ cơ bản của người sử dụng lao động (bảo đảm việc làm, thực hiện cam kết và thanh toán đầy đủ, đúng hạn), phù hợp pháp luật và bảo vệ quyền lợi người lao động.",
+    "suggested_redline": "NSDLĐ thực hiện đầy đủ các điều kiện cần thiết đã cam kết để NLĐ làm việc hiệu quả cao và thanh toán đầy đủ, đúng thời hạn tiền lương cho NLĐ theo hợp đồng lao động.",
+    "confidence_score": 0.98
+  },
+  {
+    "contract_id": "HD17",
+    "clause_id": "Điều 4.2",
+    "category": "termination_penalty",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định quyền điều hành, điều chuyển tạm thời, tạm hoãn, chấm dứt hợp đồng và kỷ luật của NSDLĐ đều giới hạn theo đúng quy định pháp luật lao động hiện hành.",
+    "suggested_redline": "NSDLĐ có quyền điều hành NLĐ (bố trí, điều chuyển công việc đúng chức năng chuyên môn); chuyển tạm thời, ngừng việc, thay đổi, tạm thời chấm dứt HĐLĐ và áp dụng kỷ luật theo pháp luật hiện hành và nội quy Phòng tiêm chủng. NSDLĐ có quyền đòi bồi thường, khiếu nại cơ quan liên đới nếu NLĐ vi phạm pháp luật hoặc hợp đồng.",
+    "confidence_score": 0.91
+  },
+  {
+    "contract_id": "HD17",
+    "clause_id": "Điều 5",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản chỉ đề cập việc chấm dứt hợp đồng khi cả hai bên đồng thuận mà không ghi nhận quyền đơn phương chấm dứt hợp đồng của NLĐ theo quy định pháp luật, gây bất lợi và dễ gây hiểu nhầm rằng NLĐ không được tự ý nghỉ việc khi đã báo trước đúng hạn.",
+    "suggested_redline": "Hợp đồng lao động chấm dứt khi hai bên thỏa thuận hoặc khi một bên thực hiện quyền đơn phương chấm dứt hợp đồng theo đúng căn cứ và thời hạn báo trước quy định tại Điều 34, Điều 35 và Điều 36 Bộ luật Lao động 2019.",
+    "confidence_score": 0.9
+  },
+  {
+    "contract_id": "HD17",
+    "clause_id": "Điều 6",
+    "category": "termination_penalty",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản ghi nhận quyền, nghĩa vụ cơ bản và thủ tục sửa đổi/chấm dứt hợp đồng phù hợp quy định của Bộ luật Lao động 2019, không gây bất lợi cho NLĐ.",
+    "suggested_redline": "Khi một bên có nhu cầu thay đổi nội dung hợp đồng phải báo trước ít nhất 03 ngày làm việc và ký Phụ lục hợp đồng theo pháp luật; trong thời gian thỏa thuận hai bên vẫn tuân theo hợp đồng đã ký. NLĐ xác nhận đã đọc kỹ, hiểu rõ và cam kết thực hiện.",
+    "confidence_score": 0.94
+  },
+  {
+    "contract_id": "HD17",
+    "clause_id": "Điều 7",
+    "category": "admin_general",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản hành chính chung/thủ tục thi hành hợp đồng bình thường, phù hợp quy định pháp luật và không gây bất lợi cho người lao động.",
+    "suggested_redline": "Vấn đề không ghi trong hợp đồng áp dụng theo thỏa ước lao động tập thể, nội quy lao động và pháp luật lao động. Hợp đồng lập thành 02 bản có giá trị như nhau, mỗi bên giữ 01 bản, có hiệu lực từ ngày ký (01/12/2023).",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD18",
+    "clause_id": "Điều 1",
+    "category": "probation_salary",
+    "violation_type": "UNFAVORABLE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Ngoài nhiệm vụ chuyên môn chính, điều khoản còn ràng buộc người lao động 'hoàn thành các công việc khác tùy yêu cầu hoạt động của cơ sở' mà không giới hạn phạm vi liên quan đến chuyên môn, tạo rủi ro bị điều động việc ngoài hợp đồng.",
+    "suggested_redline": "Hợp đồng lao động không xác định thời hạn; người lao động thực hiện công việc đúng chức danh chuyên môn và các công việc liên quan trực tiếp đến chuyên môn theo phân công hợp lý của Chủ cơ sở.",
+    "confidence_score": 0.9
+  },
+  {
+    "contract_id": "HD18",
+    "clause_id": "Điều 2",
+    "category": "working_time_leave",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Khung giờ làm việc 3 giờ/ngày không vượt trần ngày, nhưng điều khoản không quy định rõ số ngày làm việc trong tuần cũng như ngày nghỉ hằng tuần ít nhất 24 giờ liên tục, tạo rủi ro bị yêu cầu làm cả 7 ngày/tuần và gây bất lợi cho người lao động.",
+    "suggested_redline": "Thời gian làm việc buổi sáng từ 6 giờ đến 7 giờ và buổi trưa từ 11 giờ đến 13 giờ (tổng 03 giờ/ngày, bán thời gian), làm việc tối đa 06 ngày/tuần từ thứ 2 đến thứ 7 (18 giờ/tuần) và nghỉ hằng tuần ít nhất 24 giờ liên tục vào ngày Chủ nhật.",
+    "confidence_score": 0.93
+  },
+  {
+    "contract_id": "HD18",
+    "clause_id": "Điều 3.1",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản yêu cầu NLĐ \"sẵn sàng chấp nhận mọi sự điều động khi có yêu cầu\" và bồi thường theo quy chế, nội quy Phòng khám mà không nêu giới hạn thời hạn điều chuyển tạm thời hay trần bồi thường luật định, tạo rủi ro bất lợi cho NLĐ.",
+    "suggested_redline": "NLĐ thực hiện công việc chuyên môn theo hợp đồng và chấp hành sự điều chuyển tạm thời trong phạm vi pháp luật lao động cho phép (không quá 60 ngày làm việc cộng dồn/năm và báo trước ít nhất 03 ngày làm việc); việc bồi thường thiệt hại (nếu có) thực hiện theo quy định của Bộ luật Lao động 2019.",
+    "confidence_score": 0.88
+  },
+  {
+    "contract_id": "HD18",
+    "clause_id": "Điều 3.2",
+    "category": "probation_salary",
+    "violation_type": "UNFAVORABLE",
+    "severity": "HIGH",
+    "legal_citations": [],
+    "reason": "Chế độ nâng lương và chế độ nghỉ ngơi chỉ ghi chung 'Theo thỏa thuận' (không bảo đảm tối thiểu nghỉ hằng tuần, phép năm, lễ Tết), đồng thời hợp đồng hoàn toàn thiếu điều khoản về BHXH, BHYT, BHTN bắt buộc và trang bị bảo hộ lao động.",
+    "suggested_redline": "Bổ sung rõ chế độ nâng lương định kỳ, nghỉ hằng tuần ít nhất 24 giờ liên tục, nghỉ phép năm 12 ngày và lễ Tết hưởng nguyên lương theo BLLĐ 2019, trang bị đầy đủ bảo hộ lao động và tham gia BHXH, BHYT, BHTN bắt buộc.",
+    "confidence_score": 0.95
+  },
+  {
+    "contract_id": "HD18",
+    "clause_id": "Điều 4.1",
+    "category": "probation_salary",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định nghĩa vụ cơ bản của người sử dụng lao động (bảo đảm việc làm, thực hiện cam kết và thanh toán đầy đủ, đúng hạn), phù hợp pháp luật và bảo vệ quyền lợi người lao động.",
+    "suggested_redline": "NSDLĐ thực hiện đầy đủ các điều kiện cần thiết đã cam kết để NLĐ làm việc hiệu quả cao và thanh toán đầy đủ, đúng thời hạn tiền lương cho NLĐ theo hợp đồng.",
+    "confidence_score": 0.98
+  },
+  {
+    "contract_id": "HD18",
+    "clause_id": "Điều 4.2",
+    "category": "termination_penalty",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định quyền điều hành, điều chuyển tạm thời, tạm hoãn, chấm dứt hợp đồng và kỷ luật của NSDLĐ đều giới hạn theo đúng quy định pháp luật lao động hiện hành.",
+    "suggested_redline": "NSDLĐ có quyền điều hành NLĐ (bố trí, điều chuyển công việc đúng chức năng chuyên môn); chuyển tạm thời, ngừng việc, thay đổi, tạm thời chấm dứt HĐLĐ và áp dụng kỷ luật theo pháp luật hiện hành và nội quy Phòng tiêm chủng. NSDLĐ có quyền đòi bồi thường, khiếu nại nếu NLĐ vi phạm pháp luật hoặc hợp đồng.",
+    "confidence_score": 0.91
+  },
+  {
+    "contract_id": "HD18",
+    "clause_id": "Điều 5",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản chỉ đề cập việc chấm dứt hợp đồng khi cả hai bên đồng thuận mà không ghi nhận quyền đơn phương chấm dứt hợp đồng của NLĐ theo quy định pháp luật, gây bất lợi và dễ gây hiểu nhầm rằng NLĐ không được tự ý nghỉ việc khi đã báo trước đúng hạn.",
+    "suggested_redline": "Hợp đồng lao động chấm dứt khi hai bên thỏa thuận hoặc khi một bên thực hiện quyền đơn phương chấm dứt hợp đồng theo đúng căn cứ và thời hạn báo trước quy định tại Điều 34, Điều 35 và Điều 36 Bộ luật Lao động 2019.",
+    "confidence_score": 0.9
+  },
+  {
+    "contract_id": "HD18",
+    "clause_id": "Điều 6",
+    "category": "termination_penalty",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản ghi nhận quyền, nghĩa vụ cơ bản và thủ tục sửa đổi/chấm dứt hợp đồng phù hợp quy định của Bộ luật Lao động 2019, không gây bất lợi cho NLĐ.",
+    "suggested_redline": "Khi một bên có nhu cầu thay đổi nội dung hợp đồng phải báo trước ít nhất 03 ngày làm việc và ký Phụ lục hợp đồng theo pháp luật; trong thời gian thỏa thuận hai bên vẫn tuân theo hợp đồng đã ký. NLĐ xác nhận đã đọc kỹ, hiểu rõ và cam kết thực hiện.",
+    "confidence_score": 0.94
+  },
+  {
+    "contract_id": "HD18",
+    "clause_id": "Điều 7",
+    "category": "admin_general",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản hành chính chung/thủ tục thi hành hợp đồng bình thường, phù hợp quy định pháp luật và không gây bất lợi cho người lao động.",
+    "suggested_redline": "Vấn đề không ghi trong hợp đồng áp dụng theo thỏa ước lao động tập thể, nội quy lao động và pháp luật lao động. Hợp đồng lập thành 02 bản có giá trị như nhau, mỗi bên giữ 01 bản, có hiệu lực từ ngày ký (01/12/2023).",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD19",
+    "clause_id": "Điều 1",
+    "category": "probation_salary",
+    "violation_type": "UNFAVORABLE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Ngoài nhiệm vụ chuyên môn chính, điều khoản còn ràng buộc người lao động 'hoàn thành các công việc khác tùy yêu cầu hoạt động của cơ sở' mà không giới hạn phạm vi liên quan đến chuyên môn, tạo rủi ro bị điều động việc ngoài hợp đồng.",
+    "suggested_redline": "Hợp đồng lao động không xác định thời hạn; người lao động thực hiện công việc đúng chức danh chuyên môn và các công việc liên quan trực tiếp đến chuyên môn theo phân công hợp lý của Chủ cơ sở.",
+    "confidence_score": 0.9
+  },
+  {
+    "contract_id": "HD19",
+    "clause_id": "Điều 2",
+    "category": "working_time_leave",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Khung giờ làm việc 3 giờ/ngày không vượt trần ngày, nhưng điều khoản không quy định rõ số ngày làm việc trong tuần cũng như ngày nghỉ hằng tuần ít nhất 24 giờ liên tục, tạo rủi ro bị yêu cầu làm cả 7 ngày/tuần và gây bất lợi cho người lao động.",
+    "suggested_redline": "Thời gian làm việc buổi sáng từ 6 giờ đến 7 giờ và buổi trưa từ 11 giờ đến 13 giờ (tổng 03 giờ/ngày, bán thời gian), làm việc tối đa 06 ngày/tuần từ thứ 2 đến thứ 7 (18 giờ/tuần) và nghỉ hằng tuần ít nhất 24 giờ liên tục vào ngày Chủ nhật.",
+    "confidence_score": 0.93
+  },
+  {
+    "contract_id": "HD19",
+    "clause_id": "Điều 3.1",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản yêu cầu NLĐ \"sẵn sàng chấp nhận mọi sự điều động khi có yêu cầu\" và bồi thường theo quy chế, nội quy Phòng khám mà không nêu giới hạn thời hạn điều chuyển tạm thời hay trần bồi thường luật định, tạo rủi ro bất lợi cho NLĐ.",
+    "suggested_redline": "NLĐ thực hiện công việc chuyên môn theo hợp đồng và chấp hành sự điều chuyển tạm thời trong phạm vi pháp luật lao động cho phép (không quá 60 ngày làm việc cộng dồn/năm và báo trước ít nhất 03 ngày làm việc); việc bồi thường thiệt hại (nếu có) thực hiện theo quy định của Bộ luật Lao động 2019.",
+    "confidence_score": 0.88
+  },
+  {
+    "contract_id": "HD19",
+    "clause_id": "Điều 3.2",
+    "category": "probation_salary",
+    "violation_type": "UNFAVORABLE",
+    "severity": "HIGH",
+    "legal_citations": [],
+    "reason": "Chế độ nâng lương và chế độ nghỉ ngơi chỉ ghi chung 'Theo thỏa thuận' (không bảo đảm tối thiểu nghỉ hằng tuần, phép năm, lễ Tết), đồng thời hợp đồng hoàn toàn thiếu điều khoản về BHXH, BHYT, BHTN bắt buộc và trang bị bảo hộ lao động.",
+    "suggested_redline": "Bổ sung rõ chế độ nâng lương định kỳ, nghỉ hằng tuần ít nhất 24 giờ liên tục, nghỉ phép năm 12 ngày và lễ Tết hưởng nguyên lương theo BLLĐ 2019, trang bị đầy đủ bảo hộ lao động và tham gia BHXH, BHYT, BHTN bắt buộc.",
+    "confidence_score": 0.95
+  },
+  {
+    "contract_id": "HD19",
+    "clause_id": "Điều 4.1",
+    "category": "probation_salary",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định nghĩa vụ cơ bản của người sử dụng lao động (bảo đảm việc làm, thực hiện cam kết và thanh toán đầy đủ, đúng hạn), phù hợp pháp luật và bảo vệ quyền lợi người lao động.",
+    "suggested_redline": "NSDLĐ thực hiện đầy đủ các điều kiện cần thiết đã cam kết để NLĐ làm việc hiệu quả cao và thanh toán đầy đủ, đúng thời hạn tiền lương cho NLĐ theo hợp đồng.",
+    "confidence_score": 0.98
+  },
+  {
+    "contract_id": "HD19",
+    "clause_id": "Điều 4.2",
+    "category": "termination_penalty",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định quyền điều hành, điều chuyển tạm thời, tạm hoãn, chấm dứt hợp đồng và kỷ luật của NSDLĐ đều giới hạn theo đúng quy định pháp luật lao động hiện hành.",
+    "suggested_redline": "NSDLĐ có quyền điều hành NLĐ (bố trí, điều chuyển công việc đúng chức năng chuyên môn); chuyển tạm thời, ngừng việc, thay đổi, tạm thời chấm dứt HĐLĐ và áp dụng kỷ luật theo pháp luật hiện hành và nội quy Phòng tiêm chủng. NSDLĐ có quyền đòi bồi thường, khiếu nại nếu NLĐ vi phạm pháp luật hoặc hợp đồng.",
+    "confidence_score": 0.91
+  },
+  {
+    "contract_id": "HD19",
+    "clause_id": "Điều 5",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản chỉ đề cập việc chấm dứt hợp đồng khi cả hai bên đồng thuận mà không ghi nhận quyền đơn phương chấm dứt hợp đồng của NLĐ theo quy định pháp luật, gây bất lợi và dễ gây hiểu nhầm rằng NLĐ không được tự ý nghỉ việc khi đã báo trước đúng hạn.",
+    "suggested_redline": "Hợp đồng lao động chấm dứt khi hai bên thỏa thuận hoặc khi một bên thực hiện quyền đơn phương chấm dứt hợp đồng theo đúng căn cứ và thời hạn báo trước quy định tại Điều 34, Điều 35 và Điều 36 Bộ luật Lao động 2019.",
+    "confidence_score": 0.9
+  },
+  {
+    "contract_id": "HD19",
+    "clause_id": "Điều 6",
+    "category": "termination_penalty",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản ghi nhận quyền, nghĩa vụ cơ bản và thủ tục sửa đổi/chấm dứt hợp đồng phù hợp quy định của Bộ luật Lao động 2019, không gây bất lợi cho NLĐ.",
+    "suggested_redline": "Khi một bên có nhu cầu thay đổi nội dung hợp đồng phải báo trước ít nhất 03 ngày làm việc và ký Phụ lục hợp đồng theo pháp luật; trong thời gian thỏa thuận hai bên vẫn tuân theo hợp đồng đã ký. NLĐ xác nhận đã đọc kỹ, hiểu rõ và cam kết thực hiện.",
+    "confidence_score": 0.94
+  },
+  {
+    "contract_id": "HD19",
+    "clause_id": "Điều 7",
+    "category": "admin_general",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản hành chính chung/thủ tục thi hành hợp đồng bình thường, phù hợp quy định pháp luật và không gây bất lợi cho người lao động.",
+    "suggested_redline": "Vấn đề không ghi trong hợp đồng áp dụng theo thỏa ước lao động tập thể, nội quy lao động và pháp luật lao động. Hợp đồng lập thành 02 bản có giá trị như nhau, mỗi bên giữ 01 bản, có hiệu lực từ ngày ký (01/12/2023).",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD20",
+    "clause_id": "Điều 1",
+    "category": "probation_salary",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Loại hợp đồng, thời hạn (tối đa không quá 36 tháng), chế độ thử việc (không áp dụng) và phạm vi công việc chuyên môn được ghi nhận rõ ràng, phù hợp quy định pháp luật.",
+    "suggested_redline": "Hợp đồng lao động xác định thời hạn 01 năm từ ngày 01/08/2024 đến hết ngày 31/07/2025 (không ghi thử việc). Địa điểm làm việc tại [PII], chức danh chuyên môn Dược sỹ Đại học, chức vụ Thủ kho vắc xin, công việc chịu trách nhiệm quản lý kho vắc xin và giấy tờ liên quan đến vắc xin của cơ sở.",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD20",
+    "clause_id": "Điều 2",
+    "category": "working_time_leave",
+    "violation_type": "ILLEGAL",
+    "severity": "HIGH",
+    "legal_citations": [
+      {
+        "law": "Bộ luật Lao động 2019",
+        "law_short": "BLLĐ 2019",
+        "article": "Điều 105",
+        "summary": "Thời giờ làm việc bình thường",
+        "content": "Thời giờ làm việc bình thường không quá 08 giờ trong 01 ngày và không quá 48 giờ trong 01 tuần. Người sử dụng lao động có quyền quy định thời giờ làm việc theo ngày hoặc tuần nhưng phải thông báo cho người lao động biết; trường hợp theo tuần thì thời giờ làm việc bình thường không quá 10 giờ trong 01 ngày và không quá 48 giờ trong 01 tuần. Nhà nước khuyến khích người sử dụng lao động thực hiện tuần làm việc 40 giờ đối với người lao động.",
+        "source_url": ""
+      },
+      {
+        "law": "Bộ luật Lao động 2019",
+        "law_short": "BLLĐ 2019",
+        "article": "Điều 111",
+        "summary": "Nghỉ hằng tuần",
+        "content": "Mỗi tuần, người lao động được nghỉ ít nhất 24 giờ liên tục. Trong trường hợp đặc biệt do chu kỳ lao động không thể nghỉ hằng tuần thì người sử dụng lao động có trách nhiệm bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày.",
+        "source_url": ""
+      }
+    ],
+    "reason": "Điều khoản ghi làm việc từ thứ 2 đến Chủ nhật, từ 7h00 đến 15h00 (8 giờ/ngày x 7 ngày/tuần = 56 giờ/tuần), vượt trần 48 giờ/tuần (Điều 105 BLLĐ 2019) và không bảo đảm nghỉ hằng tuần ít nhất 24 giờ liên tục (Điều 111 BLLĐ 2019), đồng thời mâu thuẫn với Điều 3.1 và chưa ghi rõ thời gian nghỉ giữa giờ tối thiểu 30 phút.",
+    "suggested_redline": "Thời gian làm việc từ thứ 2 đến thứ 7, từ 7h00 đến 15h30 (trong đó nghỉ giữa giờ 30 phút, thời giờ làm việc thực tế 8 giờ/ngày, tổng 48 giờ/tuần); người lao động được nghỉ hằng tuần ít nhất 24 giờ liên tục vào ngày Chủ nhật phù hợp với Điều 3.1. Dụng cụ làm việc cấp phát theo nhu cầu làm việc.",
+    "confidence_score": 0.97
+  },
+  {
+    "contract_id": "HD20",
+    "clause_id": "Điều 3.1",
+    "category": "probation_salary",
+    "violation_type": "UNFAVORABLE",
+    "severity": "HIGH",
+    "legal_citations": [],
+    "reason": "Hợp đồng xác định thời hạn 01 năm nhưng hoàn toàn thiếu điều khoản về BHXH, BHYT, BHTN bắt buộc và quy định về tiền thưởng.",
+    "suggested_redline": "Bổ sung điều khoản người sử dụng lao động và người lao động tham gia đầy đủ BHXH, BHYT, BHTN bắt buộc theo quy định pháp luật và quy định rõ điều kiện, mức thưởng (nếu có).",
+    "confidence_score": 0.94
+  },
+  {
+    "contract_id": "HD20",
+    "clause_id": "Điều 3.2",
+    "category": "termination_penalty",
+    "violation_type": "ILLEGAL",
+    "severity": "HIGH",
+    "legal_citations": [
+      "BLLĐ 2019 - Điều 129"
+    ],
+    "reason": "Điều khoản buộc NLĐ bồi thường lên tới 100% tổn thất cả trong trường hợp \"làm việc không hiệu quả\", trái với nguyên tắc và giới hạn bồi thường tối đa 03 tháng tiền lương đối với lỗi sơ suất gây thiệt hại không nghiêm trọng tại Điều 129 BLLĐ 2019.",
+    "suggested_redline": "NLĐ hoàn thành công việc cam kết, chấp hành lệnh điều hành, nội quy kỷ luật và an toàn lao động. Trách nhiệm bồi thường thiệt hại tài sản chỉ áp dụng khi có hành vi vi phạm gây thiệt hại thực tế và tuân thủ giới hạn, trình tự theo Điều 129 và Điều 130 BLLĐ 2019.",
+    "confidence_score": 0.96
+  },
+  {
+    "contract_id": "HD20",
+    "clause_id": "Điều 4.1",
+    "category": "probation_salary",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản quy định nghĩa vụ cơ bản của người sử dụng lao động (bảo đảm việc làm, thực hiện cam kết và thanh toán đầy đủ, đúng hạn), phù hợp pháp luật và bảo vệ quyền lợi người lao động.",
+    "suggested_redline": "NSDLĐ bảo đảm việc làm, thực hiện đầy đủ các điều đã cam kết trong hợp đồng và thanh toán đầy đủ, đúng hạn các chế độ, quyền lợi cho NLĐ theo hợp đồng lao động.",
+    "confidence_score": 0.98
+  },
+  {
+    "contract_id": "HD20",
+    "clause_id": "Điều 4.2",
+    "category": "termination_penalty",
+    "violation_type": "UNFAVORABLE",
+    "severity": "MEDIUM",
+    "legal_citations": [],
+    "reason": "Điều khoản trao quyền rộng cho NSDLĐ trong việc bố trí, điều chuyển, tạm ngừng việc mà không nêu rõ giới hạn thời hạn (tối đa 60 ngày làm việc cộng dồn/năm) và nghĩa vụ báo trước ít nhất 03 ngày làm việc theo luật định, dễ bị lạm dụng gây bất lợi cho NLĐ.",
+    "suggested_redline": "NSDLĐ có quyền điều hành NLĐ hoàn thành công việc theo hợp đồng; việc tạm thời chuyển NLĐ làm công việc khác so với hợp đồng hoặc tạm ngừng việc chỉ thực hiện trong trường hợp luật định, không quá 60 ngày làm việc cộng dồn trong 01 năm và phải báo trước ít nhất 03 ngày làm việc. Việc tạm hoãn, chấm dứt hợp đồng và xử lý kỷ luật thực hiện theo quy định pháp luật lao động.",
+    "confidence_score": 0.89
+  },
+  {
+    "contract_id": "HD20",
+    "clause_id": "Điều 5",
+    "category": "admin_general",
+    "violation_type": "SAFE",
+    "severity": "LOW",
+    "legal_citations": [],
+    "reason": "Điều khoản hành chính chung/thủ tục thi hành hợp đồng bình thường, phù hợp quy định pháp luật và không gây bất lợi cho người lao động.",
+    "suggested_redline": "Hợp đồng lập thành 02 bản có giá trị ngang nhau, mỗi bên giữ 01 bản, ký ngày 31/07/2024 và có hiệu lực từ ngày ký (sớm hơn 01 ngày so với ngày bắt đầu 01/08/2024 tại Điều 1); phụ lục hợp đồng có giá trị như nội dung hợp đồng.",
+    "confidence_score": 0.96
+  }
+]

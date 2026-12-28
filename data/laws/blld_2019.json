@@ -50,6 +50,24 @@
   {
     "law": "Bộ luật Lao động 2019",
     "law_short": "BLLĐ 2019",
+    "article": "Điều 22",
+    "title": "Phụ lục hợp đồng lao động",
+    "content": "Phụ lục là một phần của hợp đồng và có cùng hiệu lực. Hai bên có thể dùng phụ lục để cụ thể hóa, sửa hoặc bổ sung điều khoản, nhưng không được thay đổi thời hạn hợp đồng bằng phụ lục. Nếu phần giải thích chi tiết dẫn tới cách hiểu khác, áp dụng hợp đồng chính. Khi sửa hoặc bổ sung phải xác định rõ điều khoản, nội dung thay đổi và thời điểm áp dụng.",
+    "keywords": ["phụ lục", "gia hạn hợp đồng", "sửa đổi thời hạn", "kéo dài thời hạn", "hợp đồng chính"],
+    "source_url": "https://vanban.chinhphu.vn/?docid=198540&lang=vi&pageid=27160"
+  },
+  {
+    "law": "Bộ luật Lao động 2019",
+    "law_short": "BLLĐ 2019",
+    "article": "Điều 23",
+    "title": "Hiệu lực của hợp đồng lao động",
+    "content": "Mốc mặc định bắt đầu hiệu lực là ngày giao kết. Nếu các bên thống nhất mốc khác hoặc pháp luật ấn định khác thì áp dụng mốc tương ứng. Ngày ký và ngày có hiệu lực vì thế có thể khác nhau.",
+    "keywords": ["ngày ký", "ngày giao kết", "thời điểm có hiệu lực", "ngày bắt đầu", "hiệu lực hợp đồng"],
+    "source_url": "https://vanban.chinhphu.vn/?docid=198540&lang=vi&pageid=27160"
+  },
+  {
+    "law": "Bộ luật Lao động 2019",
+    "law_short": "BLLĐ 2019",
     "article": "Điều 24",
     "title": "Thử việc",
     "content": "Người sử dụng lao động và người lao động có thể thỏa thuận nội dung thử việc ghi trong hợp đồng lao động hoặc giao kết hợp đồng thử việc riêng. Không áp dụng thử việc đối với người lao động giao kết hợp đồng lao động có thời hạn dưới 01 tháng.",
@@ -78,6 +96,33 @@
     "title": "Kết thúc thời gian thử việc",
     "content": "Khi kết thúc thời gian thử việc, người sử dụng lao động phải thông báo kết quả thử việc cho người lao động. Nếu đạt yêu cầu thì tiếp tục thực hiện hợp đồng lao động đã giao kết hoặc giao kết hợp đồng lao động mới; nếu không đạt yêu cầu thì chấm dứt hợp đồng lao động đã giao kết hoặc hợp đồng thử việc. Trong thời gian thử việc, mỗi bên có quyền hủy bỏ hợp đồng thử việc hoặc hợp đồng lao động đã giao kết mà không cần báo trước và không phải bồi thường.",
     "keywords": ["kết thúc thử việc", "hủy bỏ thử việc", "không cần báo trước", "không phải bồi thường"]
+  },
+  {
+    "law": "Bộ luật Lao động 2019",
+    "law_short": "BLLĐ 2019",
+    "article": "Điều 28",
+    "title": "Thực hiện công việc theo hợp đồng lao động",
+    "content": "Chính người lao động đã giao kết phải thực hiện công việc trong hợp đồng. Địa điểm làm việc theo hợp đồng, trừ khi hai bên có thỏa thuận khác.",
+    "keywords": ["địa điểm làm việc", "nơi làm việc", "thực hiện công việc", "thay đổi địa điểm", "làm thay"],
+    "source_url": "https://vanban.chinhphu.vn/?docid=198540&lang=vi&pageid=27160"
+  },
+  {
+    "law": "Bộ luật Lao động 2019",
+    "law_short": "BLLĐ 2019",
+    "article": "Điều 29",
+    "title": "Chuyển người lao động làm công việc khác so với hợp đồng lao động",
+    "content": "Có thể tạm chuyển việc khi gặp khó khăn đột xuất do thiên tai, hỏa hoạn, dịch bệnh nguy hiểm, phòng ngừa hoặc khắc phục tai nạn lao động, bệnh nghề nghiệp, sự cố điện nước hoặc do nhu cầu sản xuất, kinh doanh được quy định cụ thể trong nội quy. Vượt 60 ngày làm việc cộng dồn trong một năm phải có sự đồng ý bằng văn bản của người lao động. Phải báo trước ít nhất 03 ngày làm việc, nêu thời hạn và bố trí việc phù hợp sức khỏe, giới tính. Trả lương theo việc mới. Nếu thấp hơn, giữ lương cũ trong 30 ngày làm việc, sau đó bảo đảm ít nhất 85% lương cũ và không dưới lương tối thiểu. Nếu người lao động không đồng ý chuyển vượt 60 ngày và phải ngừng việc, trả lương ngừng việc theo Điều 99.",
+    "keywords": ["điều động", "mọi điều động", "điều chuyển", "chuyển công việc", "công việc khác", "60 ngày làm việc", "lương công việc cũ", "tạm chuyển"],
+    "source_url": "https://vanban.chinhphu.vn/?docid=198540&lang=vi&pageid=27160"
+  },
+  {
+    "law": "Bộ luật Lao động 2019",
+    "law_short": "BLLĐ 2019",
+    "article": "Điều 32",
+    "title": "Làm việc không trọn thời gian",
+    "content": "Hai bên thỏa thuận làm việc không trọn thời gian khi giao kết. Số giờ làm theo ngày, tuần hoặc tháng thấp hơn mức bình thường theo luật, thỏa ước tập thể hoặc nội quy. Người lao động được trả lương, bình đẳng về quyền, nghĩa vụ và cơ hội với người làm trọn thời gian, được bảo đảm an toàn, vệ sinh lao động và không bị phân biệt đối xử.",
+    "keywords": ["bán thời gian", "không trọn thời gian", "part-time", "part time", "ca ngắn", "bình đẳng"],
+    "source_url": "https://vanban.chinhphu.vn/?docid=198540&lang=vi&pageid=27160"
   },
   {
     "law": "Bộ luật Lao động 2019",
@@ -286,6 +331,15 @@
     "title": "Bồi thường thiệt hại",
     "content": "Người lao động làm hư hỏng dụng cụ, thiết bị hoặc có hành vi khác gây thiệt hại tài sản của người sử dụng lao động thì phải bồi thường theo quy định của pháp luật hoặc nội quy lao động. Trường hợp gây thiệt hại không nghiêm trọng do sơ suất với giá trị không quá 10 tháng lương tối thiểu vùng do Chính phủ công bố được áp dụng tại nơi làm việc thì người lao động phải bồi thường nhiều nhất là 03 tháng tiền lương và bị khấu trừ hằng tháng vào lương theo khoản 3 Điều 102.",
     "keywords": ["bồi thường thiệt hại", "hư hỏng thiết bị", "sơ suất", "tối đa 3 tháng lương", "khấu trừ lương"]
+  },
+  {
+    "law": "Bộ luật Lao động 2019",
+    "law_short": "BLLĐ 2019",
+    "article": "Điều 130",
+    "title": "Xử lý bồi thường thiệt hại",
+    "content": "Khi quyết định mức bồi thường phải xét lỗi, thiệt hại thực tế, hoàn cảnh gia đình, nhân thân và tài sản của người lao động. Chính phủ quy định trình tự, thủ tục và thời hiệu xử lý.",
+    "keywords": ["mức bồi thường", "xử lý bồi thường", "thiệt hại thực tế", "trách nhiệm vật chất", "hoàn cảnh gia đình", "lỗi"],
+    "source_url": "https://vanban.chinhphu.vn/?docid=198540&lang=vi&pageid=27160"
   },
   {
     "law": "Bộ luật Lao động 2019",
