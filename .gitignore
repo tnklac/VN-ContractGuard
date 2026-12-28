@@ -39,3 +39,7 @@ frontend/*.tsbuildinfo
 Thumbs.db
 .vscode/
 .idea/
+
+
+.agents/
+skills-lock.json

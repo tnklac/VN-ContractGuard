@@ -9,28 +9,30 @@ from typer.testing import CliRunner
 
 from vn_contractguard.cli import app as cli_app
 from vn_contractguard.config import Settings
+from vn_contractguard.llm.base import BaseLLMProvider
 from vn_contractguard.pipeline import ContractGuardPipeline
 
 
 @pytest.mark.asyncio
 async def test_session_memory_and_followup_qa(
-    offline_settings: Settings,
+    test_settings: Settings,
+    stub_llm_providers: tuple[BaseLLMProvider, BaseLLMProvider],
     sample_labor_contract_text: str,
 ) -> None:
-    async with ContractGuardPipeline(settings=offline_settings) as pipeline:
-        # Before audit, followup handles empty state gracefully
-        empty_ans = await pipeline.ask_followup("Hợp đồng này có hợp lệ không?")
-        assert len(empty_ans) > 5
+    _ = stub_llm_providers
+    async with ContractGuardPipeline(settings=test_settings) as pipeline:
+        before = await pipeline.ask_followup("Điều khoản nào sai luật?")
+        assert "Chưa có báo cáo" in before
 
-        report = await pipeline.audit_text(
+        await pipeline.audit_text(
             sample_labor_contract_text,
             user_role="employee",
             contract_type="auto",
             mode="full",
         )
-        assert report.illegal_count >= 1
+        assert pipeline.memory.report is not None
 
-        ans = await pipeline.ask_followup("Điều khoản nào vi phạm pháp luật?")
+        ans = await pipeline.ask_followup("Điều 2 thử việc có vấn đề gì?")
         assert len(ans) > 10
         assert len(pipeline.memory.history) == 1
 
@@ -38,9 +40,9 @@ async def test_session_memory_and_followup_qa(
 def test_cli_mcp_info_and_audit(
     tmp_path: Path,
     sample_labor_contract_text: str,
-    monkeypatch: pytest.MonkeyPatch,
+    stub_llm_providers: tuple[BaseLLMProvider, BaseLLMProvider],
 ) -> None:
-    monkeypatch.setenv("LLM_PROVIDER", "heuristic")
+    _ = stub_llm_providers
     runner = CliRunner()
 
     info_res = runner.invoke(cli_app, ["mcp-info"])

@@ -20,9 +20,9 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    llm_provider: Literal["heuristic", "gemini", "openai", "ollama"] = "heuristic"
-    fast_model: str = "gemini-2.5-flash"
-    reasoning_model: str = "gemini-2.5-pro"
+    llm_provider: Literal["gemini", "openai", "ollama"] = "gemini"
+    fast_model: str = "gemini-3.5-flash-lite"
+    reasoning_model: str = "gemini-3-flash-preview"
 
     gemini_api_key: str = ""
     openai_api_key: str = ""

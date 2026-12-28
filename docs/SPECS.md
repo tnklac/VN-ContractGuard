@@ -22,12 +22,14 @@
 
 ```text
 /home/cyme/tnisl/cs311/do_an_new/
-├── problem.md
-├── SPECS.md
+├── README.md
 ├── pyproject.toml
 ├── .env.example
-├── README.md
-├── REVIEW.md
+├── docs/
+│   ├── problem.md
+│   ├── SPECS.md
+│   ├── REVIEW.md
+│   └── Buổi 7_Agentic.pdf
 ├── frontend/                           # React 19 + Vite + TypeScript + Tailwind CSS UI
 │   ├── package.json
 │   ├── vite.config.ts
@@ -50,7 +52,7 @@
 │       ├── llm/
 │       │   ├── __init__.py
 │       │   ├── base.py                 # BaseLLMProvider interface
-│       │   ├── providers.py            # Gemini, OpenAI-compatible, Ollama, HeuristicOfflineProvider
+│       │   ├── providers.py            # Gemini (Semaphore=4 + retryDelay), OpenAI-compatible, Ollama
 │       │   └── factory.py              # Model-tier factory (fast_llm vs reasoning_llm)
 │       ├── parser/
 │       │   ├── __init__.py
@@ -190,13 +192,13 @@ Các model chính:
 - **LangGraph `StateGraph`** với các node:
   1. `parse_and_mask`: Tách điều khoản & ẩn danh PII.
   2. `parallel_specialist_analysis`: Chạy song song (`asyncio.gather`) các Specialist Agents theo nhóm điều khoản, kết hợp Agentic RAG + MCP `check_labor_rules`.
-  3. `selective_debate`: Chỉ kích hoạt với điều khoản bị gắn cờ (`violation_type != "SAFE"` hoặc `confidence_score < 0.85`). Chạy tối đa `max_debate_rounds = 2` với `shared_context` (toàn văn điều luật `prompt_text` + kết quả `check_labor_rules`):
-     - `AdvocateAgent` (bảo vệ quyền lợi `user_role`; từ vòng 2 nhận trực tiếp `counsel_view` vòng 1 để phản biện)
-     - `CorporateCounselAgent` (kiểm tra ngoại lệ pháp lý, thông lệ thị trường — giúp **gỡ lỗi oan / giảm False Positive** cho các mẫu gài hợp lệ)
-     - `JudgeAgent` (tầng Reasoning LLM): Chốt `violation_type`, `severity`, `suggested_redline` theo `LABEL_GUIDE` chung; có thể bác bỏ cảnh báo của rule tool nếu chỉ rõ cụm từ bị đọc nhầm (`tool_error`), không bị regex `_TRICKY_SAFE_PATTERNS` ghi đè khi chạy AI thật, và bắt buộc áp dụng **Citation Guardrail** (mọi cảnh báo `ILLEGAL` phải có $\ge 1$ `LegalCitation`; điều khoản `SAFE`/`UNFAVORABLE` làm sạch `legal_citations = []`).
+  3. `selective_debate`: Chỉ kích hoạt với điều khoản bị gắn cờ (`violation_type != "SAFE"` hoặc `confidence_score < 0.85`). Chạy đủ `max_debate_rounds = 2` với `shared_context` (toàn văn điều luật `prompt_text` + kết quả `check_labor_rules`), giữ trọn `debate_transcript` qua các vòng:
+     - `AdvocateAgent` (bảo vệ quyền lợi `user_role`; với `employer` thì cảnh báo rủi ro phạt hành chính/vô hiệu; từ vòng 2 nhận trực tiếp `counsel_view` vòng 1 để phản biện)
+     - `CorporateCounselAgent` (kiểm tra ngoại lệ pháp lý tổng quát, thông lệ thị trường — giúp **gỡ lỗi oan / giảm False Positive**)
+     - `JudgeAgent` (tầng Reasoning LLM): Chốt `violation_type`, `severity`, `suggested_redline` theo `LABEL_GUIDE` chung; chọn trích dẫn từ `law_catalog` đóng của MCP; chỉ bác bỏ cảnh báo rule tool khi `tool_error` hợp lệ (`_normalize_tool_error` lọc sentinel và kiểm chứng trích dẫn khớp điều khoản); bắt buộc áp dụng **Citation Guardrail**.
   4. `synthesize_report`: Tổng hợp `AuditReport`, đối chiếu checklist từ MCP resource `law://checklists/...`, tính `safety_score` (mỗi Điều chỉ trừ điểm một lần, theo phần nặng nhất).
 - **Pipeline Modes (cho Ablation Study trong Eval):**
-  - `mode="zero_shot"`: Chỉ 1 LLM/heuristic cơ bản, không RAG, không Debate, không MCP local rules.
+  - `mode="zero_shot"`: Chỉ 1 LLM cơ bản + `LABEL_GUIDE`, không RAG, không Debate, không MCP local rules.
   - `mode="simple_rag"`: Simple RAG 1 bước (top-3, không grade/rewrite), không Debate, không MCP local rules.
   - `mode="agentic_rag"`: Agentic RAG đầy đủ (adaptive + grade + rewrite + web fallback), không Debate, không MCP local rules.
   - `mode="full"`: Full Hybrid System (Agentic RAG + Parallel + Multi-Agent Debate + MCP Local Rule Tools).
@@ -205,11 +207,11 @@ Các model chính:
 
 ## 5. Đặc tả LLM Provider (`src/vn_contractguard/llm/`)
 
-- Cấu hình qua `.env`:
-  - `LLM_PROVIDER`: `"heuristic"` (mặc định khi không có API key), `"gemini"`, `"openai"`, `"ollama"`.
-  - `FAST_MODEL`: VD `"gemini-2.5-flash"` / `"gpt-4o-mini"` / `"qwen2.5:7b"`.
-  - `REASONING_MODEL`: VD `"gemini-2.5-pro"` / `"o3-mini"` / `"deepseek-r1:14b"`.
-- `HeuristicOfflineProvider`: Phải hoạt động thực sự thông minh dựa trên kết quả truy hồi luật thực từ MCP + phân tích ngữ nghĩa/regex/số liệu để toàn bộ pipeline E2E, `pytest` và `eval/run_eval.py` (200 mẫu) chạy **deterministic, không cần API key, có sự phân hóa rõ ràng và trung thực giữa 4 cấu hình Ablation Study**.
+- Cấu hình qua `.env` (chỉ hỗ trợ LLM thật, không còn chế độ offline heuristic trong `src/`):
+  - `LLM_PROVIDER`: `"gemini"` (mặc định), `"openai"` (OpenAI / DeepSeek / OpenRouter qua `OPENAI_BASE_URL`), hoặc `"ollama"`.
+  - `FAST_MODEL`: VD `"gemini-3.5-flash-lite"` / `"gpt-4.1-mini"` / `"deepseek-flash"` / `"qwen2.5:7b"`.
+  - `REASONING_MODEL`: VD `"gemini-3-flash-preview"` / `"gpt-5.4-mini"` / `"deepseek-v4-pro"` / `"deepseek-r1:14b"`.
+- Kiểm thử tự động (`pytest`): sử dụng `StubLLMProvider` cô lập hoàn toàn trong `tests/conftest.py` (0 dòng code giả lập trong `src/`).
 
 ---
 

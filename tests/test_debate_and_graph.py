@@ -7,15 +7,17 @@ import pytest
 from vn_contractguard.agents.debate import MultiAgentDebate
 from vn_contractguard.agents.graph import ContractAuditGraph
 from vn_contractguard.config import Settings
-from vn_contractguard.llm.factory import get_llm_providers
+from vn_contractguard.llm.base import BaseLLMProvider
 from vn_contractguard.mcp_client import MCPClientWrapper
 from vn_contractguard.models import ClauseFinding
 from vn_contractguard.pipeline import ContractGuardPipeline
 
 
 @pytest.mark.asyncio
-async def test_debate_should_trigger_and_overturn_tricky_safe(offline_settings: Settings) -> None:
-    fast_llm, reasoning_llm = get_llm_providers(offline_settings)
+async def test_debate_should_trigger_and_overturn_tricky_safe(
+    stub_llm_providers: tuple[BaseLLMProvider, BaseLLMProvider],
+) -> None:
+    fast_llm, reasoning_llm = stub_llm_providers
     debate = MultiAgentDebate(fast_llm=fast_llm, reasoning_llm=reasoning_llm, max_rounds=2)
 
     safe_high = ClauseFinding(
@@ -53,9 +55,9 @@ async def test_debate_should_trigger_and_overturn_tricky_safe(offline_settings: 
 
 @pytest.mark.asyncio
 async def test_debate_citation_guardrail_downgrades_ungrounded_illegal(
-    offline_settings: Settings,
+    stub_llm_providers: tuple[BaseLLMProvider, BaseLLMProvider],
 ) -> None:
-    fast_llm, reasoning_llm = get_llm_providers(offline_settings)
+    fast_llm, reasoning_llm = stub_llm_providers
     debate = MultiAgentDebate(fast_llm=fast_llm, reasoning_llm=reasoning_llm, max_rounds=1)
 
     ungrounded = ClauseFinding(
@@ -79,11 +81,13 @@ async def test_debate_citation_guardrail_downgrades_ungrounded_illegal(
 
 @pytest.mark.asyncio
 async def test_langgraph_full_run(
-    offline_settings: Settings,
+    test_settings: Settings,
+    stub_llm_providers: tuple[BaseLLMProvider, BaseLLMProvider],
     sample_labor_contract_text: str,
 ) -> None:
+    _ = stub_llm_providers
     async with MCPClientWrapper() as client:
-        graph = ContractAuditGraph(mcp_client=client, settings=offline_settings)
+        graph = ContractAuditGraph(mcp_client=client, settings=test_settings)
 
         report, masked_text = await graph.run(
             raw_text=sample_labor_contract_text,
@@ -101,11 +105,15 @@ async def test_langgraph_full_run(
         assert 0 <= report.safety_score <= 100
 
 
-async def test_score_deducts_once_per_article(offline_settings) -> None:
+async def test_score_deducts_once_per_article(
+    test_settings: Settings,
+    stub_llm_providers: tuple[BaseLLMProvider, BaseLLMProvider],
+) -> None:
+    _ = stub_llm_providers
     bad = "Công ty giữ bản chính bằng đại học của người lao động."
     filler = "Người lao động thực hiện đúng quy định chung của công ty. " * 10
     text = f"Điều 1: Quy định\n1.1 Hồ sơ\n{bad}\n{filler}\n1.2 Giấy tờ\n{bad}\n{filler}"
-    async with ContractGuardPipeline(settings=offline_settings) as pipeline:
+    async with ContractGuardPipeline(settings=test_settings) as pipeline:
         report = await pipeline.audit_text(text, contract_type="labor_contract")
     assert report.illegal_count == 2
     missing = min(len(report.missing_mandatory_clauses), 3) * 3

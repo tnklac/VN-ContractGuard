@@ -137,7 +137,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Run VN-ContractGuard ablation benchmark.")
     parser.add_argument(
         "--provider",
-        choices=["heuristic", "gemini", "openai", "ollama"],
+        choices=["gemini", "openai", "ollama"],
         default=base_cfg.llm_provider,
         help="LLM provider to benchmark (default: from .env).",
     )
@@ -152,8 +152,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--concurrency",
         type=int,
-        default=0,
-        help="Concurrent requests per mode (0 = auto: 1 for heuristic, 8 for live LLM).",
+        default=8,
+        help="Concurrent requests per mode (default: 8).",
     )
     parser.add_argument(
         "--delay",
@@ -184,7 +184,7 @@ async def main() -> None:
             "reasoning_model": args.reasoning_model,
         }
     )
-    concurrency = args.concurrency or (1 if args.provider == "heuristic" else 8)
+    concurrency = max(1, args.concurrency)
 
     print(
         f"Benchmark config: provider={settings.llm_provider}, "

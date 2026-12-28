@@ -5,7 +5,6 @@ from __future__ import annotations
 from pydantic import BaseModel, Field
 
 from vn_contractguard.llm.base import BaseLLMProvider
-from vn_contractguard.llm.providers import HeuristicOfflineProvider
 from vn_contractguard.mcp_client import MCPClientWrapper
 from vn_contractguard.models import AuditReport, ClauseFinding
 
@@ -67,31 +66,28 @@ class FollowUpAgent:
                     f"{item.get('title', '')}"
                 )
 
-        if isinstance(self.reasoning_llm, HeuristicOfflineProvider):
-            reply = self._build_grounded_heuristic_answer(question, report, matched, law_snippets)
-        else:
-            findings_ctx = "\n".join(
-                f"- {f.clause_id} [{f.violation_type}/{f.severity}]: {f.original_text[:200]} | "
-                f"Citations: {', '.join(c.citation_key for c in f.legal_citations) or 'N/A'} | "
-                f"Redline: {f.suggested_redline}"
-                for f in matched
-            )
-            history_ctx = "\n".join(
-                f"User: {t['question']}\nAssistant: {t['answer']}"
-                for t in self.memory.history[-4:]
-            )
-            prompt = (
-                f"Báo cáo tổng quan: Điểm an toàn {report.safety_score}/100, "
-                f"ILLEGAL={report.illegal_count}, UNFAVORABLE={report.unfavorable_count}, SAFE={report.safe_count}.\n"
-                f"Điều khoản liên quan:\n{findings_ctx}\n\n"
-                f"Tham khảo luật từ MCP:\n{chr(10).join(law_snippets) or 'Không có'}\n\n"
-                f"Lịch sử hỏi đáp:\n{history_ctx or 'Chưa có'}\n\n"
-                f"Câu hỏi người dùng: {question}"
-            )
-            reply = await self.reasoning_llm.generate(
-                prompt=prompt,
-                system_prompt="Bạn là trợ lý pháp lý VN-ContractGuard. Hãy trả lời chính xác, dẫn chiếu điều khoản và điều luật cụ thể.",
-            )
+        findings_ctx = "\n".join(
+            f"- {f.clause_id} [{f.violation_type}/{f.severity}]: {f.original_text[:200]} | "
+            f"Citations: {', '.join(c.citation_key for c in f.legal_citations) or 'N/A'} | "
+            f"Redline: {f.suggested_redline}"
+            for f in matched
+        )
+        history_ctx = "\n".join(
+            f"User: {t['question']}\nAssistant: {t['answer']}"
+            for t in self.memory.history[-4:]
+        )
+        prompt = (
+            f"Báo cáo tổng quan: Điểm an toàn {report.safety_score}/100, "
+            f"ILLEGAL={report.illegal_count}, UNFAVORABLE={report.unfavorable_count}, SAFE={report.safe_count}.\n"
+            f"Điều khoản liên quan:\n{findings_ctx}\n\n"
+            f"Tham khảo luật từ MCP:\n{chr(10).join(law_snippets) or 'Không có'}\n\n"
+            f"Lịch sử hỏi đáp:\n{history_ctx or 'Chưa có'}\n\n"
+            f"Câu hỏi người dùng: {question}"
+        )
+        reply = await self.reasoning_llm.generate(
+            prompt=prompt,
+            system_prompt="Bạn là trợ lý pháp lý VN-ContractGuard. Hãy trả lời chính xác, dẫn chiếu điều khoản và điều luật cụ thể.",
+        )
 
         self.memory.add_turn(question, reply)
         return reply
@@ -114,36 +110,3 @@ class FollowUpAgent:
 
         scored.sort(key=lambda item: item[0], reverse=True)
         return [item[1] for item in scored[:3]]
-
-    @staticmethod
-    def _build_grounded_heuristic_answer(
-        question: str,
-        report: AuditReport,
-        matched: list[ClauseFinding],
-        law_snippets: list[str],
-    ) -> str:
-        lines = [
-            (
-                f"Dựa trên báo cáo rà soát (Điểm an toàn: **{report.safety_score}/100**, "
-                f"Mức rủi ro: **{report.overall_risk}**; ILLEGAL: {report.illegal_count}, "
-                f"UNFAVORABLE: {report.unfavorable_count}, SAFE: {report.safe_count}):"
-            ),
-        ]
-        if matched:
-            lines.append("")
-            lines.append("**Các điều khoản liên quan:**")
-            for f in matched:
-                cites = ", ".join(c.citation_key for c in f.legal_citations) or "Chưa có điều luật cụ thể"
-                lines.append(
-                    f"- **{f.clause_id} [{f.violation_type}]**: {f.suggested_redline} "
-                    f"(Căn cứ: {cites})"
-                )
-        if law_snippets:
-            lines.append("")
-            lines.append(f"**Tham chiếu pháp lý bổ sung:** {'; '.join(law_snippets)}")
-        if report.missing_mandatory_clauses and "thiếu" in question.lower():
-            lines.append("")
-            lines.append(
-                f"**Nội dung bắt buộc còn thiếu:** {', '.join(report.missing_mandatory_clauses)}"
-            )
-        return "\n".join(lines)

@@ -12,7 +12,6 @@ import pytest
 from vn_contractguard.agents.debate import MultiAgentDebate
 from vn_contractguard.agents.specialists import LABEL_GUIDE, SpecialistDispatcher
 from vn_contractguard.llm.base import BaseLLMProvider
-from vn_contractguard.llm.providers import HeuristicOfflineProvider
 from vn_contractguard.mcp_client import MCPClientWrapper
 from vn_contractguard.models import Clause, ClauseFinding, LegalCitation
 from vn_contractguard.rag.agentic_rag import AgenticRAG
@@ -232,8 +231,45 @@ async def test_each_specialist_has_its_own_instructions_only_in_full_mode() -> N
 
 
 @pytest.mark.asyncio
-async def test_offline_provider_ignores_signal_phrases_in_the_system_prompt() -> None:
-    raw = await HeuristicOfflineProvider().generate(
-        "Điều khoản: Hợp đồng lập thành hai bản.", system_prompt="Cần soi: phạt tiền, đặt cọc.", json_mode=True
+@pytest.mark.parametrize("bad_tool_error", ["Không có", "None", "N/A", "Công cụ hiểu chưa đúng ngữ cảnh."])
+async def test_sentinel_or_ungrounded_tool_error_cannot_overturn_rule(bad_tool_error: str) -> None:
+    text = "Thời gian thử việc của kỹ sư đại học là 90 ngày."
+    violations = [{"citation_key": "BLLĐ 2019 - Điều 25", "message": "Thử việc 90 ngày vượt mức tối đa 60 ngày."}]
+    judge = FakeLLM("SAFE", text)
+    judge.verdict["tool_error"] = bad_tool_error
+    updated, _ = await MultiAgentDebate(FakeLLM("SAFE"), judge, max_rounds=2).run(
+        _finding(text, "ILLEGAL").model_copy(update={"legal_citations": [ART_25]}),
+        "employee",
+        "labor_contract",
+        violations,
+        [ART_25],
     )
-    assert json.loads(raw)["violation_type"] == "SAFE"
+    assert updated.violation_type == "ILLEGAL"
+
+
+@pytest.mark.asyncio
+async def test_live_debate_runs_full_rounds_with_rule_violations_and_keeps_transcript() -> None:
+    text = "Mức phạt tối đa 8%, mọi yêu cầu phạt 15% đều vô hiệu."
+    violations = [{"citation_key": "LTM 2005 - Điều 301", "message": "Phạt 15% vượt trần 8%."}]
+    fast, judge = FakeLLM("SAFE"), FakeLLM("SAFE", text)
+    judge.verdict["tool_error"] = "Cụm từ 'phạt 15% đều vô hiệu' là giả định bị loại trừ, không áp dụng."
+
+    updated, _ = await MultiAgentDebate(fast, judge, max_rounds=2).run(
+        _finding(text, "ILLEGAL"),
+        "employer",
+        "service_contract",
+        violations,
+        [ART_25],
+    )
+    # Ran all 2 rounds (4 fast calls) instead of breaking after round 1
+    assert len(fast.calls) == 4
+    assert updated.debate_summary.rounds == 2
+    # Judge received BOTH Round 1 and Round 2 in transcript
+    assert "[Vòng 1]" in judge.calls[0][1]
+    assert "[Vòng 2]" in judge.calls[0][1]
+    assert "Ý kiến số 1" in judge.calls[0][1]
+    assert "Ý kiến số 4" in judge.calls[0][1]
+    # Employer role switches Advocate to warn employer of penalty/invalidity risk
+    assert "xử phạt hành chính" in fast.calls[0][1]
+    # Grounded tool_error successfully overturns misread rule
+    assert updated.violation_type == "SAFE"

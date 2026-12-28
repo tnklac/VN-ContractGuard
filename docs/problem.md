@@ -160,14 +160,13 @@ Triển khai độc lập bằng Python (`mcp` SDK), chạy ở tiến trình ri
 - **Selective Multi-Agent Debate & Citation Guardrail:**
   - Chỉ kích hoạt tranh luận (`max_debate_rounds = 2`) cho điều khoản bị gắn cờ (`violation_type != "SAFE"` hoặc `confidence_score < 0.85`).
   - Cả 3 bên (`AdvocateAgent`, `CorporateCounselAgent`, `JudgeAgent`) đều nhận chung `shared_context` gồm **toàn văn điều luật truy xuất được** (`prompt_text`) và kết quả từ công cụ định lượng `check_labor_rules`.
-  - Tranh luận 2 chiều thực sự: `AdvocateAgent` (bảo vệ `user_role`) $\leftrightarrow$ `CorporateCounselAgent` (kiểm tra ngoại lệ pháp lý); từ vòng 2 trở đi, `AdvocateAgent` nhận trực tiếp `counsel_view` vòng trước để phản pháo.
-  - `JudgeAgent` tổng hợp phán quyết theo `LABEL_GUIDE` chung, giữ nguyên `suggested_redline` do AI viết, chỉ bác cảnh báo của công cụ định lượng khi nêu rõ cụm từ bị đọc nhầm (`tool_error`), và áp dụng **Citation Guardrail** (mọi cảnh báo `ILLEGAL` bắt buộc có $\ge 1$ `LegalCitation` xác thực; điều khoản `SAFE`/`UNFAVORABLE` không gắn trích dẫn vi phạm thừa).
-  - Các mẫu regex trợ lực (`_COLLOQUIAL_ILLEGAL_SIGNALS`, `_UNFAVORABLE_PATTERNS`, `_TRICKY_SAFE_PATTERNS`) được cô lập hoàn toàn sang chế độ offline (`HeuristicOfflineProvider`) để đảm bảo so sánh 4 chế độ Ablation Study công bằng khi chạy AI thật.
+  - Tranh luận 2 chiều thực sự: `AdvocateAgent` (bảo vệ `user_role`; khi `user_role == "employer"` thì cảnh báo rủi ro phạt hành chính / điều khoản vô hiệu) $\leftrightarrow$ `CorporateCounselAgent` (kiểm tra ngoại lệ pháp lý); từ vòng 2 trở đi, `AdvocateAgent` nhận trực tiếp `counsel_view` vòng trước để phản pháo, và toàn bộ biên bản 2 vòng (`debate_transcript`) được giữ nguyên cho `JudgeAgent`.
+  - `JudgeAgent` tổng hợp phán quyết theo `LABEL_GUIDE` chung, chọn trích dẫn từ `law_catalog` đóng (chống bịa điều luật), giữ nguyên `suggested_redline` do AI viết, chỉ bác cảnh báo công cụ định lượng khi `tool_error` hợp lệ (lọc sentinel `"Không có"`/`"None"` và có trích dẫn khớp điều khoản gốc), và áp dụng **Citation Guardrail** (mọi cảnh báo `ILLEGAL` bắt buộc có $\ge 1$ `LegalCitation` xác thực; điều khoản `SAFE`/`UNFAVORABLE` xóa trích dẫn thừa).
 - **Model Tiering (Tách Code Deterministic, Fast LLM & Deep Reasoning, trang 11 & 16–17):**
-  - **Tầng Deterministic Code (0 LLM):** Đọc file (`pypdf`/`python-docx`), `PIIMasker`, `split_clauses`, `detect_contract_type`, `classify_clause_category`, RAG `_grade_relevance`, và MCP `check_labor_rules`.
-  - **Tầng Fast / Execution (`fast_llm`):** RAG Query Rewrite (`agentic_rag.py`), Specialist Agents (`specialists.py`), Advocate & Corporate Counsel Agents (`debate.py`) — VD: `gemini-3.5-flash-lite`, `gpt-4.1-mini`, `qwen2.5:7b`.
-  - **Tầng Deep Reasoning (`reasoning_llm`):** `JudgeAgent` (`debate.py`) và `FollowUpAgent` (`memory.py`) — VD: `gemini-3-flash-preview`, `gpt-5.4-mini` / `o3-mini`, `deepseek-r1:14b`.
-  - Hỗ trợ thêm `HeuristicOfflineProvider` để chạy kiểm thử CI và xác minh kiến trúc pipeline offline không cần API key.
+  - **Tầng Deterministic Code (0 LLM):** Đọc file (`pypdf`, `docx_reader.py` đọc bảng Word & auto-numbering), `PIIMasker`, `split_clauses` (chia điều dài `D3-1`/`D3-2`), `detect_contract_type`, `classify_clause_category`, RAG `_grade_relevance`, MCP `check_labor_rules`, và tính `safety_score` (trừ tối đa 1 lần/điều gốc).
+  - **Tầng Fast / Execution (`fast_llm`):** RAG Query Rewrite (`agentic_rag.py`), Specialist Agents (`specialists.py`), Advocate & Corporate Counsel Agents (`debate.py`) — VD: `gemini-3.5-flash-lite`, `gpt-4.1-mini` / `deepseek-flash`, `qwen2.5:7b`.
+  - **Tầng Deep Reasoning (`reasoning_llm`):** `JudgeAgent` (`debate.py`) và `FollowUpAgent` (`memory.py`) — VD: `gemini-3-flash-preview`, `gpt-5.4-mini` / `deepseek-v4-pro`, `deepseek-r1:14b`.
+  - Hệ thống chạy thuần LLM thật (`gemini`, `openai`, `ollama`, đã gỡ bỏ hoàn toàn chế độ offline heuristic trong `src/`); unit test dùng `StubLLMProvider` cô lập trong `tests/conftest.py`.
 
 ### 4.3. Yêu cầu chức năng & Phi chức năng
 
@@ -199,7 +198,7 @@ Gồm **200 điều khoản mẫu** (`S001`–`S200`, sinh tự động và ki�
 4. **Tầng 4 — Hiệu năng & Chi phí hệ thống:** `Avg Latency (ms/sample)`, `MCP Tool Success Rate`, `LLM Calls`, `Prompt/Completion Tokens` và ước tính chi phí USD.
 
 #### C. Thực nghiệm Ablation Study (4 cấu hình)
-Chạy cùng tập dữ liệu trên 4 cấu hình (`eval/run_eval.py --provider <heuristic|gemini|openai|ollama>`) để tách bạch đóng góp của từng kỹ thuật:
+Chạy cùng tập dữ liệu trên 4 cấu hình (`eval/run_eval.py --provider <gemini|openai|ollama>`) để tách bạch đóng góp của từng kỹ thuật:
 1. **`zero_shot`:** Chỉ 1 LLM, không RAG, không MCP rules, không Debate.
 2. **`simple_rag`:** RAG 1 bước (top-K), không tự đánh giá/viết lại truy vấn, không Debate.
 3. **`agentic_rag`:** Agentic RAG đầy đủ (Adaptive + Grade + Rewrite + Web fallback), không Debate/MCP rules.

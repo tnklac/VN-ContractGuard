@@ -8,15 +8,18 @@ import pytest
 from docx import Document as DocxDocument
 
 from vn_contractguard.config import Settings
+from vn_contractguard.llm.base import BaseLLMProvider
 from vn_contractguard.pipeline import ContractGuardPipeline
 
 
 @pytest.mark.asyncio
 async def test_e2e_audit_docx_file(
     tmp_path: Path,
-    offline_settings: Settings,
+    test_settings: Settings,
+    stub_llm_providers: tuple[BaseLLMProvider, BaseLLMProvider],
     sample_service_contract_text: str,
 ) -> None:
+    _ = stub_llm_providers
     docx_path = tmp_path / "service_contract.docx"
     doc = DocxDocument()
     for line in sample_service_contract_text.splitlines():
@@ -24,7 +27,7 @@ async def test_e2e_audit_docx_file(
             doc.add_paragraph(line)
     doc.save(str(docx_path))
 
-    async with ContractGuardPipeline(settings=offline_settings) as pipeline:
+    async with ContractGuardPipeline(settings=test_settings) as pipeline:
         report = await pipeline.audit_file(
             docx_path,
             user_role="freelancer",
@@ -40,10 +43,12 @@ async def test_e2e_audit_docx_file(
 @pytest.mark.asyncio
 @pytest.mark.parametrize("mode", ["zero_shot", "simple_rag", "agentic_rag", "full"])
 async def test_e2e_audit_clause_all_4_modes(
-    offline_settings: Settings,
+    test_settings: Settings,
+    stub_llm_providers: tuple[BaseLLMProvider, BaseLLMProvider],
     mode: str,
 ) -> None:
-    async with ContractGuardPipeline(settings=offline_settings) as pipeline:
+    _ = stub_llm_providers
+    async with ContractGuardPipeline(settings=test_settings) as pipeline:
         finding = await pipeline.audit_clause(
             clause_text="Công ty giữ bằng gốc đại học làm tin trong năm đầu tiên.",
             clause_id="Điều 2",
