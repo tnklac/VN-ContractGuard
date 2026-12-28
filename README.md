@@ -128,7 +128,7 @@ src/vn_contractguard/   agents/ (chuyên viên, debate), rag/, mcp_server/, llm/
 frontend/               giao diện React + Vite + Tailwind
 data/laws/              kho luật
 docs/                   tài liệu đề tài (problem.md, SPECS.md, REVIEW.md, sơ đồ pipeline, bài giảng)
-eval/                   bộ 200 câu và script đánh giá
+eval/                   script tính điểm
 tests/                  test tự động
 ```
 
@@ -157,17 +157,3 @@ uv run vn-contractguard audit hop_dong.pdf --role employee --output report.md
 uv run vn-contractguard mcp-info
 uv run python -m vn_contractguard.mcp_server.server   # chạy MCP server qua stdio
 ```
-
-**Đánh giá 4 chế độ** (`zero_shot`, `simple_rag`, `agentic_rag`, `full`) với LLM thật (`gemini`, `openai`, hoặc `ollama`):
-
-```bash
-# Chạy thử 20 câu phân tầng trước để kiểm tra chi phí & tốc độ
-uv run python eval/run_eval.py --provider openai --limit 20 --output-suffix _thu
-
-# Hoặc chạy với Gemini (có delay tránh giới hạn RPM gói miễn phí)
-uv run python eval/run_eval.py --provider gemini --limit 20 --concurrency 1 --delay 2.5 --output-suffix _gemini20
-```
-
-Kết quả được lưu trong `eval/results/`. Chạy toàn bộ 200 câu với API trả phí sẽ tốn token, nên kiểm tra trước với `--limit 20`.
-
-> Các file kết quả đang có trong `eval/results/` là số cũ: `eval_report.md` đo bằng chế độ offline đã bỏ, `eval_report_gemini.md` chỉ chạy 6 câu. Cần chạy lại để có số của bản hiện tại.

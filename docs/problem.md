@@ -124,30 +124,7 @@ Code đếm từ khóa để phân điều khoản. Một agent có thể nhận
 | Tranh luận và phân xử | Tra kho luật và đánh giá độ sát của kết quả |
 | Trả lời câu hỏi thêm | Kiểm tra số liệu, tính điểm an toàn |
 
-## 5. Đánh giá
-
-**Bộ dữ liệu:** 200 điều khoản trong `eval/dataset_200.json`.
-
-| Nhãn | Số mẫu | Trong đó |
-|---|---|---|
-| Trái luật | 70 | 28 mẫu viết bằng lời đời thường, để thử khả năng viết lại câu hỏi |
-| Bất lợi | 50 | |
-| An toàn | 80 | 30 mẫu dễ bị báo oan, ví dụ thử việc 180 ngày cho giám đốc |
-
-**So sánh 4 cấu hình** để thấy đóng góp của từng kỹ thuật:
-
-| Cấu hình | Tra luật | Tự tra lại | Kiểm tra số liệu | Tranh luận |
-|---|:-:|:-:|:-:|:-:|
-| `zero_shot` | | | | |
-| `simple_rag` | ✓ | | | |
-| `agentic_rag` | ✓ | ✓ | | |
-| `full` | ✓ | ✓ | ✓ | ✓ |
-
-**Chỉ số chính:** F1 của nhãn "trái luật", Macro-F1 của 3 nhãn, tỷ lệ báo oan và độ chính xác của trích dẫn.
-
-> Kết quả đang lưu trong `eval/results/` là của phiên bản cũ. Cần chạy lại trước khi dùng làm số liệu cho bản hiện tại.
-
-## 6. Hạn chế và hướng phát triển
+## 5. Hạn chế và hướng phát triển
 
 - **Phân điều khoản bằng từ khóa có thể nhầm nhóm.** Để giảm ảnh hưởng, mọi agent đều được dặn xét cả nội dung ngoài chuyên môn, và công cụ kiểm tra số liệu chạy cho mọi điều khoản.
 - **Chưa phát hiện mâu thuẫn giữa hai điều khoản**, vì mỗi điều được xét riêng. Có thể thêm một bước đối chiếu chéo trước khi làm báo cáo.

@@ -41,11 +41,11 @@ VN-ContractGuard/
 │   ├── llm/                 Gemini, OpenAI/DeepSeek, Ollama
 │   ├── models.py            kiểu dữ liệu dùng chung
 │   ├── config.py            đọc cấu hình từ .env
-│   ├── pipeline.py          gói toàn bộ luồng cho API, CLI và eval
+│   ├── pipeline.py          gói toàn bộ luồng cho API và CLI
 │   ├── api.py               web backend
 │   └── cli.py               lệnh vn-contractguard
 ├── frontend/                giao diện web
-├── eval/                    bộ 200 câu, script đánh giá, kết quả
+├── eval/                    script tính điểm
 ├── tests/                   test tự động
 └── docs/                    tài liệu
 ```
@@ -62,7 +62,7 @@ VN-ContractGuard/
 | `RAGStrategy` | `NO_RETRIEVAL`, `SIMPLE_RAG`, `AGENTIC_RAG` |
 
 - **`Clause`**: một điều khoản, gồm `clause_id`, `title`, `text`, `category`, `context`. `context` là tên hợp đồng và chức danh, gửi kèm mọi điều vì thường chỉ được ghi ở một chỗ.
-- **`LegalCitation`**: một căn cứ pháp lý. `citation_key` có dạng `BLLĐ 2019 - Điều 25`, dùng khi chấm điểm trích dẫn.
+- **`LegalCitation`**: một căn cứ pháp lý. `citation_key` có dạng `BLLĐ 2019 - Điều 25`.
 - **`ClauseFinding`**: kết quả của một điều khoản, gồm nhãn, mức độ, căn cứ, câu đề xuất sửa, độ tin cậy và `debate_summary` nếu có tranh luận.
 - **`AuditReport`**: báo cáo cuối, gồm điểm, số điều mỗi loại, danh sách `ClauseFinding`, nội dung còn thiếu, `reasoning_trace` và `metrics`.
 
@@ -83,7 +83,7 @@ Bốn bước chạy lần lượt:
 
 **Mức rủi ro:** `HIGH` nếu có điều `ILLEGAL` hoặc điểm dưới 60; `MEDIUM` nếu có điều `UNFAVORABLE` hoặc điểm dưới 85; còn lại là `LOW`.
 
-**Bốn chế độ chạy.** Web luôn dùng `full`, các chế độ khác dùng cho CLI, API và đánh giá.
+**Bốn chế độ chạy.** Web luôn dùng `full`, các chế độ khác chọn được qua CLI hoặc API.
 
 | `mode` | `search_law_db` | Tự tra lại | `check_labor_rules` | Tranh luận |
 |---|:-:|:-:|:-:|:-:|
@@ -96,7 +96,7 @@ Bốn bước chạy lần lượt:
 
 ### Client (`mcp_client.py`)
 
-- `MCPClientWrapper` khởi động server ở tiến trình riêng và giao tiếp qua `stdio`. Web, CLI và eval đều đi qua đây, **không có đường gọi thẳng hàm**.
+- `MCPClientWrapper` khởi động server ở tiến trình riêng và giao tiếp qua `stdio`. Web và CLI đều đi qua đây, **không có đường gọi thẳng hàm**.
 - Web giữ một kết nối dùng chung. Mỗi lần rà soát có bộ đếm lượt gọi riêng.
 - Mất kết nối thì dừng rà soát và báo lỗi.
 - Code quyết định gọi công cụ nào, không phải LLM.
@@ -178,14 +178,6 @@ Code rút con số và dấu hiệu từ câu chữ, rồi so với luật. Vi p
 | `TAVILY_API_KEY` | Không bắt buộc, dùng để tìm văn bản cập nhật trên web |
 | `MAX_RAG_RETRIES`, `MAX_DEBATE_ROUNDS` | Mặc định đều là 2 |
 
-## 9. Kiểm thử và đánh giá
+## 9. Kiểm thử
 
-- **Test (`tests/`):** dùng `StubLLMProvider` thay cho AI thật nên không tốn tiền. Phần gọi công cụ vẫn chạy qua MCP server thật.
-- **Đánh giá (`eval/run_eval.py`):** chạy 4 chế độ trên `dataset_200.json`, ghi kết quả vào `eval/results/`.
-
-| Nhóm chỉ số | Gồm |
-|---|---|
-| Phân loại | Precision, Recall, F1 của `ILLEGAL`; Macro-F1; tỷ lệ báo oan trên mẫu `SAFE` |
-| Trích dẫn | Precision, Recall, F1, tỷ lệ khớp hoàn toàn |
-| Tự sửa | Tỷ lệ tự sửa, mức tăng Macro-F1 so với `simple_rag` |
-| Vận hành | Thời gian mỗi mẫu, tỷ lệ gọi MCP thành công, số lượt gọi LLM, số token |
+Test trong `tests/` dùng `StubLLMProvider` thay cho AI thật nên không tốn tiền. Phần gọi công cụ vẫn chạy qua MCP server thật.
