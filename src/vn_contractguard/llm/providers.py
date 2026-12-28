@@ -238,7 +238,7 @@ class HeuristicOfflineProvider(BaseLLMProvider):
             return self._rewrite_query(prompt)
 
         if json_mode or "json" in combined:
-            return json.dumps(self._analyze_json(prompt, combined), ensure_ascii=False)
+            return json.dumps(self._analyze_json(prompt.lower()), ensure_ascii=False)
 
         return self._generate_text_response(prompt, combined)
 
@@ -269,9 +269,9 @@ class HeuristicOfflineProvider(BaseLLMProvider):
         return re.sub(r"\s+", " ", prompt).strip()[:200]
 
     @staticmethod
-    def _analyze_json(prompt: str, combined: str) -> dict[str, Any]:
-        # Scan the clause only: statutory text after this marker also contains signal phrases
-        combined = combined.split("căn cứ pháp lý")[0]
+    def _analyze_json(prompt: str) -> dict[str, Any]:
+        # Scan the clause only: the system prompt and the statutory text also contain signal phrases
+        combined = prompt.split("căn cứ pháp lý")[0]
         violation_type = "SAFE"
         severity = "LOW"
         confidence = 0.85

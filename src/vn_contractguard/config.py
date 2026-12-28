@@ -32,7 +32,6 @@ class Settings(BaseSettings):
 
     max_rag_retries: int = Field(default=2, ge=0, le=5)
     max_debate_rounds: int = Field(default=2, ge=1, le=5)
-    mcp_transport: Literal["in_process", "stdio"] = "in_process"
 
     laws_dir: Path = Field(default_factory=lambda: _PROJECT_ROOT / "data" / "laws")
 

@@ -113,8 +113,9 @@ Hợp đồng
 ```
 
 - **Agentic RAG:** tự chọn cách tra luật. Kết quả chưa sát thì viết lại câu hỏi rồi tra lại, tối đa 2 lần.
+- **5 chuyên viên AI:** mỗi điều giao cho một chuyên viên theo từ khóa. Cả năm dùng chung một mô hình, khác nhau ở phần hướng dẫn chuyên môn.
 - **Debate có chọn lọc:** chỉ mở khi điều khoản bị gắn nhãn xấu hoặc AI chưa chắc chắn. Judge chỉ được trích điều luật có trong kho. Không có điều nào áp dụng trực tiếp thì không kết luận "trái luật".
-- **MCP:** cung cấp 4 công cụ (tra luật, tra văn bản cập nhật, kiểm tra số liệu, xuất báo cáo), 3 tài nguyên và 1 prompt mẫu.
+- **MCP:** cung cấp 4 công cụ (tra luật, tra văn bản cập nhật, kiểm tra số liệu, xuất báo cáo), 3 tài nguyên và 1 prompt mẫu. Server chạy ở tiến trình riêng, mọi lượt gọi công cụ đều qua giao thức MCP (`stdio`).
 - **Kho luật:** 63 mục trong `data/laws/`, gồm Bộ luật Lao động 2019, Bộ luật Dân sự 2015, Luật Thương mại 2005 và các văn bản liên quan.
 
 Chi tiết thiết kế nằm trong [SPECS.md](SPECS.md), mô tả bài toán trong [problem.md](problem.md).

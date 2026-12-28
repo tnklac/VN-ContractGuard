@@ -2,16 +2,23 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+
 import pytest
 from fastapi.testclient import TestClient
 
 from vn_contractguard.api import app
 
 
-def test_api_health_and_samples(monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.fixture
+def client(monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
+    """Run the app with its lifespan, so requests go through a real MCP server process."""
     monkeypatch.setenv("LLM_PROVIDER", "heuristic")
-    client = TestClient(app)
+    with TestClient(app) as test_client:
+        yield test_client
 
+
+def test_api_health_and_samples(client: TestClient) -> None:
     res = client.get("/api/health")
     assert res.status_code == 200
     body = res.json()
@@ -28,11 +35,8 @@ def test_api_health_and_samples(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_api_audit_text_followup_and_export(
     sample_labor_contract_text: str,
-    monkeypatch: pytest.MonkeyPatch,
+    client: TestClient,
 ) -> None:
-    monkeypatch.setenv("LLM_PROVIDER", "heuristic")
-    client = TestClient(app)
-
     audit_res = client.post(
         "/api/audit/text",
         json={
@@ -49,6 +53,8 @@ def test_api_audit_text_followup_and_export(
     assert session_id
     assert data["report"]["illegal_count"] >= 1
     assert data["report"]["pii_masked_count"] >= 3
+    assert data["report"]["metrics"]["mcp_calls_total"] > 0
+    assert data["report"]["metrics"]["mcp_calls_success"] == data["report"]["metrics"]["mcp_calls_total"]
 
     followup_res = client.post(
         f"/api/sessions/{session_id}/followup",
@@ -70,11 +76,8 @@ def test_api_audit_text_followup_and_export(
 
 def test_api_audit_file_upload_and_reject_bad_ext(
     sample_labor_contract_text: str,
-    monkeypatch: pytest.MonkeyPatch,
+    client: TestClient,
 ) -> None:
-    monkeypatch.setenv("LLM_PROVIDER", "heuristic")
-    client = TestClient(app)
-
     bad_res = client.post(
         "/api/audit/file",
         files={"file": ("evil.exe", b"binary", "application/octet-stream")},

@@ -5,13 +5,12 @@ from __future__ import annotations
 import pytest
 
 from vn_contractguard.config import Settings
-from vn_contractguard.mcp_client import MCPClientWrapper
 
 
 @pytest.fixture
 def offline_settings() -> Settings:
     """Return Settings configured for deterministic offline heuristic mode."""
-    return Settings(llm_provider="heuristic", mcp_transport="in_process")
+    return Settings(llm_provider="heuristic")
 
 
 @pytest.fixture
@@ -41,9 +40,3 @@ def sample_service_contract_text() -> str:
         "Điều 3. Phạt vi phạm hợp đồng thương mại\n"
         "Nếu Bên B chậm tiến độ sẽ bị phạt 15% giá trị phần nghĩa vụ bị vi phạm.\n"
     )
-
-
-@pytest.fixture
-def mcp_client() -> MCPClientWrapper:
-    """Fast in-process MCPClientWrapper fixture."""
-    return MCPClientWrapper(transport="in_process")
