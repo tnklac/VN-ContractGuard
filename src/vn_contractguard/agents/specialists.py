@@ -186,12 +186,17 @@ class SpecialistDispatcher:
             if self.mcp_client is not None:
                 rule_check = await self.mcp_client.call_tool(
                     "check_labor_rules",
-                    {"clause_text": clause.text, "contract_type": resolved_ct},
+                    {
+                        "clause_text": clause.text,
+                        "contract_type": resolved_ct,
+                        "contract_context": clause.context,
+                    },
                 )
             else:
                 rule_check = extract_and_check_clause(
                     clause.text,
                     contract_type=resolved_ct,
+                    contract_context=clause.context,
                 )
             rule_violations = rule_check.get("violations", [])
             trace.append(
@@ -208,6 +213,7 @@ class SpecialistDispatcher:
             f"Vai trò người dùng: {user_role}\n"
             f"Loại hợp đồng: {contract_type}\n"
             f"Nhóm điều khoản: {clause.category}\n"
+            f"{clause.context_note}"
             f"Điều khoản ({clause.clause_id}):\n{clause.text}\n\n"
             f"Căn cứ pháp lý truy xuất được:\n{citations_context or 'Không có'}\n\n"
             f"{LABEL_GUIDE}\n\n"
@@ -334,6 +340,7 @@ class SpecialistDispatcher:
     ) -> SpecialistOutput:
         prompt = (
             f"Vai trò: {user_role} | Loại HĐ: {contract_type}\n"
+            f"{clause.context_note}"
             f"Điều khoản ({clause.clause_id}): {clause.text}\n\n"
             f"{LABEL_GUIDE}\n\n"
             "Trả về JSON: violation_type (ILLEGAL|UNFAVORABLE|SAFE), "

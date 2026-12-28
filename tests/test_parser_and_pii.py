@@ -292,3 +292,14 @@ def test_long_intro_before_short_sections_does_not_loop() -> None:
     text = f"Điều 1. Chung\n{_LONG}{_LONG}\n1.1 Ngắn thôi.\n1.2 Cũng ngắn thôi."
     joined = "\n".join(c.text for c in split_clauses(text))
     assert joined.count("1.1 Ngắn") == joined.count("1.2 Cũng") == 1
+
+
+def test_clauses_know_the_contract_name_and_job_title() -> None:
+    clauses = split_clauses(
+        "CÔNG TY ABC\nHỢP ĐỒNG THỬ VIỆC\nSố: 01/HĐTV\n"
+        "- Căn cứ Bộ luật Lao động 2019;\nĐại diện: Ông B, chức vụ: Giám đốc\n"
+        "Điều 1. Công việc\n1.1. Chức danh chuyên môn: Kỹ sư phần mềm\n"
+        "Điều 2. Tiền lương\nMức lương: 70% mức lương chính thức.\n"
+    )
+    expected = "HỢP ĐỒNG THỬ VIỆC\n1.1. Chức danh chuyên môn: Kỹ sư phần mềm"
+    assert [c.context for c in clauses] == [expected, expected]

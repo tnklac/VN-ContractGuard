@@ -93,12 +93,14 @@ def check_labor_rules(
     terminates_pregnant_or_nursing: bool = False,
     clause_text: str | None = None,
     contract_type: str = "labor_contract",
+    contract_context: str = "",
 ) -> dict[str, Any]:
     """Check deterministic statutory thresholds under BLLĐ 2019 and LTM 2005."""
     if clause_text is not None:
         return extract_and_check_clause(
             clause_text=clause_text,
             contract_type=contract_type,
+            contract_context=contract_context,
         )
     return _check_labor_rules(
         probation_days=probation_days,

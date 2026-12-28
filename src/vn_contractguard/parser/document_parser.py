@@ -352,6 +352,18 @@ def _build_clauses(
     ]
 
 
+_CONTRACT_NAME_RE = re.compile(r"(?im)^[^\w\n]*((?:hợp đồng|th[oỏ][aả] thuận)\s+[^\n]{2,80})")
+_JOB_TITLE_RE = re.compile(r"(?im)^.*(?:chức danh|vị trí|chức vụ).*$")
+
+
+def _extract_contract_context(intro: str, body: str) -> str:
+    """Contract name and job title: facts every clause depends on but only one place states."""
+    name = _CONTRACT_NAME_RE.search(intro)
+    job = _JOB_TITLE_RE.search(body)
+    parts = [name.group(1) if name else "", job.group(0)[:200] if job else ""]
+    return "\n".join(" ".join(p.split()) for p in parts if p)
+
+
 @dataclass
 class _Header:
     """Start of a top-level clause: "Điều 3. Tiền lương" or "3. Tiền lương"."""
@@ -430,4 +442,7 @@ def split_clauses(text: str) -> list[Clause]:
         used_ids.add(clause_id)
         heading, _, body = clean_text[header.start : end].strip().partition("\n")
         clauses += _build_clauses(clause_id, header.label, header.title, heading, body)
-    return clauses
+
+    first = headers[0].start
+    context = _extract_contract_context(clean_text[:first], clean_text[first:])
+    return [clause.model_copy(update={"context": context}) for clause in clauses]
