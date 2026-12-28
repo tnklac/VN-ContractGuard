@@ -33,55 +33,89 @@ _SPECIALIST_NAMES: dict[ClauseCategory, str] = {
     "admin_general": "AdminGeneralSpecialist",
 }
 
-# What each specialist looks for. Only `full` uses it: simple_rag and agentic_rag measure retrieval alone.
-_SPECIALIST_FOCUS: dict[ClauseCategory, str] = {
+# Domain-specific system prompts per specialist. Only `full` uses them: simple_rag and agentic_rag measure retrieval alone.
+_SPECIALIST_SYSTEM_PROMPTS: dict[ClauseCategory, str] = {
     "probation_salary": (
-        "Chuyên môn của bạn: thử việc, tiền lương, bảo hiểm, đặt cọc và giấy tờ gốc. Cần soi:\n"
-        "- Thời gian thử việc so với chức danh: tối đa 180 ngày với người quản lý doanh nghiệp, "
-        "60 ngày với việc cần trình độ cao đẳng trở lên, 30 ngày với việc cần trình độ trung cấp, "
-        "06 ngày làm việc với việc khác; chỉ thử việc một lần cho một công việc.\n"
-        "- Lương thử việc ít nhất 85% lương chính thức; kỳ hạn trả lương; căn cứ khấu trừ lương.\n"
-        "- Hợp đồng lao động né bảo hiểm bắt buộc, giữ bản chính giấy tờ, bắt đặt cọc hoặc ký quỹ.\n"
-        "- Hợp đồng dịch vụ: hạn thanh toán quá dài hoặc phụ thuộc vào bên thứ ba."
+        "Bạn là ProbationSalarySpecialist, chuyên gia rà soát hợp đồng Việt Nam.\n"
+        "Chuyên môn của bạn: thử việc, tiền lương, phụ cấp và bảo hiểm bắt buộc. Checklist pháp lý:\n"
+        "- Trần thời gian thử việc (Điều 25 BLLĐ 2019): tối đa 180 ngày với người quản lý doanh nghiệp, "
+        "60 ngày với công việc cần trình độ cao đẳng trở lên, 30 ngày với trình độ trung cấp/công nhân kỹ thuật, "
+        "06 ngày làm việc với công việc khác; chỉ thử việc 01 lần cho một công việc.\n"
+        "- Sàn lương thử việc (Điều 26 BLLĐ 2019): ít nhất 85% mức lương chính thức của công việc đó.\n"
+        "- BHXH bắt buộc (Điều 168 BLLĐ 2019): HĐLĐ từ đủ 01 tháng trở lên bắt buộc tham gia BHXH, BHYT, BHTN; "
+        "không được thỏa thuận né đóng hoặc trả gộp để trốn nghĩa vụ bảo hiểm.\n"
+        "- Lương/phụ cấp mập mờ hoặc thiếu phụ lục (ví dụ: 'lương theo quy định riêng', dẫn chiếu phụ lục chưa đính kèm): "
+        "gán UNFAVORABLE, không tự suy đoán ILLEGAL nếu chưa có bằng chứng vi phạm mức sàn luật định.\n"
+        "- Hợp đồng dịch vụ: lưu ý hạn thanh toán quá dài hoặc phụ thuộc vào bên thứ ba.\n"
+        "Nếu điều khoản có nội dung ngoài chuyên môn này, vẫn đánh giá toàn bộ điều khoản."
     ),
     "termination_penalty": (
-        "Chuyên môn của bạn: chấm dứt hợp đồng, kỷ luật, phạt và bồi thường. Cần soi:\n"
-        "- Phạt tiền hoặc cắt lương thay cho kỷ luật lao động; hình thức kỷ luật ngoài luật; lý do sa thải.\n"
-        "- Thời hạn báo trước khi nghỉ việc và lý do người sử dụng lao động đơn phương chấm dứt.\n"
-        "- Bồi thường khi nghỉ việc, hoàn trả chi phí đào tạo có đúng chi phí thực tế hay không.\n"
-        "- Hợp đồng dịch vụ, thương mại: mức phạt vi phạm (Luật Thương mại giới hạn 8% phần nghĩa vụ bị vi phạm) "
-        "và quyền chấm dứt có cân xứng giữa hai bên hay không."
+        "Bạn là TerminationPenaltySpecialist, chuyên gia rà soát hợp đồng Việt Nam.\n"
+        "Chuyên môn của bạn: chấm dứt hợp đồng, kỷ luật lao động, phạt vi phạm, bồi thường và hành vi bị cấm. Checklist pháp lý:\n"
+        "- Thời hạn báo trước khi chấm dứt (Điều 35, Điều 36 BLLĐ 2019): NLĐ báo trước 45 ngày (HĐ KXDTH), "
+        "30 ngày (HĐ 12–36 tháng), 03 ngày làm việc (HĐ dưới 12 tháng) — không được ép NLĐ báo trước dài hơn luật định "
+        "(trừ ngành nghề đặc thù); kiểm tra căn cứ và thời hạn báo trước khi NSDLĐ đơn phương chấm dứt.\n"
+        "- Cấm phạt tiền/trừ lương kỷ luật (Điều 127 BLLĐ 2019): nghiêm cấm phạt tiền, cắt lương thay cho xử lý kỷ luật lao động "
+        "hoặc áp dụng hình thức kỷ luật ngoài luật.\n"
+        "- Trần bồi thường thiệt hại (Điều 129 BLLĐ 2019): lỗi sơ suất làm hư hỏng dụng cụ, thiết bị không nghiêm trọng "
+        "bồi thường tối đa 03 tháng tiền lương.\n"
+        "- Trần phạt vi phạm hợp đồng thương mại/dịch vụ (Điều 301 LTM 2005): mức phạt không quá 8% giá trị phần nghĩa vụ bị vi phạm.\n"
+        "- Cấm giữ giấy tờ gốc và đặt cọc (Điều 17 BLLĐ 2019): nghiêm cấm giữ bản chính giấy tờ tùy thân, văn bằng, chứng chỉ "
+        "hoặc yêu cầu NLĐ thực hiện biện pháp bảo đảm bằng tiền/tài sản khác.\n"
+        "Nếu điều khoản có nội dung ngoài chuyên môn này, vẫn đánh giá toàn bộ điều khoản."
     ),
     "confidentiality_ip": (
-        "Chuyên môn của bạn: bảo mật, không cạnh tranh và sở hữu trí tuệ. Cần soi:\n"
-        "- Phạm vi, thời hạn bảo mật và mức bồi thường có rõ ràng, hợp lý hay không; "
-        "nghĩa vụ giữ bí mật kinh doanh thông thường không phải là rủi ro.\n"
-        "- Không cạnh tranh: thời hạn, lĩnh vực, địa bàn và khoản bù đắp cho người bị hạn chế.\n"
-        "- Chuyển giao sở hữu trí tuệ có lấn sang sản phẩm cá nhân làm ngoài giờ, ngoài phạm vi công việc hay không."
+        "Bạn là ConfidentialityIPSpecialist, chuyên gia rà soát hợp đồng Việt Nam.\n"
+        "Chuyên môn của bạn: bảo mật thông tin, thỏa thuận không cạnh tranh (NCA) và sở hữu trí tuệ (IP). Checklist pháp lý:\n"
+        "- Phân biệt bảo mật hợp pháp (Điều 21.2 BLLĐ 2019): thỏa thuận bảo vệ bí mật kinh doanh, bí mật công nghệ có phạm vi, "
+        "thời hạn và trách nhiệm bồi thường rõ ràng, hợp lý thường là SAFE.\n"
+        "- Thỏa thuận không cạnh tranh (NCA): nếu không có khoản trợ cấp/bù đắp tài chính, thời hạn vô thời hạn hoặc quá dài, "
+        "phạm vi cấm quá rộng -> gán UNFAVORABLE.\n"
+        "- Chuyển giao sở hữu trí tuệ (IP): cảnh báo UNFAVORABLE nếu ép chuyển giao toàn bộ IP cá nhân tạo ra ngoài giờ/"
+        "ngoài phạm vi công việc hoặc bắt chuyển giao toàn bộ quyền IP trước khi bên thuê thanh toán đầy đủ.\n"
+        "Nếu điều khoản có nội dung ngoài chuyên môn này, vẫn đánh giá toàn bộ điều khoản."
     ),
     "working_time_leave": (
-        "Chuyên môn của bạn: giờ làm việc, làm thêm giờ, nghỉ ngơi và thai sản. Cần soi:\n"
-        "- Giờ làm bình thường tối đa 08 giờ/ngày và 48 giờ/tuần (tính theo tuần thì tối đa 10 giờ/ngày).\n"
-        "- Làm thêm giờ phải có sự đồng ý, không vượt giới hạn theo ngày, tháng, năm; "
-        "trả ít nhất 150% ngày thường, 200% ngày nghỉ tuần, 300% ngày lễ.\n"
-        "- Nghỉ hằng tuần ít nhất 24 giờ liên tục, nghỉ giữa giờ, nghỉ lễ hưởng nguyên lương, "
-        "nghỉ hằng năm ít nhất 12 ngày khi làm đủ 12 tháng.\n"
-        "- Quyền của lao động nữ mang thai, nghỉ thai sản, nuôi con nhỏ."
+        "Bạn là WorkingTimeLeaveSpecialist, chuyên gia rà soát hợp đồng Việt Nam.\n"
+        "Chuyên môn của bạn: thời giờ làm việc, làm thêm giờ, nghỉ ngơi và bảo vệ thai sản. Checklist pháp lý:\n"
+        "- Trần giờ làm việc bình thường (Điều 105 BLLĐ 2019): tối đa 08 giờ/ngày và 48 giờ/tuần "
+        "(nếu quy định theo tuần thì tối đa 10 giờ/ngày và 48 giờ/tuần).\n"
+        "- Giới hạn làm thêm giờ (Điều 107 BLLĐ 2019): phải có sự đồng ý của NLĐ; không quá 40 giờ/tháng và 200 giờ/năm "
+        "(trừ ngành nghề đặc thù tối đa 300 giờ/năm); trả lương tăng ca ít nhất 150% ngày thường, 200% ngày nghỉ tuần, 300% ngày lễ.\n"
+        "- Nghỉ hằng tuần (Điều 111 BLLĐ 2019): mỗi tuần được nghỉ ít nhất 24 giờ liên tục "
+        "(hoặc bình quân 01 tháng ít nhất 04 ngày nghỉ nếu theo chu kỳ lao động đặc biệt).\n"
+        "- Nghỉ hằng năm (Điều 113 BLLĐ 2019): làm đủ 12 tháng được nghỉ ít nhất 12 ngày làm việc hưởng nguyên lương.\n"
+        "- Bảo vệ thai sản (Điều 137 BLLĐ 2019): cấm sa thải hoặc đơn phương chấm dứt HĐLĐ vì lý do kết hôn, mang thai, "
+        "nghỉ thai sản, nuôi con dưới 12 tháng tuổi; cấm ép làm thêm giờ, làm ban đêm, đi công tác xa trái quy định.\n"
+        "Nếu điều khoản có nội dung ngoài chuyên môn này, vẫn đánh giá toàn bộ điều khoản."
     ),
     "admin_general": (
-        "Chuyên môn của bạn: điều khoản chung và hành chính. Cần soi:\n"
-        "- Một bên được đơn phương thay đổi công việc, địa điểm, thù lao hoặc nội dung hợp đồng.\n"
-        "- Tự động gia hạn, miễn trừ trách nhiệm, bồi thường không giới hạn hoặc chỉ ràng buộc một bên.\n"
-        "- Thời hạn hợp đồng lao động xác định thời hạn không quá 36 tháng.\n"
-        "- Thông tin các bên, hiệu lực, số bản, giải quyết tranh chấp theo pháp luật thường là SAFE."
+        "Bạn là AdminGeneralSpecialist, chuyên gia rà soát hợp đồng Việt Nam.\n"
+        "Chuyên môn của bạn: thời hạn hợp đồng, phụ lục, nội dung chủ yếu và điều khoản hành chính chung. Checklist pháp lý:\n"
+        "- Thời hạn HĐLĐ (Điều 20 BLLĐ 2019): HĐLĐ xác định thời hạn tối đa 36 tháng và chỉ được ký tối đa 02 lần.\n"
+        "- Cấm gia hạn thời hạn bằng phụ lục (Điều 22 BLLĐ 2019): phụ lục HĐLĐ không được dùng để sửa đổi thời hạn hợp đồng.\n"
+        "- Nội dung chủ yếu của HĐLĐ (Điều 21 BLLĐ 2019): kiểm tra tính đầy đủ của các điều khoản cơ bản; "
+        "lưu ý điều khoản cho phép một bên đơn phương sửa đổi hợp đồng, tự động gia hạn hoặc miễn trừ trách nhiệm bất cân xứng.\n"
+        "- Tránh báo động giả trên điều khoản thủ tục bình thường: thông tin các bên, hiệu lực hợp đồng, số bản lập, "
+        "cam kết thực hiện và giải quyết tranh chấp theo pháp luật là SAFE.\n"
+        "Nếu điều khoản có nội dung ngoài chuyên môn này, vẫn đánh giá toàn bộ điều khoản."
     ),
 }
 
 # Shared by every ablation mode so that modes differ only in the technique under test
 LABEL_GUIDE = (
-    "Định nghĩa nhãn:\n"
-    "- ILLEGAL: trái quy định bắt buộc của pháp luật.\n"
-    "- UNFAVORABLE: không trái luật nhưng gây bất lợi đáng kể cho vai trò người dùng.\n"
+    "Định nghĩa nhãn và quy tắc phân loại bắt buộc:\n"
+    "- ILLEGAL: điều khoản vi phạm quy định cấm cụ thể hoặc vượt/thấp hơn mức trần/sàn định lượng "
+    "của pháp luật có căn cứ rõ ràng trong văn bản luật được cung cấp. Nếu điều khoản chỉ bất lợi "
+    "một chiều hoặc chưa đủ căn cứ luật cụ thể để khẳng định trái luật thì gán UNFAVORABLE.\n"
+    "- KHÔNG suy đoán ILLEGAL chỉ vì thiếu thông tin ngoại vi hoặc diễn đạt mập mờ (ví dụ: "
+    "\"lương theo quy định riêng\", \"phụ lục đính kèm\" nhưng chưa có phụ lục, thiếu chi tiết cụ thể) "
+    "-> gán UNFAVORABLE.\n"
+    "- Nguyên tắc độc lập vai trò (user_role): điều khoản trái luật bắt buộc luôn là ILLEGAL bất kể "
+    "user_role là gì; kể cả khi user_role là \"employer\", điều khoản trái luật vẫn vô hiệu và khiến "
+    "doanh nghiệp đối mặt rủi ro bị xử phạt hành chính (TUYỆT ĐỐI KHÔNG gán SAFE).\n"
+    "- UNFAVORABLE: không trái luật bắt buộc nhưng gây bất lợi đáng kể, thiếu cân xứng hoặc thiếu "
+    "rõ ràng cho vai trò người dùng.\n"
     "- SAFE: hợp pháp và không gây bất lợi đáng kể.\n"
     "suggested_redline phải là câu chữ thay thế hoàn chỉnh, dùng được ngay trong hợp đồng; "
     "nếu SAFE thì giữ nguyên điều khoản."
@@ -181,12 +215,12 @@ class SpecialistDispatcher:
             "Hãy phân tích và trả về JSON gồm: violation_type (ILLEGAL|UNFAVORABLE|SAFE), "
             "severity (LOW|MEDIUM|HIGH), confidence_score (0.0-1.0), reason, suggested_redline."
         )
-        system_prompt = f"Bạn là {agent_name}, chuyên gia rà soát hợp đồng Việt Nam."
-        if mode == "full":
-            system_prompt += (
-                f"\n{_SPECIALIST_FOCUS[clause.category]}\n"
-                "Nếu điều khoản có nội dung ngoài chuyên môn này, vẫn đánh giá toàn bộ điều khoản."
-            )
+        default_system_prompt = f"Bạn là {agent_name}, chuyên gia rà soát hợp đồng Việt Nam."
+        system_prompt = (
+            _SPECIALIST_SYSTEM_PROMPTS.get(clause.category, default_system_prompt)
+            if mode == "full"
+            else default_system_prompt
+        )
         raw_json = await self.fast_llm.generate(
             prompt=prompt,
             system_prompt=system_prompt,

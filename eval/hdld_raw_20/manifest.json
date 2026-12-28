@@ -1,0 +1,525 @@
+[
+  {
+    "id": "HD01",
+    "file": "raw/HD01.pdf",
+    "label": "UNFAVORABLE",
+    "page_count": 2,
+    "source_url": "https://syt.angiang.gov.vn/Lists/TinTuc/Attachments/6686/B%E1%BA%A2N%20T%E1%BB%B0%20CB%20KSK%20PK%C4%90K%20AN%20HO%C3%80.pdf#page=42",
+    "source_start": 42,
+    "source_end": 43,
+    "ground_truth_label": "UNFAVORABLE",
+    "ground_truth_severity": "MEDIUM",
+    "user_role": "employee",
+    "evidence_pages": [
+      1,
+      2
+    ],
+    "clause_id": "Điều 2–3",
+    "expected_citations": [
+      "BLLĐ 2012 - Điều 23",
+      "BLLĐ 2012 - Điều 104"
+    ],
+    "notes": "Lịch 48 giờ/tuần không vượt ngưỡng thông thường. Bản scan dẫn sang thỏa thuận riêng mà không thể hiện số tiền lương.",
+    "needs_review": true,
+    "review_reason": "Cần bản thỏa thuận lương kèm theo để xác định đủ nội dung về tiền lương.",
+    "annotation_status": "ai_provisional",
+    "source_sha256": "7dcbbc275faabd7a089b3e93d51596395792aaa27cdbcf1291fc250cdcefbaaf"
+  },
+  {
+    "id": "HD02",
+    "file": "raw/HD02.pdf",
+    "label": "UNFAVORABLE",
+    "page_count": 2,
+    "source_url": "https://syt.angiang.gov.vn/Lists/TinTuc/Attachments/6686/B%E1%BA%A2N%20T%E1%BB%B0%20CB%20KSK%20PK%C4%90K%20AN%20HO%C3%80.pdf#page=49",
+    "source_start": 49,
+    "source_end": 50,
+    "ground_truth_label": "UNFAVORABLE",
+    "ground_truth_severity": "MEDIUM",
+    "user_role": "employee",
+    "evidence_pages": [
+      1,
+      2
+    ],
+    "clause_id": "Điều 2–3",
+    "expected_citations": [
+      "BLLĐ 2012 - Điều 23",
+      "BLLĐ 2012 - Điều 104"
+    ],
+    "notes": "Lịch 24 giờ/tuần. Lương dẫn chiếu tài liệu khác và dùng hai cơ sở 26 hoặc 27 ngày công, chưa rõ cách chọn.",
+    "needs_review": true,
+    "review_reason": "Cần bản thỏa thuận lương kèm theo để xác định đủ nội dung về tiền lương.",
+    "annotation_status": "ai_provisional",
+    "source_sha256": "7dcbbc275faabd7a089b3e93d51596395792aaa27cdbcf1291fc250cdcefbaaf"
+  },
+  {
+    "id": "HD03",
+    "file": "raw/HD03.pdf",
+    "label": "ILLEGAL",
+    "page_count": 2,
+    "source_url": "https://syt.angiang.gov.vn/Lists/TinTuc/Attachments/6686/B%E1%BA%A2N%20T%E1%BB%B0%20CB%20KSK%20PK%C4%90K%20AN%20HO%C3%80.pdf#page=54",
+    "source_start": 54,
+    "source_end": 55,
+    "ground_truth_label": "ILLEGAL",
+    "ground_truth_severity": "HIGH",
+    "user_role": "employee",
+    "evidence_pages": [
+      1,
+      2
+    ],
+    "clause_id": "Điều 2–3",
+    "expected_citations": [
+      "BLLĐ 2012 - Điều 104",
+      "BLLĐ 2012 - Điều 110"
+    ],
+    "notes": "Lịch cố định 8 giờ mỗi ngày trong 7 ngày thành 56 giờ/tuần, vượt 48 giờ nếu là giờ bình thường. Không thấy ngày nghỉ trong lịch này.",
+    "needs_review": true,
+    "review_reason": "Kiểm tra phân ca, làm thêm, nghỉ theo chu kỳ và chế độ công việc đặc thù.",
+    "annotation_status": "ai_provisional",
+    "source_sha256": "7dcbbc275faabd7a089b3e93d51596395792aaa27cdbcf1291fc250cdcefbaaf"
+  },
+  {
+    "id": "HD04",
+    "file": "raw/HD04.pdf",
+    "label": "UNFAVORABLE",
+    "page_count": 2,
+    "source_url": "https://syt.angiang.gov.vn/Lists/TinTuc/Attachments/6686/B%E1%BA%A2N%20T%E1%BB%B0%20CB%20KSK%20PK%C4%90K%20AN%20HO%C3%80.pdf#page=61",
+    "source_start": 61,
+    "source_end": 62,
+    "ground_truth_label": "UNFAVORABLE",
+    "ground_truth_severity": "MEDIUM",
+    "user_role": "employee",
+    "evidence_pages": [
+      1
+    ],
+    "clause_id": "Điều 3",
+    "expected_citations": [
+      "BLLĐ 2019 - Điều 21"
+    ],
+    "notes": "Có kỳ trả lương nhưng không có mức tiền cụ thể trong bản scan. Lương được dẫn sang thỏa thuận riêng.",
+    "needs_review": true,
+    "review_reason": "Cần bản thỏa thuận lương kèm theo để xác định đủ nội dung về tiền lương.",
+    "annotation_status": "ai_provisional",
+    "source_sha256": "7dcbbc275faabd7a089b3e93d51596395792aaa27cdbcf1291fc250cdcefbaaf"
+  },
+  {
+    "id": "HD05",
+    "file": "raw/HD05.pdf",
+    "label": "ILLEGAL",
+    "page_count": 3,
+    "source_url": "https://syt.angiang.gov.vn/Lists/TinTuc/Attachments/6686/B%E1%BA%A2N%20T%E1%BB%B0%20CB%20KSK%20PK%C4%90K%20AN%20HO%C3%80.pdf#page=65",
+    "source_start": 65,
+    "source_end": 67,
+    "ground_truth_label": "ILLEGAL",
+    "ground_truth_severity": "HIGH",
+    "user_role": "employee",
+    "evidence_pages": [
+      1,
+      3
+    ],
+    "clause_id": "Điều 1, 2 và 5",
+    "expected_citations": [
+      "BLLĐ 2019 - Điều 20",
+      "BLLĐ 2019 - Điều 105"
+    ],
+    "notes": "Ghi 03 năm nhưng hiệu lực từ 01/01/2023 đến 31/12/2026, vượt 36 tháng. Lịch 52 giờ/tuần cũng cần đối chiếu giờ làm thêm.",
+    "needs_review": false,
+    "review_reason": "",
+    "annotation_status": "ai_provisional",
+    "source_sha256": "7dcbbc275faabd7a089b3e93d51596395792aaa27cdbcf1291fc250cdcefbaaf"
+  },
+  {
+    "id": "HD06",
+    "file": "raw/HD06.pdf",
+    "label": "UNFAVORABLE",
+    "page_count": 2,
+    "source_url": "https://syt.angiang.gov.vn/Lists/TinTuc/Attachments/6686/B%E1%BA%A2N%20T%E1%BB%B0%20CB%20KSK%20PK%C4%90K%20AN%20HO%C3%80.pdf#page=71",
+    "source_start": 71,
+    "source_end": 72,
+    "ground_truth_label": "UNFAVORABLE",
+    "ground_truth_severity": "MEDIUM",
+    "user_role": "employee",
+    "evidence_pages": [
+      1
+    ],
+    "clause_id": "Điều 3",
+    "expected_citations": [
+      "BLLĐ 2019 - Điều 21"
+    ],
+    "notes": "Mức lương dẫn chiếu thỏa thuận kèm theo. Phụ cấp phụ thuộc quyết định của giám đốc, chưa có căn cứ tính trong bản này.",
+    "needs_review": true,
+    "review_reason": "Cần bản thỏa thuận lương kèm theo để xác định đủ nội dung về tiền lương.",
+    "annotation_status": "ai_provisional",
+    "source_sha256": "7dcbbc275faabd7a089b3e93d51596395792aaa27cdbcf1291fc250cdcefbaaf"
+  },
+  {
+    "id": "HD07",
+    "file": "raw/HD07.pdf",
+    "label": "ILLEGAL",
+    "page_count": 3,
+    "source_url": "https://syt.angiang.gov.vn/Lists/TinTuc/Attachments/6686/B%E1%BA%A2N%20T%E1%BB%B0%20CB%20KSK%20PK%C4%90K%20AN%20HO%C3%80.pdf#page=75",
+    "source_start": 75,
+    "source_end": 77,
+    "ground_truth_label": "ILLEGAL",
+    "ground_truth_severity": "HIGH",
+    "user_role": "employee",
+    "evidence_pages": [
+      1,
+      3
+    ],
+    "clause_id": "Điều 1 và 5",
+    "expected_citations": [
+      "BLLĐ 2019 - Điều 20"
+    ],
+    "notes": "Hiệu lực từ 01/03/2023 đến 31/03/2026 tương ứng 37 tháng, vượt 36 tháng dù hợp đồng ghi 03 năm.",
+    "needs_review": false,
+    "review_reason": "",
+    "annotation_status": "ai_provisional",
+    "source_sha256": "7dcbbc275faabd7a089b3e93d51596395792aaa27cdbcf1291fc250cdcefbaaf"
+  },
+  {
+    "id": "HD08",
+    "file": "raw/HD08.pdf",
+    "label": "ILLEGAL",
+    "page_count": 4,
+    "source_url": "https://syt.angiang.gov.vn/Lists/TinTuc/Attachments/6686/B%E1%BA%A2N%20T%E1%BB%B0%20CB%20KSK%20PK%C4%90K%20AN%20HO%C3%80.pdf#page=80",
+    "source_start": 80,
+    "source_end": 83,
+    "ground_truth_label": "ILLEGAL",
+    "ground_truth_severity": "HIGH",
+    "user_role": "employee",
+    "evidence_pages": [
+      1,
+      3,
+      4
+    ],
+    "clause_id": "Phụ lục, mục 1–2",
+    "expected_citations": [
+      "BLLĐ 2019 - Điều 22"
+    ],
+    "notes": "Phụ lục ngày 25/04/2022 kéo dài thời hạn hợp đồng đến 30/07/2025. Khoản 2 Điều 22 không cho sửa thời hạn bằng phụ lục. Căn cứ chính là gia hạn, không phải thay đổi lương.",
+    "needs_review": false,
+    "review_reason": "",
+    "annotation_status": "ai_provisional",
+    "source_sha256": "7dcbbc275faabd7a089b3e93d51596395792aaa27cdbcf1291fc250cdcefbaaf"
+  },
+  {
+    "id": "HD09",
+    "file": "raw/HD09.pdf",
+    "label": "SAFE",
+    "page_count": 2,
+    "source_url": "https://syt.angiang.gov.vn/Lists/TinTuc/Attachments/6686/B%E1%BA%A2N%20T%E1%BB%B0%20CB%20KSK%20PK%C4%90K%20AN%20HO%C3%80.pdf#page=99",
+    "source_start": 99,
+    "source_end": 100,
+    "ground_truth_label": "SAFE",
+    "ground_truth_severity": "LOW",
+    "user_role": "employee",
+    "evidence_pages": [
+      1,
+      2
+    ],
+    "clause_id": "Điều 1–3",
+    "expected_citations": [
+      "BLLĐ 2012 - Điều 23",
+      "BLLĐ 2012 - Điều 104",
+      "BLLĐ 2012 - Điều 110"
+    ],
+    "notes": "Không xác định thời hạn, 8 giờ/ngày, có nghỉ tuần và kỳ trả lương cuối tháng. Chưa thấy xung đột trực tiếp ở các nội dung này. Không suy ra tổng giờ tuần.",
+    "needs_review": false,
+    "review_reason": "",
+    "annotation_status": "ai_provisional",
+    "source_sha256": "7dcbbc275faabd7a089b3e93d51596395792aaa27cdbcf1291fc250cdcefbaaf"
+  },
+  {
+    "id": "HD10",
+    "file": "raw/HD10.pdf",
+    "label": "UNFAVORABLE",
+    "page_count": 2,
+    "source_url": "https://syt.angiang.gov.vn/Lists/TinTuc/Attachments/6686/B%E1%BA%A2N%20T%E1%BB%B0%20CB%20KSK%20PK%C4%90K%20AN%20HO%C3%80.pdf#page=104",
+    "source_start": 104,
+    "source_end": 105,
+    "ground_truth_label": "UNFAVORABLE",
+    "ground_truth_severity": "MEDIUM",
+    "user_role": "employee",
+    "evidence_pages": [
+      1,
+      2
+    ],
+    "clause_id": "Điều 1, 2 và 5",
+    "expected_citations": [
+      "BLLĐ 2019 - Điều 23",
+      "BLLĐ 2019 - Điều 105",
+      "BLLĐ 2019 - Điều 111"
+    ],
+    "notes": "Ngày bắt đầu 01/04/2022 khác ngày hiệu lực 01/05/2022. Có thử việc 30 ngày và lịch 52 giờ/tuần.",
+    "needs_review": true,
+    "review_reason": "Kiểm tra thỏa thuận thử việc riêng, tính chất công việc, giờ làm thêm và nghỉ tuần.",
+    "annotation_status": "ai_provisional",
+    "source_sha256": "7dcbbc275faabd7a089b3e93d51596395792aaa27cdbcf1291fc250cdcefbaaf"
+  },
+  {
+    "id": "HD11",
+    "file": "raw/HD11.pdf",
+    "label": "UNFAVORABLE",
+    "page_count": 2,
+    "source_url": "https://soyte.hungyen.gov.vn/portal/VanBan/2023-09/bb3b85eca2454cdVN%20DS%20NH%C3%82N%20S%E1%BB%B0%20pn%2028.8.pdf#page=3",
+    "source_start": 3,
+    "source_end": 4,
+    "ground_truth_label": "UNFAVORABLE",
+    "ground_truth_severity": "MEDIUM",
+    "user_role": "employee",
+    "evidence_pages": [
+      1,
+      2
+    ],
+    "clause_id": "Điều 1 và 3",
+    "expected_citations": [
+      "BLLĐ 2019 - Điều 35",
+      "BLLĐ 2019 - Điều 21"
+    ],
+    "notes": "Bác sĩ, hợp đồng ghi 03 năm. Yêu cầu báo trước 50 ngày bằng văn bản khi chấm dứt sớm nặng hơn mốc thông thường 30 ngày. Lương chỉ nêu theo thỏa thuận.",
+    "needs_review": true,
+    "review_reason": "Kiểm tra trường hợp đặc thù, quyền nghỉ không cần báo trước và thỏa thuận lương. Không coi 30 ngày là trần.",
+    "annotation_status": "ai_provisional",
+    "source_sha256": "624997134b5198b20119e4510afa6733e60d659d5e5d0df0ea1059ee94ff0821"
+  },
+  {
+    "id": "HD12",
+    "file": "raw/HD12.pdf",
+    "label": "UNFAVORABLE",
+    "page_count": 2,
+    "source_url": "https://soyte.hungyen.gov.vn/portal/VanBan/2023-09/bb3b85eca2454cdVN%20DS%20NH%C3%82N%20S%E1%BB%B0%20pn%2028.8.pdf#page=19",
+    "source_start": 19,
+    "source_end": 20,
+    "ground_truth_label": "UNFAVORABLE",
+    "ground_truth_severity": "MEDIUM",
+    "user_role": "employee",
+    "evidence_pages": [
+      1,
+      2
+    ],
+    "clause_id": "Điều 1 và 3",
+    "expected_citations": [
+      "BLLĐ 2019 - Điều 35",
+      "BLLĐ 2019 - Điều 21"
+    ],
+    "notes": "Điều dưỡng, hợp đồng ghi 03 năm. Yêu cầu báo trước 60 ngày bằng văn bản khi chấm dứt sớm nặng hơn mốc thông thường 30 ngày. Lương chỉ nêu theo thỏa thuận.",
+    "needs_review": true,
+    "review_reason": "Kiểm tra trường hợp đặc thù, quyền nghỉ không cần báo trước và thỏa thuận lương. Không coi 30 ngày là trần.",
+    "annotation_status": "ai_provisional",
+    "source_sha256": "624997134b5198b20119e4510afa6733e60d659d5e5d0df0ea1059ee94ff0821"
+  },
+  {
+    "id": "HD13",
+    "file": "raw/HD13.pdf",
+    "label": "UNFAVORABLE",
+    "page_count": 2,
+    "source_url": "https://soyte.hungyen.gov.vn/portal/VanBan/2023-09/bb3b85eca2454cdVN%20DS%20NH%C3%82N%20S%E1%BB%B0%20pn%2028.8.pdf#page=21",
+    "source_start": 21,
+    "source_end": 22,
+    "ground_truth_label": "UNFAVORABLE",
+    "ground_truth_severity": "MEDIUM",
+    "user_role": "employee",
+    "evidence_pages": [
+      1,
+      2
+    ],
+    "clause_id": "Điều 1 và 3",
+    "expected_citations": [
+      "BLLĐ 2019 - Điều 35",
+      "BLLĐ 2019 - Điều 21"
+    ],
+    "notes": "Kỹ thuật hình ảnh, hợp đồng ghi 03 năm. Yêu cầu báo trước 60 ngày bằng văn bản khi chấm dứt sớm nặng hơn mốc thông thường 30 ngày. Lương chỉ nêu theo thỏa thuận.",
+    "needs_review": true,
+    "review_reason": "Kiểm tra trường hợp đặc thù, quyền nghỉ không cần báo trước và thỏa thuận lương. Không coi 30 ngày là trần.",
+    "annotation_status": "ai_provisional",
+    "source_sha256": "624997134b5198b20119e4510afa6733e60d659d5e5d0df0ea1059ee94ff0821"
+  },
+  {
+    "id": "HD14",
+    "file": "raw/HD14.pdf",
+    "label": "UNFAVORABLE",
+    "page_count": 2,
+    "source_url": "https://soyte.vinhlong.gov.vn/Portals/1044/PKCK%20Da%20lieu%20CTy%20TNHH%20KLanis%20Premium.pdf#page=11",
+    "source_start": 11,
+    "source_end": 12,
+    "ground_truth_label": "UNFAVORABLE",
+    "ground_truth_severity": "MEDIUM",
+    "user_role": "employee",
+    "evidence_pages": [
+      1,
+      2
+    ],
+    "clause_id": "Điều 1 và 5",
+    "expected_citations": [
+      "BLLĐ 2019 - Điều 13",
+      "BLLĐ 2019 - Điều 23"
+    ],
+    "notes": "Kỳ làm việc ghi bắt đầu 05/03/2022 nhưng hợp đồng đề ngày 15/11/2022 và có hiệu lực từ lúc ký, thay hợp đồng trước.",
+    "needs_review": true,
+    "review_reason": "Cần hợp đồng trước để xác định quyền lợi giai đoạn chuyển tiếp.",
+    "annotation_status": "ai_provisional",
+    "source_sha256": "49ddbc09bba626bbfc75a599e982dd3401350ba9aecc04adce1ff395215841f1"
+  },
+  {
+    "id": "HD15",
+    "file": "raw/HD15.pdf",
+    "label": "SAFE",
+    "page_count": 2,
+    "source_url": "https://soyte.vinhlong.gov.vn/Portals/1044/PKCK%20Da%20lieu%20CTy%20TNHH%20KLanis%20Premium.pdf#page=13",
+    "source_start": 13,
+    "source_end": 14,
+    "ground_truth_label": "SAFE",
+    "ground_truth_severity": "LOW",
+    "user_role": "employee",
+    "evidence_pages": [
+      1,
+      2
+    ],
+    "clause_id": "Điều 1–3",
+    "expected_citations": [
+      "BLLĐ 2019 - Điều 20",
+      "BLLĐ 2019 - Điều 32",
+      "BLLĐ 2019 - Điều 97"
+    ],
+    "notes": "Hợp đồng không xác định thời hạn, ca 21–22 giờ, có lương và ngày trả hằng tháng. Ca ngắn không tự tạo vi phạm. Chưa có căn cứ xác định làm đủ 7 ngày.",
+    "needs_review": false,
+    "review_reason": "",
+    "annotation_status": "ai_provisional",
+    "source_sha256": "49ddbc09bba626bbfc75a599e982dd3401350ba9aecc04adce1ff395215841f1"
+  },
+  {
+    "id": "HD16",
+    "file": "raw/HD16.pdf",
+    "label": "UNFAVORABLE",
+    "page_count": 2,
+    "source_url": "https://soyte.vinhlong.gov.vn/Portals/1044/PKCK%20Da%20lieu%20CTy%20TNHH%20KLanis%20Premium.pdf#page=15",
+    "source_start": 15,
+    "source_end": 16,
+    "ground_truth_label": "UNFAVORABLE",
+    "ground_truth_severity": "MEDIUM",
+    "user_role": "employee",
+    "evidence_pages": [
+      1,
+      2
+    ],
+    "clause_id": "Điều 2–3",
+    "expected_citations": [
+      "BLLĐ 2019 - Điều 111",
+      "BLLĐ 2019 - Điều 32"
+    ],
+    "notes": "Ca 18:30–22:00 cả tuần chỉ cộng 24,5 giờ nhưng giữa hai ca liên tiếp chỉ có 20,5 giờ nghỉ. Chưa rõ cách bố trí nghỉ tuần.",
+    "needs_review": true,
+    "review_reason": "Kiểm tra lịch nghỉ theo chu kỳ và ngày nghỉ thực tế.",
+    "annotation_status": "ai_provisional",
+    "source_sha256": "49ddbc09bba626bbfc75a599e982dd3401350ba9aecc04adce1ff395215841f1"
+  },
+  {
+    "id": "HD17",
+    "file": "raw/HD17.pdf",
+    "label": "UNFAVORABLE",
+    "page_count": 3,
+    "source_url": "https://soyte.vinhlong.gov.vn/Portals/1044/Phuc%20an_1.pdf#page=21",
+    "source_start": 21,
+    "source_end": 23,
+    "ground_truth_label": "UNFAVORABLE",
+    "ground_truth_severity": "MEDIUM",
+    "user_role": "employee",
+    "evidence_pages": [
+      1,
+      2,
+      3
+    ],
+    "clause_id": "Điều 1, 3 và 4",
+    "expected_citations": [
+      "BLLĐ 2019 - Điều 29",
+      "BLLĐ 2019 - Điều 28"
+    ],
+    "notes": "Bác sĩ khám sàng lọc. Điều 3 yêu cầu chấp nhận mọi điều động. Điều 4 dẫn chiếu pháp luật nên chưa đủ căn cứ kết luận cho phép chuyển việc không giới hạn.",
+    "needs_review": true,
+    "review_reason": "Phân biệt phân công đúng nhiệm vụ với chuyển sang việc khác theo Điều 29.",
+    "annotation_status": "ai_provisional",
+    "source_sha256": "87577a8eb0379bbbd97907f9944b8fd18975e233876d0d1bc931439fe41d363e"
+  },
+  {
+    "id": "HD18",
+    "file": "raw/HD18.pdf",
+    "label": "UNFAVORABLE",
+    "page_count": 3,
+    "source_url": "https://soyte.vinhlong.gov.vn/Portals/1044/Phuc%20an_1.pdf#page=26",
+    "source_start": 26,
+    "source_end": 28,
+    "ground_truth_label": "UNFAVORABLE",
+    "ground_truth_severity": "MEDIUM",
+    "user_role": "employee",
+    "evidence_pages": [
+      1,
+      2,
+      3
+    ],
+    "clause_id": "Điều 1, 3 và 4",
+    "expected_citations": [
+      "BLLĐ 2019 - Điều 29",
+      "BLLĐ 2019 - Điều 28"
+    ],
+    "notes": "Y sĩ theo dõi sau tiêm. Điều 3 yêu cầu chấp nhận mọi điều động. Điều 4 dẫn chiếu pháp luật nên chưa đủ căn cứ kết luận cho phép chuyển việc không giới hạn.",
+    "needs_review": true,
+    "review_reason": "Phân biệt phân công đúng nhiệm vụ với chuyển sang việc khác theo Điều 29.",
+    "annotation_status": "ai_provisional",
+    "source_sha256": "87577a8eb0379bbbd97907f9944b8fd18975e233876d0d1bc931439fe41d363e"
+  },
+  {
+    "id": "HD19",
+    "file": "raw/HD19.pdf",
+    "label": "UNFAVORABLE",
+    "page_count": 3,
+    "source_url": "https://soyte.vinhlong.gov.vn/Portals/1044/Phuc%20an_1.pdf#page=33",
+    "source_start": 33,
+    "source_end": 35,
+    "ground_truth_label": "UNFAVORABLE",
+    "ground_truth_severity": "MEDIUM",
+    "user_role": "employee",
+    "evidence_pages": [
+      1,
+      2,
+      3
+    ],
+    "clause_id": "Điều 1, 3 và 4",
+    "expected_citations": [
+      "BLLĐ 2019 - Điều 29",
+      "BLLĐ 2019 - Điều 28"
+    ],
+    "notes": "Hộ sinh tiêm ngừa. Điều 3 yêu cầu chấp nhận mọi điều động. Điều 4 dẫn chiếu pháp luật nên chưa đủ căn cứ kết luận cho phép chuyển việc không giới hạn.",
+    "needs_review": true,
+    "review_reason": "Phân biệt phân công đúng nhiệm vụ với chuyển sang việc khác theo Điều 29.",
+    "annotation_status": "ai_provisional",
+    "source_sha256": "87577a8eb0379bbbd97907f9944b8fd18975e233876d0d1bc931439fe41d363e"
+  },
+  {
+    "id": "HD20",
+    "file": "raw/HD20.pdf",
+    "label": "UNFAVORABLE",
+    "page_count": 2,
+    "source_url": "https://soyte.vinhlong.gov.vn/Portals/1044/Phuc%20an_1.pdf#page=39",
+    "source_start": 39,
+    "source_end": 40,
+    "ground_truth_label": "UNFAVORABLE",
+    "ground_truth_severity": "MEDIUM",
+    "user_role": "employee",
+    "evidence_pages": [
+      1,
+      2
+    ],
+    "clause_id": "Điều 2–3",
+    "expected_citations": [
+      "BLLĐ 2019 - Điều 105",
+      "BLLĐ 2019 - Điều 111",
+      "BLLĐ 2019 - Điều 129",
+      "BLLĐ 2019 - Điều 130"
+    ],
+    "notes": "Lịch 07:00–15:00 từ thứ Hai tới Chủ nhật nhưng Điều 3 cho nghỉ một ngày/tuần. Mức bồi thường có thể tới 100% thiệt hại, không mặc nhiên áp dụng cho mọi lỗi.",
+    "needs_review": true,
+    "review_reason": "Cần lịch luân phiên, thời gian nghỉ, lỗi và mức thiệt hại để kết luận.",
+    "annotation_status": "ai_provisional",
+    "source_sha256": "87577a8eb0379bbbd97907f9944b8fd18975e233876d0d1bc931439fe41d363e"
+  }
+]

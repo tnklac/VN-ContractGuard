@@ -10,7 +10,11 @@ from pathlib import Path
 import pytest
 
 from vn_contractguard.agents.debate import MultiAgentDebate
-from vn_contractguard.agents.specialists import LABEL_GUIDE, SpecialistDispatcher
+from vn_contractguard.agents.specialists import (
+    _SPECIALIST_SYSTEM_PROMPTS,
+    LABEL_GUIDE,
+    SpecialistDispatcher,
+)
 from vn_contractguard.llm.base import BaseLLMProvider
 from vn_contractguard.mcp_client import MCPClientWrapper
 from vn_contractguard.models import Clause, ClauseFinding, LegalCitation
@@ -273,3 +277,67 @@ async def test_live_debate_runs_full_rounds_with_rule_violations_and_keeps_trans
     assert "xử phạt hành chính" in fast.calls[0][1]
     # Grounded tool_error successfully overturns misread rule
     assert updated.violation_type == "SAFE"
+
+
+def test_label_guide_enforces_all_four_boundary_rules() -> None:
+    guide_lower = LABEL_GUIDE.lower()
+    # Rule 1: ILLEGAL requires concrete statutory prohibition or numeric floor/ceiling; else UNFAVORABLE
+    assert "illegal" in guide_lower and "trần/sàn" in guide_lower and "unfavorable" in guide_lower
+    # Rule 2: Do not infer ILLEGAL from missing/ambiguous external details
+    assert "lương theo quy định riêng" in guide_lower and "phụ lục" in guide_lower
+    # Rule 3: ILLEGAL applies regardless of user_role (even employer -> void & administrative penalty, never SAFE)
+    assert "user_role" in guide_lower and "employer" in guide_lower and "xử phạt hành chính" in guide_lower
+    assert "không gán safe" in guide_lower
+    # Rule 4: suggested_redline complete drop-in wording; keep unchanged if SAFE
+    assert "suggested_redline" in guide_lower and "giữ nguyên" in guide_lower
+
+
+@pytest.mark.asyncio
+async def test_all_five_categories_receive_distinct_domain_system_prompts() -> None:
+    expected_markers: dict[str, tuple[str, ...]] = {
+        "probation_salary": ("Điều 25", "Điều 26", "85%", "Điều 168", "phụ lục"),
+        "termination_penalty": ("Điều 35", "Điều 36", "Điều 127", "Điều 129", "Điều 301", "8%", "Điều 17"),
+        "confidentiality_ip": ("Điều 21.2", "NCA", "UNFAVORABLE", "IP"),
+        "working_time_leave": ("Điều 105", "48 giờ/tuần", "Điều 107", "40 giờ/tháng", "200 giờ/năm", "Điều 111", "24 giờ", "Điều 113", "12 ngày", "Điều 137"),
+        "admin_general": ("Điều 20", "36 tháng", "Điều 22", "Điều 21", "SAFE"),
+    }
+    assert set(_SPECIALIST_SYSTEM_PROMPTS) == set(expected_markers)
+
+    captured: dict[str, str] = {}
+    llm = FakeLLM("SAFE")
+    async with _dispatcher(llm) as dispatcher:
+        for category, markers in expected_markers.items():
+            llm.calls.clear()
+            clause = Clause(
+                clause_id=f"C-{category}",
+                title=category,
+                text="Hai bên thực hiện theo thỏa thuận hợp đồng.",
+                category=category,  # type: ignore[arg-type]
+            )
+            await dispatcher.analyze_clause(clause, "employee", "labor_contract", mode="full")
+            system_prompt, user_prompt = llm.calls[-1]
+            captured[category] = system_prompt
+            assert system_prompt == _SPECIALIST_SYSTEM_PROMPTS[category]  # type: ignore[index]
+            assert LABEL_GUIDE in user_prompt
+            for marker in markers:
+                assert marker in system_prompt, f"Missing {marker!r} in {category} system prompt"
+
+    assert len(set(captured.values())) == 5
+
+
+@pytest.mark.asyncio
+async def test_zero_shot_uses_generic_system_prompt_and_includes_label_guide() -> None:
+    llm = FakeLLM("SAFE")
+    async with _dispatcher(llm) as dispatcher:
+        clause = Clause(
+            clause_id="Z1",
+            title="Thử việc",
+            text="Thời gian thử việc là 60 ngày.",
+            category="probation_salary",
+        )
+        await dispatcher.analyze_clause(clause, "employer", "labor_contract", mode="zero_shot")
+    assert len(llm.calls) == 1
+    system_prompt, user_prompt = llm.calls[0]
+    assert "zero-shot" in system_prompt.lower()
+    assert system_prompt != _SPECIALIST_SYSTEM_PROMPTS["probation_salary"]
+    assert LABEL_GUIDE in user_prompt
