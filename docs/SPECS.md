@@ -151,7 +151,7 @@ Khi đó hệ thống viết lại câu hỏi bằng từ điển thuật ngữ 
 
 ## 7. Agents
 
-**Chuyên viên (`specialists.py`):** `classify_clause_category` đếm từ khóa để phân nhóm, không khớp thì vào `admin_general`. Cả 5 agent dùng `fast_llm`. Ở chế độ `full`, mỗi agent có hướng dẫn riêng trong `_SPECIALIST_FOCUS`; các chế độ khác dùng chung một prompt.
+**Chuyên viên (`specialists.py`):** `classify_clause_category` đếm từ khóa để phân nhóm, không khớp thì vào `admin_general`. Cả 5 agent dùng `fast_llm`. Ở chế độ `full`, mỗi agent có hướng dẫn riêng trong `_SPECIALIST_SYSTEM_PROMPTS`; các chế độ khác dùng chung một prompt.
 
 **Tranh luận (`debate.py`):**
 
