@@ -67,7 +67,7 @@ async def evaluate_mode(
     sem = asyncio.Semaphore(max(1, concurrency))
 
     t0 = time.perf_counter()
-    async with ContractGuardPipeline(settings=settings, mcp_transport="in_process") as pipeline:
+    async with ContractGuardPipeline(settings=settings) as pipeline:
         async def _eval_one(idx: int, sample: dict[str, Any]) -> tuple[int, Any]:
             async with sem:
                 if delay > 0 and idx > 0:
@@ -182,7 +182,6 @@ async def main() -> None:
             "llm_provider": args.provider,
             "fast_model": args.fast_model,
             "reasoning_model": args.reasoning_model,
-            "mcp_transport": "in_process",
         }
     )
     concurrency = max(1, args.concurrency)

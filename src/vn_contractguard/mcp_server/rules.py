@@ -284,11 +284,62 @@ def check_labor_rules(
     }
 
 
+_PROBATION_CONTRACT_RE = re.compile(r"(?:hợp đồng|th[oỏ][aả] thuận)\s+(?:lao động\s+)?\(?thử việc")
+_PERCENT_OF_SALARY_RE = re.compile(
+    r"(\d+(?:[.,]\d+)?)\s*%\s*(?:của\s*)?(?:mức\s*)?(?:tiền\s*)?lương"
+)
+_OTHER_PAY_RE = re.compile(
+    r"bảo hiểm|bhxh|bhyt|bhtn|thưởng|phụ cấp|trợ cấp|làm thêm|tăng ca|ngoài giờ|ngừng việc"
+    r"|phạt|trừ|tạm ứng|ứng trước|đợt|công đoàn|bồi thường"
+)
+_JOB_LEVEL_KEYWORDS = (
+    (
+        "enterprise_manager",
+        ("giám đốc", "quản lý doanh nghiệp", "người quản lý", "chủ tịch hđqt", "thành viên hđqt",
+         "luật doanh nghiệp", "ldn 2020"),
+    ),
+    ("vocational_tech", ("trung cấp", "công nhân kỹ thuật", "nhân viên nghiệp vụ")),
+    ("other", ("đối với công việc khác", "lao động phổ thông", "tạp vụ", "bảo vệ", "giản đơn")),
+)
+# A keyword counts only in a sentence stating the signer's job, not anywhere in the clause
+_JOB_SENTENCE_RE = re.compile(r"thử việc|chức danh|chức vụ|vị trí|công việc\s*:")
+# Managers who are not the signer: "sự quản lý của Ban Giám đốc", "do Giám đốc đánh giá"
+_OTHER_MANAGER_RE = re.compile(
+    r"(?<!thành viên )ban (?:tổng )?giám đốc"
+    r"|(?:\b(?:do|bởi|báo cáo|trợ lý|thư ký)|(?:quyết định|đánh giá|chỉ đạo|điều hành|quản lý|giám sát"
+    r"|phân công|yêu cầu|phê duyệt|đồng ý|ý kiến|chấp thuận)[^,;\n]{0,20}? của)"
+    r"\s+(?:\w+\s+){0,4}?(?:giám đốc|người quản lý)"
+)
+
+
+def _find_job_level(lower: str) -> str | None:
+    sentences = re.split(r"[;\n]|\.(?!\d)", lower)
+    jobs = "\n".join(s for s in sentences if _JOB_SENTENCE_RE.search(s))
+    jobs = _OTHER_MANAGER_RE.sub(" ", jobs)
+    for level, keywords in _JOB_LEVEL_KEYWORDS:
+        if any(kw in jobs for kw in keywords):
+            return level
+    return None
+
+
+def _find_days(prefix: str, lower: str) -> int | None:
+    """Duration after prefix, in days. "ngày 04 tháng 01" is a date, not a duration."""
+    for unit, factor in (("ngày", 1), ("tháng", 30)):
+        match = re.search(rf"{prefix}(?<!\d)(?<!ngày )(\d+)\s*{unit}", lower)
+        if match:
+            return int(match.group(1)) * factor
+    return None
+
+
 def extract_and_check_clause(
     clause_text: str,
     contract_type: str = "labor_contract",
+    contract_context: str = "",
 ) -> dict[str, Any]:
-    """Extract numeric and legal facts from Vietnamese clause text and run check_labor_rules."""
+    """Extract numeric and legal facts from Vietnamese clause text and run check_labor_rules.
+
+    contract_context is the contract's name and job title line (see extract_contract_context).
+    """
     lower = clause_text.lower()
 
     explicit_civil = any(
@@ -320,29 +371,11 @@ def extract_and_check_clause(
     repeated_probation = False
     probation_salary_percent: float | None = None
 
-    if "thử việc" in lower:
-        if any(
-            kw in lower
-            for kw in (
-                "giám đốc",
-                "tổng giám đốc",
-                "phó giám đốc",
-                "quản lý doanh nghiệp",
-                "người quản lý",
-                "chủ tịch hđqt",
-                "thành viên hđqt",
-                "luật doanh nghiệp",
-                "ldn 2020",
-            )
-        ):
-            job_level = "enterprise_manager"
-        elif any(kw in lower for kw in ("trung cấp", "công nhân kỹ thuật", "nhân viên nghiệp vụ")):
-            job_level = "vocational_tech"
-        elif any(
-            kw in lower
-            for kw in ("công việc khác", "lao động phổ thông", "tạp vụ", "bảo vệ", "giản đơn")
-        ):
-            job_level = "other"
+    probation_contract = bool(_PROBATION_CONTRACT_RE.match(contract_context.lower()))
+    if "thử việc" in lower or probation_contract:
+        job_level = (
+            _find_job_level(lower) or _find_job_level(contract_context.lower()) or "college_plus"
+        )
 
         if re.search(
             r"(?:gia hạn(?:\s*thời gian)?\s*thử việc|thử việc\s*lần\s*(?:2|hai|thứ\s*hai)|thử việc\s*lại|kéo dài\s*thời gian\s*thử việc)",
@@ -350,19 +383,19 @@ def extract_and_check_clause(
         ):
             repeated_probation = True
 
-        m_days = re.search(r"thử việc[^.\n]{0,120}?(\d+)\s*ngày", lower)
-        m_months = re.search(r"thử việc[^.\n]{0,120}?(\d+)\s*tháng", lower)
-        if m_days:
-            probation_days = int(m_days.group(1))
-        elif m_months:
-            probation_days = int(m_months.group(1)) * 30
+        probation_days = _find_days(r"thử việc[^.\n]{0,120}?", lower)
+        if probation_days is None and probation_contract:
+            probation_days = _find_days(r"thời hạn (?:của )?hợp đồng[^.\n]{0,60}?", lower)
 
-        m_sal = re.search(
-            r"(?:lương|hưởng|bằng|trả|nhận)[^.\n]{0,120}?(\d+(?:[.,]\d+)?)\s*%",
-            lower,
-        )
-        if not m_sal:
-            m_sal = re.search(r"(\d+(?:[.,]\d+)?)\s*%\s*(?:mức\s*)?(?:tiền\s*)?lương", lower)
+        if "thử việc" in lower:
+            m_sal = re.search(
+                r"(?:lương|hưởng|bằng|trả|nhận)[^.\n]{0,120}?(\d+(?:[.,]\d+)?)\s*%",
+                lower,
+            ) or _PERCENT_OF_SALARY_RE.search(lower)
+        else:
+            # The clause does not say "thử việc" itself, so skip lines about bonus, insurance...
+            pay_lines = [ln for ln in lower.split("\n") if not _OTHER_PAY_RE.search(ln)]
+            m_sal = _PERCENT_OF_SALARY_RE.search("\n".join(pay_lines))
         if m_sal:
             probation_salary_percent = float(m_sal.group(1).replace(",", "."))
 

@@ -86,23 +86,23 @@ async def test_langgraph_full_run(
     sample_labor_contract_text: str,
 ) -> None:
     _ = stub_llm_providers
-    client = MCPClientWrapper("in_process")
-    graph = ContractAuditGraph(mcp_client=client, settings=test_settings)
+    async with MCPClientWrapper() as client:
+        graph = ContractAuditGraph(mcp_client=client, settings=test_settings)
 
-    report, masked_text = await graph.run(
-        raw_text=sample_labor_contract_text,
-        user_role="employee",
-        contract_type="auto",
-        mode="full",
-    )
-    assert report.contract_type == "labor_contract"
-    assert report.pii_masked_count >= 3
-    assert "[EMAIL_" in masked_text or "[PHONE_" in masked_text
-    assert report.illegal_count >= 2
-    assert len(report.findings) == 3
-    assert len(report.reasoning_trace) >= 3
-    assert report.metrics.mcp_calls_total >= 1
-    assert 0 <= report.safety_score <= 100
+        report, masked_text = await graph.run(
+            raw_text=sample_labor_contract_text,
+            user_role="employee",
+            contract_type="auto",
+            mode="full",
+        )
+        assert report.contract_type == "labor_contract"
+        assert report.pii_masked_count >= 3
+        assert "[EMAIL_" in masked_text or "[PHONE_" in masked_text
+        assert report.illegal_count >= 2
+        assert len(report.findings) == 3
+        assert len(report.reasoning_trace) >= 3
+        assert report.metrics.mcp_calls_total >= 1
+        assert 0 <= report.safety_score <= 100
 
 
 async def test_score_deducts_once_per_article(

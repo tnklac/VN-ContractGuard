@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 import pytest
@@ -34,9 +36,10 @@ class FakeLLM(BaseLLMProvider):
         return json.dumps(self.verdict) if json_mode else f"Ý kiến số {len(self.calls)}"
 
 
-def _dispatcher(llm: FakeLLM) -> SpecialistDispatcher:
-    client = MCPClientWrapper("in_process")
-    return SpecialistDispatcher(fast_llm=llm, rag=AgenticRAG(client, llm), mcp_client=client)
+@asynccontextmanager
+async def _dispatcher(llm: FakeLLM) -> AsyncIterator[SpecialistDispatcher]:
+    async with MCPClientWrapper() as client:
+        yield SpecialistDispatcher(fast_llm=llm, rag=AgenticRAG(client, llm), mcp_client=client)
 
 
 def _clause(text: str) -> Clause:
@@ -66,12 +69,13 @@ ART_25 = LegalCitation(
 @pytest.mark.asyncio
 async def test_specialist_prompt_contains_statutory_text() -> None:
     llm = FakeLLM("SAFE")
-    await _dispatcher(llm).analyze_clause(
-        _clause("Thời gian thử việc là 45 ngày đối với kỹ sư trình độ đại học."),
-        "employee",
-        "labor_contract",
-        "simple_rag",
-    )
+    async with _dispatcher(llm) as dispatcher:
+        await dispatcher.analyze_clause(
+            _clause("Thời gian thử việc là 45 ngày đối với kỹ sư trình độ đại học."),
+            "employee",
+            "labor_contract",
+            "simple_rag",
+        )
     assert "Không quá 60 ngày" in llm.calls[-1][1]
 
 
@@ -79,12 +83,13 @@ async def test_specialist_prompt_contains_statutory_text() -> None:
 @pytest.mark.parametrize("mode", ["zero_shot", "simple_rag", "agentic_rag", "full"])
 async def test_modes_share_label_guide_and_skip_regex_signals(mode: str) -> None:
     llm = FakeLLM("SAFE")
-    out = await _dispatcher(llm).analyze_clause(
-        _clause("Bên A tự động gia hạn hợp đồng mặc nhiên, không cần thông báo."),
-        "freelancer",
-        "service_contract",
-        mode,  # type: ignore[arg-type]
-    )
+    async with _dispatcher(llm) as dispatcher:
+        out = await dispatcher.analyze_clause(
+            _clause("Bên A tự động gia hạn hợp đồng mặc nhiên, không cần thông báo."),
+            "freelancer",
+            "service_contract",
+            mode,  # type: ignore[arg-type]
+        )
     assert LABEL_GUIDE in llm.calls[-1][1]
     assert out.finding.violation_type == "SAFE"
 
@@ -117,12 +122,13 @@ async def test_judge_is_not_overridden_by_regex_safe_list() -> None:
 async def test_rule_violation_keeps_verdict_but_uses_llm_redline() -> None:
     redline = "Thời gian thử việc là 60 ngày, hưởng 85% mức lương chính thức."
     llm = FakeLLM("ILLEGAL", redline)
-    out = await _dispatcher(llm).analyze_clause(
-        _clause("Thời gian thử việc của kỹ sư trình độ đại học là 90 ngày."),
-        "employee",
-        "labor_contract",
-        "full",
-    )
+    async with _dispatcher(llm) as dispatcher:
+        out = await dispatcher.analyze_clause(
+            _clause("Thời gian thử việc của kỹ sư trình độ đại học là 90 ngày."),
+            "employee",
+            "labor_contract",
+            "full",
+        )
     assert out.finding.suggested_redline == redline
 
     updated, _ = await MultiAgentDebate(llm, FakeLLM("SAFE", redline)).run(
@@ -185,14 +191,13 @@ async def test_judge_picks_citations_from_the_law_store_only(
 ) -> None:
     judge = FakeLLM("ILLEGAL")
     judge.verdict["citations"] = chosen
-    updated, _ = await MultiAgentDebate(
-        FakeLLM("SAFE"), judge, mcp_client=MCPClientWrapper("in_process")
-    ).run(
-        _finding("Đi muộn bị trừ lương.", "ILLEGAL").model_copy(update={"legal_citations": [ART_25]}),
-        "employee",
-        "labor_contract",
-        evidence=[ART_25],
-    )
+    async with MCPClientWrapper() as client:
+        updated, _ = await MultiAgentDebate(FakeLLM("SAFE"), judge, mcp_client=client).run(
+            _finding("Đi muộn bị trừ lương.", "ILLEGAL").model_copy(update={"legal_citations": [ART_25]}),
+            "employee",
+            "labor_contract",
+            evidence=[ART_25],
+        )
     assert "BLLĐ 2019 - Điều 127" in judge.calls[0][1]
     assert updated.violation_type == label
     assert [c.citation_key for c in updated.legal_citations] == keys
@@ -207,6 +212,22 @@ def test_law_store_covers_every_expected_citation() -> None:
     available = {f"{item['law_short']} - {item['article']}" for item in laws}
     samples = json.loads((ROOT / "eval" / "dataset_200.json").read_text(encoding="utf-8"))
     assert {c for s in samples for c in s["expected_citations"]} <= available
+
+
+@pytest.mark.asyncio
+async def test_each_specialist_has_its_own_instructions_only_in_full_mode() -> None:
+    categories = ("probation_salary", "termination_penalty", "confidentiality_ip", "working_time_leave", "admin_general")
+    llm = FakeLLM("SAFE")
+    clauses = [Clause(clause_id=c, title=c, text="Hai bên thực hiện theo thỏa thuận.", category=c) for c in categories]
+
+    async with _dispatcher(llm) as dispatcher:
+        await dispatcher.analyze_all(clauses, "employee", "labor_contract", mode="full")
+        prompts = [system for system, _ in llm.calls if "Chuyên môn của bạn" in system]
+        assert len(set(prompts)) == len(categories)
+
+        llm.calls.clear()
+        await dispatcher.analyze_all(clauses, "employee", "labor_contract", mode="agentic_rag")
+    assert not any("Chuyên môn của bạn" in system for system, _ in llm.calls)
 
 
 @pytest.mark.asyncio

@@ -3,7 +3,6 @@ import { Download, FilePlus2, OctagonAlert, Scale } from "lucide-react";
 import {
   auditContractFile,
   auditContractText,
-  fetchHealth,
   fetchSampleContracts,
   getExportUrl,
   sendFollowUp,
@@ -17,13 +16,11 @@ import { VerdictBanner } from "./components/VerdictBanner";
 import type {
   AuditResponse,
   ChatTurn,
-  HealthResponse,
   SampleContract,
 } from "./types";
 import { VERDICTS, VERDICT_ORDER } from "./verdict";
 
 export default function App() {
-  const [health, setHealth] = useState<HealthResponse | null>(null);
   const [samples, setSamples] = useState<SampleContract[]>([]);
   const [auditData, setAuditData] = useState<AuditResponse | null>(null);
   const [loading, setLoading] = useState(false);
@@ -34,7 +31,6 @@ export default function App() {
   const resultRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    fetchHealth().then(setHealth).catch(() => {});
     fetchSampleContracts().then(setSamples).catch(() => {});
   }, []);
 
@@ -148,7 +144,6 @@ export default function App() {
           key={formKey}
           samples={samples}
           loading={loading}
-          health={health}
           onSubmitText={handleSubmitText}
           onSubmitFile={handleSubmitFile}
         />

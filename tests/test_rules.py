@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 from vn_contractguard.mcp_server.rules import check_labor_rules, extract_and_check_clause
 
 
@@ -118,3 +120,66 @@ def test_messages_do_not_expose_internal_codes() -> None:
     )
     assert len(res["violations"]) == 2
     assert not any("_" in v["message"] for v in res["violations"])
+
+
+def _rule_ids(text: str, context: str = "") -> set[str]:
+    result = extract_and_check_clause(text, contract_context=context)
+    return {v["rule_id"] for v in result["violations"]}
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        "Làm việc dưới sự quản lý, điều hành của Ban Giám đốc.",
+        "Kết quả thử việc do Giám đốc quyết định.",
+        "Nhân viên thử việc theo đánh giá của người quản lý trực tiếp.",
+        "Vị trí này báo cáo trực tiếp cho Tổng Giám đốc.",
+    ],
+)
+def test_manager_who_is_not_the_signer_does_not_raise_the_limit(extra: str) -> None:
+    text = f"Thời gian thử việc: 90 ngày.\nChức danh: Kỹ sư phần mềm.\n{extra}"
+    assert _rule_ids(text) == {"PROBATION_DURATION_EXCEEDED"}
+
+
+def test_signer_who_is_a_manager_keeps_the_180_day_limit() -> None:
+    assert not _rule_ids("Chức danh: Giám đốc Tài chính.\nThời gian thử việc: 180 ngày.")
+    assert not _rule_ids("Thời gian thử việc của Giám đốc Kinh doanh là 180 ngày.")
+    assert _rule_ids("Vị trí Trợ lý Giám đốc, thời gian thử việc 90 ngày.")
+
+
+def test_generic_duties_do_not_lower_the_limit() -> None:
+    text = "Thử việc: 60 ngày.\nChức danh: Kế toán.\nHoàn thành các công việc khác được giao."
+    assert not _rule_ids(text)
+
+
+def test_calendar_date_is_not_a_probation_duration() -> None:
+    assert not _rule_ids("Thử việc từ ngày 04 tháng 01 năm 2027 đến ngày 03 tháng 03 năm 2027.")
+    assert _rule_ids("Thời gian thử việc 04 tháng, từ ngày 04 tháng 01 năm 2027.")
+
+
+def test_probation_contract_name_applies_to_every_clause() -> None:
+    context = "HỢP ĐỒNG THỬ VIỆC"
+    salary = "Mức lương: 10.500.000 VND/tháng (70% mức lương theo hợp đồng lao động dự kiến)."
+    assert _rule_ids(salary, context) == {"PROBATION_SALARY_BELOW_85"}
+    assert _rule_ids("Thời hạn hợp đồng: 03 tháng.", context) == {"PROBATION_DURATION_EXCEEDED"}
+    assert not _rule_ids(salary)
+    assert not _rule_ids(salary.replace("70%", "85%"), context)
+    assert not _rule_ids(salary, "HỢP ĐỒNG LAO ĐỘNG")
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "Bảo hiểm xã hội: người lao động đóng 8% tiền lương.",
+        "Thưởng hiệu quả tối đa 20% lương tháng.",
+        "Tạm ứng không quá 50% lương.",
+    ],
+)
+def test_other_percentages_are_not_the_probation_salary(line: str) -> None:
+    assert not _rule_ids(line, "HỢP ĐỒNG THỬ VIỆC")
+
+
+def test_job_title_from_the_context_sets_the_limit() -> None:
+    clause = "Thời gian thử việc là 90 ngày."
+    assert _rule_ids(clause, "HỢP ĐỒNG LAO ĐỘNG\nChức danh: Kỹ sư phần mềm")
+    assert not _rule_ids(clause, "HỢP ĐỒNG LAO ĐỘNG\nChức danh: Giám đốc Tài chính")

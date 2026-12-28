@@ -37,6 +37,11 @@ class Clause(BaseModel):
     title: str
     text: str
     category: ClauseCategory
+    context: str = ""  # contract name and job title, stated outside this clause
+
+    @property
+    def context_note(self) -> str:
+        return f"Bối cảnh hợp đồng: {self.context}\n" if self.context else ""
 
 
 class LegalCitation(BaseModel):

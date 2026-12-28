@@ -69,6 +69,7 @@ class MultiAgentDebate:
         contract_type: ContractType,
         rule_violations: list[dict[str, Any]] | None = None,
         evidence: list[LegalCitation] | None = None,
+        context_note: str = "",
     ) -> tuple[ClauseFinding, list[TraceEvent]]:
         """Run Advocate vs Corporate Counsel -> Judge debate and enforce Citation Guardrail."""
         rule_violations = rule_violations or []
@@ -84,6 +85,7 @@ class MultiAgentDebate:
             or "Không có"
         )
         shared_context = (
+            f"{context_note}"
             f"Căn cứ pháp lý truy xuất được:\n{law_context}\n"
             f"Vi phạm do công cụ kiểm tra số liệu phát hiện:\n{rule_context}\n"
         )

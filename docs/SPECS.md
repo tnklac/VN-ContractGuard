@@ -64,7 +64,7 @@
 │       │   ├── law_store.py            # Kho luật + Hybrid Retriever (BM25/TF-IDF + char-ngram)
 │       │   ├── rules.py                # Local deterministic rule-based checkers (BLLĐ 2019, BLDS/LTM)
 │       │   └── server.py               # FastMCP server (Tools, Resources, Prompts)
-│       ├── mcp_client.py               # MCPClientWrapper (stdio & in-process discovery + call metrics)
+│       ├── mcp_client.py               # MCPClientWrapper (stdio discovery + call metrics)
 │       ├── rag/
 │       │   ├── __init__.py
 │       │   └── agentic_rag.py          # Adaptive strategy + Corrective loop (Retrieve->Grade->Rewrite/Web)
@@ -173,7 +173,7 @@ Các model chính:
   - `law://templates/redline_clauses`
 - **1 Prompt:**
   - `prompt_clause_audit`
-- **MCPClientWrapper (`mcp_client.py`):** Hỗ trợ chế độ `in_process` (gọi trực tiếp qua MCP FastMCP tool/resource registry với kiểm tra schema chuẩn, cực nhanh cho 200 mẫu eval) VÀ chế độ `stdio` (spawn subprocess MCP server thật qua `mcp.client.stdio` để chứng minh giao thức MCP thực tế trong test & production). Tự động đếm `mcp_calls_total`, `mcp_calls_success`.
+- **MCPClientWrapper (`mcp_client.py`):** Khởi động MCP server ở tiến trình riêng qua `mcp.client.stdio`; web, CLI, eval và test đều gọi công cụ qua giao thức MCP. Mất kết nối tới server thì dừng rà soát và báo lỗi. Tự động đếm `mcp_calls_total`, `mcp_calls_success`.
 
 ### 4.2. Agentic RAG (`src/vn_contractguard/rag/agentic_rag.py`)
 - **Adaptive Strategy Router:**
@@ -219,7 +219,7 @@ Các model chính:
 
 1. **Unit & Integration Tests (`pytest`):**
    - Parser & PII masking (CCCD, phone, bank account, email, PDF/DOCX/TXT).
-   - MCP Server & Client (cả `in_process` và `stdio` transport thật, kiểm tra đủ Tools, Resources, Prompts).
+   - MCP Server & Client (qua transport `stdio` thật, kiểm tra đủ Tools, Resources, Prompts).
    - Local rules checker (đủ edge cases bao gồm mẫu gài hợp lệ).
    - Agentic RAG (adaptive routing, corrective rewrite loop, web search fallback, max_retries guard).
    - Multi-Agent Debate & LangGraph pipeline (parallel execution, selective debate, citation guardrail, memory follow-up Q&A).

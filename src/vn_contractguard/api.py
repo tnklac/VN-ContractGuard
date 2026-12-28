@@ -5,6 +5,8 @@ from __future__ import annotations
 import tempfile
 import uuid
 from collections import OrderedDict
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
@@ -161,7 +163,24 @@ def _resolve_settings(provider: str) -> Settings:
     return cfg
 
 
+@asynccontextmanager
+async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
+    """Keep one MCP server connection open for the lifetime of the app."""
+    cfg = get_settings()
+    async with MCPClientWrapper(settings=cfg) as client:
+        app.state.mcp = client
+        yield
+
+
+def _new_pipeline(cfg: Settings) -> ContractGuardPipeline:
+    """Build a pipeline on the shared MCP connection, with its own call counters."""
+    shared: MCPClientWrapper = app.state.mcp
+    client = MCPClientWrapper(settings=cfg, session=shared.session)
+    return ContractGuardPipeline(settings=cfg, mcp_client=client)
+
+
 app = FastAPI(
+    lifespan=_lifespan,
     title="VN-ContractGuard API",
     version="0.1.0",
     description="Multi-Agent Vietnamese Contract Risk Review API (Agentic RAG + Hybrid Debate + MCP)",
@@ -185,10 +204,10 @@ app.add_middleware(
 async def health() -> dict[str, Any]:
     """Return server health, active model tier config, and MCP manifest summary."""
     cfg = get_settings()
-    async with MCPClientWrapper(transport="in_process", settings=cfg) as client:
-        tools = await client.list_tools()
-        resources = await client.list_resources()
-        prompts = await client.list_prompts()
+    client: MCPClientWrapper = app.state.mcp
+    tools = await client.list_tools()
+    resources = await client.list_resources()
+    prompts = await client.list_prompts()
 
     return {
         "status": "ok",
@@ -196,7 +215,6 @@ async def health() -> dict[str, Any]:
         "fast_model": cfg.fast_model,
         "reasoning_model": cfg.reasoning_model,
         "mcp": {
-            "transport": cfg.mcp_transport,
             "tools": [t["name"] for t in tools],
             "resources": [r["uri"] for r in resources],
             "prompts": [p["name"] for p in prompts],
@@ -214,8 +232,7 @@ async def sample_contracts() -> list[dict[str, str]]:
 async def audit_text(req: AuditTextRequest) -> AuditResponse:
     """Audit raw Vietnamese contract text and create a follow-up session."""
     cfg = _resolve_settings(req.provider)
-    pipeline = ContractGuardPipeline(settings=cfg, mcp_transport="in_process")
-    await pipeline.mcp_client.connect()
+    pipeline = _new_pipeline(cfg)
     try:
         report = await pipeline.audit_text(
             text=req.text,
@@ -265,8 +282,7 @@ async def audit_file(
         raise HTTPException(status_code=400, detail="File tải lên bị rỗng.")
 
     cfg = _resolve_settings(provider)
-    pipeline = ContractGuardPipeline(settings=cfg, mcp_transport="in_process")
-    await pipeline.mcp_client.connect()
+    pipeline = _new_pipeline(cfg)
 
     tmp_path: Path | None = None
     try:

@@ -10,7 +10,6 @@ from typing import Any, Literal
 
 from vn_contractguard.llm.base import BaseLLMProvider
 from vn_contractguard.mcp_client import MCPClientWrapper
-from vn_contractguard.mcp_server.rules import extract_and_check_clause
 from vn_contractguard.models import (
     Clause,
     ClauseCategory,
@@ -32,6 +31,50 @@ _SPECIALIST_NAMES: dict[ClauseCategory, str] = {
     "confidentiality_ip": "ConfidentialityIPSpecialist",
     "working_time_leave": "WorkingTimeLeaveSpecialist",
     "admin_general": "AdminGeneralSpecialist",
+}
+
+# What each specialist looks for. Only `full` uses it: simple_rag and agentic_rag measure retrieval alone.
+_SPECIALIST_FOCUS: dict[ClauseCategory, str] = {
+    "probation_salary": (
+        "Chuyên môn của bạn: thử việc, tiền lương, bảo hiểm, đặt cọc và giấy tờ gốc. Cần soi:\n"
+        "- Thời gian thử việc so với chức danh: tối đa 180 ngày với người quản lý doanh nghiệp, "
+        "60 ngày với việc cần trình độ cao đẳng trở lên, 30 ngày với việc cần trình độ trung cấp, "
+        "06 ngày làm việc với việc khác; chỉ thử việc một lần cho một công việc.\n"
+        "- Lương thử việc ít nhất 85% lương chính thức; kỳ hạn trả lương; căn cứ khấu trừ lương.\n"
+        "- Hợp đồng lao động né bảo hiểm bắt buộc, giữ bản chính giấy tờ, bắt đặt cọc hoặc ký quỹ.\n"
+        "- Hợp đồng dịch vụ: hạn thanh toán quá dài hoặc phụ thuộc vào bên thứ ba."
+    ),
+    "termination_penalty": (
+        "Chuyên môn của bạn: chấm dứt hợp đồng, kỷ luật, phạt và bồi thường. Cần soi:\n"
+        "- Phạt tiền hoặc cắt lương thay cho kỷ luật lao động; hình thức kỷ luật ngoài luật; lý do sa thải.\n"
+        "- Thời hạn báo trước khi nghỉ việc và lý do người sử dụng lao động đơn phương chấm dứt.\n"
+        "- Bồi thường khi nghỉ việc, hoàn trả chi phí đào tạo có đúng chi phí thực tế hay không.\n"
+        "- Hợp đồng dịch vụ, thương mại: mức phạt vi phạm (Luật Thương mại giới hạn 8% phần nghĩa vụ bị vi phạm) "
+        "và quyền chấm dứt có cân xứng giữa hai bên hay không."
+    ),
+    "confidentiality_ip": (
+        "Chuyên môn của bạn: bảo mật, không cạnh tranh và sở hữu trí tuệ. Cần soi:\n"
+        "- Phạm vi, thời hạn bảo mật và mức bồi thường có rõ ràng, hợp lý hay không; "
+        "nghĩa vụ giữ bí mật kinh doanh thông thường không phải là rủi ro.\n"
+        "- Không cạnh tranh: thời hạn, lĩnh vực, địa bàn và khoản bù đắp cho người bị hạn chế.\n"
+        "- Chuyển giao sở hữu trí tuệ có lấn sang sản phẩm cá nhân làm ngoài giờ, ngoài phạm vi công việc hay không."
+    ),
+    "working_time_leave": (
+        "Chuyên môn của bạn: giờ làm việc, làm thêm giờ, nghỉ ngơi và thai sản. Cần soi:\n"
+        "- Giờ làm bình thường tối đa 08 giờ/ngày và 48 giờ/tuần (tính theo tuần thì tối đa 10 giờ/ngày).\n"
+        "- Làm thêm giờ phải có sự đồng ý, không vượt giới hạn theo ngày, tháng, năm; "
+        "trả ít nhất 150% ngày thường, 200% ngày nghỉ tuần, 300% ngày lễ.\n"
+        "- Nghỉ hằng tuần ít nhất 24 giờ liên tục, nghỉ giữa giờ, nghỉ lễ hưởng nguyên lương, "
+        "nghỉ hằng năm ít nhất 12 ngày khi làm đủ 12 tháng.\n"
+        "- Quyền của lao động nữ mang thai, nghỉ thai sản, nuôi con nhỏ."
+    ),
+    "admin_general": (
+        "Chuyên môn của bạn: điều khoản chung và hành chính. Cần soi:\n"
+        "- Một bên được đơn phương thay đổi công việc, địa điểm, thù lao hoặc nội dung hợp đồng.\n"
+        "- Tự động gia hạn, miễn trừ trách nhiệm, bồi thường không giới hạn hoặc chỉ ràng buộc một bên.\n"
+        "- Thời hạn hợp đồng lao động xác định thời hạn không quá 36 tháng.\n"
+        "- Thông tin các bên, hiệu lực, số bản, giải quyết tranh chấp theo pháp luật thường là SAFE."
+    ),
 }
 
 # Shared by every ablation mode so that modes differ only in the technique under test
@@ -62,8 +105,8 @@ class SpecialistDispatcher:
     def __init__(
         self,
         fast_llm: BaseLLMProvider,
+        mcp_client: MCPClientWrapper,
         rag: AgenticRAG | None = None,
-        mcp_client: MCPClientWrapper | None = None,
         max_rag_retries: int = 2,
     ) -> None:
         self.fast_llm = fast_llm
@@ -110,16 +153,14 @@ class SpecialistDispatcher:
         rule_violations: list[dict[str, Any]] = []
         if mode == "full":
             resolved_ct = contract_type if contract_type != "auto" else "labor_contract"
-            if self.mcp_client is not None:
-                rule_check = await self.mcp_client.call_tool(
-                    "check_labor_rules",
-                    {"clause_text": clause.text, "contract_type": resolved_ct},
-                )
-            else:
-                rule_check = extract_and_check_clause(
-                    clause.text,
-                    contract_type=resolved_ct,
-                )
+            rule_check = await self.mcp_client.call_tool(
+                "check_labor_rules",
+                {
+                    "clause_text": clause.text,
+                    "contract_type": resolved_ct,
+                    "contract_context": clause.context,
+                },
+            )
             rule_violations = rule_check.get("violations", [])
             trace.append(
                 TraceEvent(
@@ -135,15 +176,22 @@ class SpecialistDispatcher:
             f"Vai trò người dùng: {user_role}\n"
             f"Loại hợp đồng: {contract_type}\n"
             f"Nhóm điều khoản: {clause.category}\n"
+            f"{clause.context_note}"
             f"Điều khoản ({clause.clause_id}):\n{clause.text}\n\n"
             f"Căn cứ pháp lý truy xuất được:\n{citations_context or 'Không có'}\n\n"
             f"{LABEL_GUIDE}\n\n"
             "Hãy phân tích và trả về JSON gồm: violation_type (ILLEGAL|UNFAVORABLE|SAFE), "
             "severity (LOW|MEDIUM|HIGH), confidence_score (0.0-1.0), reason, suggested_redline."
         )
+        system_prompt = f"Bạn là {agent_name}, chuyên gia rà soát hợp đồng Việt Nam."
+        if mode == "full":
+            system_prompt += (
+                f"\n{_SPECIALIST_FOCUS[clause.category]}\n"
+                "Nếu điều khoản có nội dung ngoài chuyên môn này, vẫn đánh giá toàn bộ điều khoản."
+            )
         raw_json = await self.fast_llm.generate(
             prompt=prompt,
-            system_prompt=f"Bạn là {agent_name}, chuyên gia rà soát hợp đồng Việt Nam.",
+            system_prompt=system_prompt,
             json_mode=True,
         )
         parsed = self._parse_llm_json(raw_json)
@@ -227,6 +275,7 @@ class SpecialistDispatcher:
     ) -> SpecialistOutput:
         prompt = (
             f"Vai trò: {user_role} | Loại HĐ: {contract_type}\n"
+            f"{clause.context_note}"
             f"Điều khoản ({clause.clause_id}): {clause.text}\n\n"
             f"{LABEL_GUIDE}\n\n"
             "Trả về JSON: violation_type (ILLEGAL|UNFAVORABLE|SAFE), "

@@ -8,7 +8,6 @@ import pytest
 
 from vn_contractguard.config import Settings
 from vn_contractguard.llm.base import BaseLLMProvider
-from vn_contractguard.mcp_client import MCPClientWrapper
 
 
 class StubLLMProvider(BaseLLMProvider):
@@ -31,7 +30,8 @@ class StubLLMProvider(BaseLLMProvider):
             return "đơn phương chấm dứt hợp đồng lao động giữ bản chính giấy tờ phạt tiền Điều 17 Điều 35 Điều 127"
 
         if json_mode:
-            clause_part = combined.split("căn cứ pháp lý")[0]
+            # Specialist system prompts name the violations to look for, so match on the prompt only
+            clause_part = prompt.lower().split("căn cứ pháp lý")[0]
             if "180 ngày" in clause_part and ("giám đốc" in clause_part or "quản lý" in clause_part):
                 return json.dumps(
                     {
@@ -89,8 +89,8 @@ def stub_llm_providers(monkeypatch: pytest.MonkeyPatch) -> tuple[StubLLMProvider
 
 @pytest.fixture
 def test_settings() -> Settings:
-    """Return Settings with in_process MCP transport for fast test execution."""
-    return Settings(llm_provider="ollama", mcp_transport="in_process")
+    """Return Settings that never call a paid LLM; tools still go through the real MCP server."""
+    return Settings(llm_provider="ollama")
 
 
 @pytest.fixture
@@ -120,9 +120,3 @@ def sample_service_contract_text() -> str:
         "Điều 3. Phạt vi phạm hợp đồng thương mại\n"
         "Nếu Bên B chậm tiến độ sẽ bị phạt 15% giá trị phần nghĩa vụ bị vi phạm.\n"
     )
-
-
-@pytest.fixture
-def mcp_client() -> MCPClientWrapper:
-    """Fast in-process MCPClientWrapper fixture."""
-    return MCPClientWrapper(transport="in_process")

@@ -133,7 +133,7 @@ flowchart TD
 ### 4.2. Đặc tả chi tiết 3 thành phần kỹ thuật
 
 #### A. MCP Server (`vn-contractguard-legal`) & Client
-Triển khai độc lập bằng Python (`mcp` SDK), hỗ trợ cả 2 transport: **`in_process`** (tốc độ cao cho eval hàng loạt) và **`stdio`** (giao thức MCP thực tế qua subprocess), cung cấp đủ **3 primitives** (trang 48):
+Triển khai độc lập bằng Python (`mcp` SDK), chạy ở tiến trình riêng và giao tiếp qua transport **`stdio`** của giao thức MCP, cung cấp đủ **3 primitives** (trang 48):
 - **Tools (4 công cụ):**
   - `search_law_db(query: str, law_name: str, top_k: int)`: Truy vấn kho luật Việt Nam (*BLLĐ 2019* — 38 điều bao gồm Điều 40, *BLDS 2015* & *LTM 2005*) bằng Hybrid TF-IDF word + char-ngram cosine retriever; trả về đầy đủ `title` và toàn văn `content` (đưa vào LLM qua `LegalCitation.prompt_text`).
   - `web_search_legal_update(query: str)`: Tìm kiếm nghị định/thông tư mới nhất (Tavily API hoặc fallback kho `legal_updates.json`: NĐ 145/2020, NĐ 283/2026, NĐ 293/2025, LDN 2020).
@@ -178,7 +178,7 @@ Triển khai độc lập bằng Python (`mcp` SDK), hỗ trợ cả 2 transport
 ### 4.4. Tech Stack triển khai
 - **Runtime & Packaging:** Python `3.12` quản lý bằng `uv` (`pyproject.toml`).
 - **Orchestration Framework:** `LangGraph` (`StateGraph`) + `langchain-core`.
-- **Protocol:** `MCP Python SDK` (`mcp`, hỗ trợ `in_process` và `stdio`).
+- **Protocol:** `MCP Python SDK` (`mcp`, transport `stdio`).
 - **Retrieval & Metrics:** Hybrid TF-IDF word + char-ngram cosine retriever (`scikit-learn`, `numpy`), dễ mở rộng sang Vector DB (`ChromaDB`/`Qdrant`).
 - **Giao diện & CLI:** `Typer` + `Rich` (`vn-contractguard audit`, `vn-contractguard mcp-info`, `vn-contractguard serve`), Backend `FastAPI` (`src/vn_contractguard/api.py`), và Frontend `React + Vite + TypeScript + Tailwind CSS` (`frontend/`).
 - **Kiểm thử & Lint:** `pytest`, `pytest-asyncio`, `ruff`.

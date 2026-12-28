@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Literal, Self
+from typing import Self
 
 from vn_contractguard.agents.graph import ContractAuditGraph
 from vn_contractguard.agents.memory import FollowUpAgent, SessionMemory
@@ -26,11 +26,10 @@ class ContractGuardPipeline:
     def __init__(
         self,
         settings: Settings | None = None,
-        mcp_transport: Literal["in_process", "stdio"] | None = None,
+        mcp_client: MCPClientWrapper | None = None,
     ) -> None:
         self.settings = settings or get_settings()
-        transport = mcp_transport or self.settings.mcp_transport
-        self.mcp_client = MCPClientWrapper(transport=transport, settings=self.settings)
+        self.mcp_client = mcp_client or MCPClientWrapper(settings=self.settings)
         self.graph = ContractAuditGraph(mcp_client=self.mcp_client, settings=self.settings)
         self.memory = SessionMemory()
         self.followup_agent = FollowUpAgent(

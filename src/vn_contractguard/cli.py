@@ -114,10 +114,10 @@ def mcp_info_cmd() -> None:
     """Inspect MCP server Tools, Resources, and Prompts."""
 
     async def _inspect():
-        client = MCPClientWrapper(transport="in_process")
-        tools = await client.list_tools()
-        resources = await client.list_resources()
-        prompts = await client.list_prompts()
+        async with MCPClientWrapper() as client:
+            tools = await client.list_tools()
+            resources = await client.list_resources()
+            prompts = await client.list_prompts()
         return tools, resources, prompts
 
     tools, resources, prompts = asyncio.run(_inspect())

@@ -2,9 +2,6 @@ import type {
   AuditResponse,
   ContractType,
   FollowUpResponse,
-  HealthResponse,
-  PipelineMode,
-  ProviderChoice,
   SampleContract,
   UserRole,
 } from "./types";
@@ -23,11 +20,6 @@ async function handleResponse<T>(res: Response): Promise<T> {
   return (await res.json()) as T;
 }
 
-export async function fetchHealth(): Promise<HealthResponse> {
-  const res = await fetch("/api/health");
-  return handleResponse<HealthResponse>(res);
-}
-
 export async function fetchSampleContracts(): Promise<SampleContract[]> {
   const res = await fetch("/api/sample-contracts");
   return handleResponse<SampleContract[]>(res);
@@ -37,8 +29,6 @@ export async function auditContractText(params: {
   text: string;
   user_role: UserRole;
   contract_type: ContractType;
-  mode: PipelineMode;
-  provider: ProviderChoice;
 }): Promise<AuditResponse> {
   const res = await fetch("/api/audit/text", {
     method: "POST",
@@ -52,15 +42,11 @@ export async function auditContractFile(params: {
   file: File;
   user_role: UserRole;
   contract_type: ContractType;
-  mode: PipelineMode;
-  provider: ProviderChoice;
 }): Promise<AuditResponse> {
   const form = new FormData();
   form.append("file", params.file);
   form.append("user_role", params.user_role);
   form.append("contract_type", params.contract_type);
-  form.append("mode", params.mode);
-  form.append("provider", params.provider);
 
   const res = await fetch("/api/audit/file", {
     method: "POST",

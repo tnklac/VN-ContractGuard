@@ -171,7 +171,7 @@ class ContractAuditGraph:
                 "trace": trace,
             }
 
-        async def _maybe_debate(out: SpecialistOutput):
+        async def _maybe_debate(clause: Clause, out: SpecialistOutput):
             if not self.debate.should_trigger(out.finding):
                 return out.finding, [], False
             updated, d_trace = await self.debate.run(
@@ -180,10 +180,11 @@ class ContractAuditGraph:
                 contract_type=state["contract_type"],
                 rule_violations=out.rule_violations,
                 evidence=out.evidence,
+                context_note=clause.context_note,
             )
             return updated, d_trace, True
 
-        results = await asyncio.gather(*[_maybe_debate(o) for o in outputs])
+        results = await asyncio.gather(*map(_maybe_debate, state["clauses"], outputs))
         final_findings: list[ClauseFinding] = []
         debate_count = 0
         for finding, d_trace, triggered in results:

@@ -1,38 +1,25 @@
 import { useState } from "react";
-import { ChevronDown, FileText, FileUp, Loader2, X } from "lucide-react";
-import type {
-  ContractType,
-  HealthResponse,
-  PipelineMode,
-  ProviderChoice,
-  SampleContract,
-  UserRole,
-} from "../types";
+import { FileText, FileUp, Loader2, X } from "lucide-react";
+import type { ContractType, SampleContract, UserRole } from "../types";
 
 interface InputPanelProps {
   samples: SampleContract[];
   loading: boolean;
-  health: HealthResponse | null;
   onSubmitText: (params: {
     text: string;
     user_role: UserRole;
     contract_type: ContractType;
-    mode: PipelineMode;
-    provider: ProviderChoice;
   }) => void;
   onSubmitFile: (params: {
     file: File;
     user_role: UserRole;
     contract_type: ContractType;
-    mode: PipelineMode;
-    provider: ProviderChoice;
   }) => void;
 }
 
 export function InputPanel({
   samples,
   loading,
-  health,
   onSubmitText,
   onSubmitFile,
 }: InputPanelProps) {
@@ -41,8 +28,6 @@ export function InputPanel({
   const [file, setFile] = useState<File | null>(null);
   const [userRole, setUserRole] = useState<UserRole>("employee");
   const [contractType, setContractType] = useState<ContractType>("auto");
-  const [mode, setMode] = useState<PipelineMode>("full");
-  const [provider, setProvider] = useState<ProviderChoice>("default");
   const [dragActive, setDragActive] = useState(false);
 
   const handleLoadSample = (sample: SampleContract) => {
@@ -60,8 +45,6 @@ export function InputPanel({
         file,
         user_role: userRole,
         contract_type: contractType,
-        mode,
-        provider,
       });
     } else {
       if (!text.trim()) return;
@@ -69,8 +52,6 @@ export function InputPanel({
         text: text.trim(),
         user_role: userRole,
         contract_type: contractType,
-        mode,
-        provider,
       });
     }
   };
@@ -214,50 +195,6 @@ export function InputPanel({
               </select>
             </label>
         </div>
-
-        <details className="group/adv border-y border-line">
-          <summary className="flex min-h-14 items-center justify-between gap-4 text-base font-semibold">
-            Tùy chọn kỹ thuật
-            <ChevronDown
-              aria-hidden="true"
-              className="h-6 w-6 shrink-0 transition-transform group-open/adv:rotate-180"
-            />
-          </summary>
-          <div className="grid gap-4 pb-5 sm:grid-cols-2">
-            <label className="flex flex-col gap-1.5 text-base font-semibold">
-              Chế độ Pipeline
-              <select
-                value={mode}
-                onChange={(e) => setMode(e.target.value as PipelineMode)}
-                className="field font-normal"
-              >
-                <option value="full">Full (Agentic RAG + Debate + MCP)</option>
-                <option value="agentic_rag">Agentic RAG</option>
-                <option value="simple_rag">Simple RAG</option>
-                <option value="zero_shot">Zero-Shot Baseline</option>
-              </select>
-            </label>
-            <label className="flex flex-col gap-1.5 text-base font-semibold">
-              LLM Provider
-              <select
-                value={provider}
-                onChange={(e) => setProvider(e.target.value as ProviderChoice)}
-                className="field font-normal"
-              >
-                <option value="default">Mặc định (.env)</option>
-                <option value="gemini">Google Gemini</option>
-                <option value="openai">OpenAI</option>
-                <option value="ollama">Ollama Local</option>
-              </select>
-            </label>
-            {health && (
-              <p className="text-base text-mute sm:col-span-2">
-                Mặc định đang dùng: {health.llm_provider}, {health.fast_model}. Có{" "}
-                {health.mcp.tools.length} công cụ MCP.
-              </p>
-            )}
-          </div>
-        </details>
 
         <button type="submit" disabled={!canSubmit} className="btn btn-primary min-h-14 px-8 text-lg">
           {loading && <Loader2 aria-hidden="true" className="h-5 w-5 animate-spin" />}
