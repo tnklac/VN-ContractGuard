@@ -35,7 +35,7 @@ async def test_adaptive_strategy_selection(
 
 
 @pytest.mark.asyncio
-async def test_agentic_rag_colloquial_rewrite_and_max_retries(
+async def test_agentic_rag_colloquial_rewrites_once(
     stub_llm_providers: tuple[BaseLLMProvider, BaseLLMProvider],
 ) -> None:
     fast_llm, _ = stub_llm_providers
@@ -52,21 +52,12 @@ async def test_agentic_rag_colloquial_rewrite_and_max_retries(
             clause=clause,
             contract_type="labor_contract",
             mode="agentic_rag",
-            max_retries=2,
         )
         assert res.strategy_used == "AGENTIC_RAG"
-        assert res.retries <= 2
+        assert res.retries == 1
+        assert len(res.rewritten_queries) == 1
         assert len(res.citations) >= 1
-        assert client.mcp_calls_total >= 1
-
-        # Respects max_retries=1 guard
-        res_limited = await rag.retrieve(
-            clause=clause,
-            contract_type="labor_contract",
-            mode="agentic_rag",
-            max_retries=1,
-        )
-        assert res_limited.retries <= 1
+        assert client.mcp_calls_total == 2
 
 
 @pytest.mark.asyncio
@@ -87,7 +78,6 @@ async def test_simple_rag_single_step(
             clause=clause,
             contract_type="labor_contract",
             mode="simple_rag",
-            max_retries=2,
         )
         assert res.retries == 0
         assert res.self_corrected is False

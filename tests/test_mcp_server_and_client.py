@@ -16,12 +16,7 @@ async def test_mcp_tools_resources_prompts(tmp_path: Path) -> None:
     async with MCPClientWrapper() as client:
         tools = await client.list_tools()
         tool_names = {t["name"] for t in tools}
-        assert {
-            "search_law_db",
-            "web_search_legal_update",
-            "check_labor_rules",
-            "export_review_report",
-        }.issubset(tool_names)
+        assert tool_names == {"search_law_db", "check_labor_rules", "export_review_report"}
 
         resources = await client.list_resources()
         resource_uris = {r["uri"] for r in resources}
@@ -38,17 +33,17 @@ async def test_mcp_tools_resources_prompts(tmp_path: Path) -> None:
         law_res = await client.call_tool("search_law_db", {"query": "thời gian thử việc 60 ngày", "top_k": 3})
         assert "results" in law_res and len(law_res["results"]) >= 1
 
-        # Tool 2: web_search_legal_update (offline fallback to legal_updates.json)
-        upd_res = await client.call_tool("web_search_legal_update", {"query": "lương tối thiểu vùng"})
-        assert "results" in upd_res
+        # Decrees are part of the same law store
+        upd_res = await client.call_tool("search_law_db", {"query": "mức lương tối thiểu vùng", "top_k": 1})
+        assert upd_res["results"][0]["law_short"] == "NĐ 293/2025/NĐ-CP"
 
-        # Tool 3: check_labor_rules
+        # Tool 2: check_labor_rules
         rule_res = await client.call_tool("check_labor_rules", {"probation_days": 90, "job_level": "college_plus"})
         assert rule_res["is_compliant"] is False
         salary_res = await client.call_tool("check_labor_rules", {"probation_salary_percent": 70.0})
         assert salary_res["violations"][0]["citation_key"] == "BLLĐ 2019 - Điều 26"
 
-        # Tool 4: export_review_report
+        # Tool 3: export_review_report
         out_file = tmp_path / "out_report.json"
         exp_res = await client.call_tool(
             "export_review_report",

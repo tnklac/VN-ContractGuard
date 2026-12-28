@@ -20,7 +20,7 @@ Người ký hợp đồng thường không rành luật, nên gặp ba khó kh�
 |---|---|---|
 | Tra luật một lần (RAG thường) | Hợp đồng dùng lời đời thường, luật dùng thuật ngữ, nên dễ tra không trúng | **Agentic RAG:** tự đánh giá kết quả, chưa sát thì viết lại câu hỏi và tra lại |
 | Hỏi một AI duy nhất | Dễ báo oan hoặc bỏ sót | **Multi-Agent Debate:** hai agent phản biện, agent thứ ba phân xử |
-| Để AI tự tính số liệu | AI có thể so sai con số | **MCP:** agent gọi công cụ kiểm tra số liệu viết bằng code, qua một giao thức chuẩn |
+| Để agent tự nhớ luật và tự tính số liệu | AI có thể nhớ sai luật, so sai con số | **MCP:** giao thức chung để 5 agent lấy kết quả tra luật và kiểm tra số liệu |
 
 Ba kỹ thuật này lấy từ bài giảng `Buổi 7_Agentic.pdf`: Agentic RAG (trang 32–34), Multi-Agent (trang 40–44), MCP (trang 18–20 và 47–50).
 
@@ -58,10 +58,11 @@ flowchart TD
     DEB --> JUDGE["Judge phân xử"]
     JUDGE --> REP
 
-    SPEC <-->|"tra luật (Agentic RAG),<br/>kiểm tra số liệu"| MCP
-    JUDGE <-->|"danh mục điều luật"| MCP
-    REP <-->|"nội dung bắt buộc"| MCP
-    MCP["MCP Server, chạy ở tiến trình riêng"]
+    SPEC <-->|"giao thức MCP"| SERVER
+    subgraph SERVER["1 MCP Server"]
+        LAW["Tra luật<br/>(dùng trong Agentic RAG)"]
+        RULE["Kiểm tra số liệu"]
+    end
 ```
 
 1. **Tiền xử lý:** ẩn CCCD, số điện thoại, email, số tài khoản trước khi gửi cho AI, rồi tách hợp đồng thành từng điều. Điều dài được tách tiếp theo mục con.
@@ -72,25 +73,39 @@ flowchart TD
 ### 4.2. Agentic RAG: tra luật và tự tra lại
 
 - Điều khoản hành chính đơn giản thì không cần tra luật. Các điều còn lại đều được tra.
-- Kết quả chưa sát thì sửa tối đa 2 lần:
-  1. Viết lại câu hỏi bằng thuật ngữ pháp lý. Ví dụ "nghỉ ngang bị bắt đền tiền" thành "đơn phương chấm dứt hợp đồng, bồi thường chi phí đào tạo".
-  2. Tra thêm văn bản cập nhật.
+- Kết quả chưa sát thì viết lại câu hỏi bằng thuật ngữ pháp lý rồi tra lại một lần. Ví dụ "nghỉ ngang bị bắt đền tiền" thành "đơn phương chấm dứt hợp đồng, bồi thường chi phí đào tạo".
+- Không tìm luật trên web. Căn cứ chỉ lấy từ kho luật đã chuẩn bị (bộ luật và nghị định); thiếu luật nào thì bổ sung vào kho.
 - Mọi lần tra luật đều gọi công cụ qua MCP.
 
-### 4.3. MCP: cách agent dùng công cụ
+### 4.3. MCP: giao thức giữa 5 agent với phần tra luật và kiểm tra số liệu
 
-Công cụ không nằm trong code của agent. Chúng nằm ở một **MCP server chạy riêng**, và agent chỉ dùng được bằng cách gửi yêu cầu qua giao thức MCP. Hệ thống không có đường gọi thẳng hàm.
+Năm agent không tự nhớ luật và không tự tính số liệu. Khi xét một điều khoản, hệ thống gửi yêu cầu **qua giao thức MCP** tới **một MCP server duy nhất** chạy riêng, nơi giữ kho luật và bộ kiểm tra số liệu, rồi đưa kết quả về cho agent.
 
-| Công cụ | Việc làm |
-|---|---|
-| `search_law_db` | Tra kho luật |
-| `web_search_legal_update` | Tra văn bản cập nhật |
-| `check_labor_rules` | So số liệu và hành vi bị cấm với luật, bằng code |
-| `export_review_report` | Xuất báo cáo |
+```text
+                                            ┌─ Tra luật          (search_law_db)
+5 agent ◄── giao thức MCP ──► 1 MCP server ─┤
+                                            └─ Kiểm tra số liệu  (check_labor_rules)
+```
 
-- **Lợi ích:** thêm luật hoặc sửa công cụ ở server mà không phải sửa agent.
-- **Ai quyết định gọi công cụ nào:** code điều phối, không phải AI. Nhờ vậy điều khoản nào cũng được kiểm tra số liệu.
-- **Mất kết nối với server:** hệ thống dừng và báo lỗi, không trả báo cáo thiếu căn cứ.
+| Qua MCP | Gửi đi | Nhận về |
+|---|---|---|
+| **Tra luật** | Nội dung điều khoản, hoặc câu hỏi đã viết lại | Các điều luật gần nhất, kèm toàn văn |
+| **Kiểm tra số liệu** | Nội dung điều khoản, loại hợp đồng, chức danh | Các vi phạm tìm thấy, kèm điều luật |
+
+**Ví dụ** với điều khoản "lương thử việc bằng 70% lương chính thức":
+1. Agent "Thử việc và lương" được giao điều khoản này.
+2. Qua MCP, phần tra luật trả về Điều 26 Bộ luật Lao động 2019.
+3. Qua MCP, phần kiểm tra số liệu trả về: 70% thấp hơn mức tối thiểu 85%.
+4. Agent dựa vào hai kết quả đó để gắn nhãn "trái luật" và viết câu đề xuất sửa.
+
+**Vì sao dùng MCP:**
+- **Dùng chung:** cả 5 agent dùng cùng một kho luật và một bộ kiểm tra, theo cùng một cách gọi.
+- **Tách rời:** thêm luật hoặc sửa cách kiểm tra ở server mà không phải sửa agent.
+- **An toàn:** mất kết nối thì hệ thống dừng và báo lỗi, không trả báo cáo thiếu căn cứ.
+
+**Vòng lặp Agentic RAG nằm ở đâu?** Phần quyết định có tra lại hay không và phần viết lại câu hỏi nằm ở chương trình chính. Mỗi lần cần tìm trong kho luật, vòng lặp đó gọi qua MCP server này.
+
+Ngoài hai phần chính trên, server còn có công cụ xuất báo cáo và danh sách nội dung bắt buộc của hợp đồng. Chi tiết trong [SPECS.md](SPECS.md).
 
 ### 4.4. Multi-Agent: chuyên viên và tranh luận
 

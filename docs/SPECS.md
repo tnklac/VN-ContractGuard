@@ -94,6 +94,8 @@ Bốn bước chạy lần lượt:
 
 ## 5. MCP
 
+MCP là giao thức giữa 5 agent với phần tra luật (`search_law_db`) và phần kiểm tra số liệu (`check_labor_rules`). Vòng lặp Agentic RAG chạy ở chương trình chính và gọi `search_law_db` qua MCP.
+
 ### Client (`mcp_client.py`)
 
 - `MCPClientWrapper` khởi động server ở tiến trình riêng và giao tiếp qua `stdio`. Web và CLI đều đi qua đây, **không có đường gọi thẳng hàm**.
@@ -103,12 +105,11 @@ Bốn bước chạy lần lượt:
 
 ### Server (`mcp_server/server.py`)
 
-**4 tools**
+**3 tools**
 
 | Tool | Tham số chính | Dùng khi |
 |---|---|---|
 | `search_law_db` | `query`, `law_name`, `top_k` | Tra luật, lấy danh mục điều luật cho Judge, hỏi đáp thêm |
-| `web_search_legal_update` | `query`, `top_k` | Tra lại lần 2. Có `TAVILY_API_KEY` thì tìm trên web, không có thì đọc `legal_updates.json` |
 | `check_labor_rules` | `clause_text`, `contract_type`, `contract_context` | Kiểm tra mọi điều khoản ở chế độ `full` |
 | `export_review_report` | `report_json`, `output_path`, `fmt` | Xuất báo cáo `.md` hoặc `.json` |
 
@@ -145,9 +146,8 @@ Code rút con số và dấu hiệu từ câu chữ, rồi so với luật. Vi p
 - `AGENTIC_RAG`: điều khoản có con số, có từ khóa rủi ro (phạt, đặt cọc, giữ bằng, tăng ca...), hoặc thuộc nhóm lương, chấm dứt, bảo mật.
 - `SIMPLE_RAG`: các điều còn lại, chỉ tra một lần.
 
-**Tra lại (tối đa 2 lần):** kết quả có điểm cao nhất dưới 0,25 bị coi là chưa sát. Với điều khoản dùng lời đời thường, ngưỡng của lần tra đầu là 0,35.
-1. Viết lại câu hỏi bằng từ điển thuật ngữ và `fast_llm`, rồi gọi lại `search_law_db`.
-2. Vẫn chưa sát thì gọi `web_search_legal_update`.
+**Tra lại (tối đa 1 lần):** kết quả có điểm cao nhất dưới 0,25 bị coi là chưa sát. Với điều khoản dùng lời đời thường, ngưỡng của lần tra đầu là 0,35.
+Khi đó hệ thống viết lại câu hỏi bằng từ điển thuật ngữ và `fast_llm`, rồi gọi lại `search_law_db`. Không tìm trên web: căn cứ pháp lý chỉ lấy từ kho luật.
 
 ## 7. Agents
 
@@ -175,8 +175,7 @@ Code rút con số và dấu hiệu từ câu chữ, rồi so với luật. Vi p
 | `REASONING_MODEL` | Mô hình cho Judge và hỏi đáp thêm |
 | `GEMINI_API_KEY`, `OPENAI_API_KEY` | Bắt buộc có key ứng với `LLM_PROVIDER` |
 | `OPENAI_BASE_URL`, `OLLAMA_BASE_URL` | Địa chỉ dịch vụ |
-| `TAVILY_API_KEY` | Không bắt buộc, dùng để tìm văn bản cập nhật trên web |
-| `MAX_RAG_RETRIES`, `MAX_DEBATE_ROUNDS` | Mặc định đều là 2 |
+| `MAX_DEBATE_ROUNDS` | Số vòng tranh luận, mặc định là 2 |
 
 ## 9. Kiểm thử
 

@@ -3,12 +3,8 @@
 from __future__ import annotations
 
 import json
-import logging
-import os
 from pathlib import Path
 from typing import Any
-
-import httpx
 
 try:
     from mcp.server.mcpserver import MCPServer as FastMCP
@@ -19,7 +15,6 @@ from vn_contractguard.mcp_server.law_store import LawStore
 from vn_contractguard.mcp_server.rules import check_labor_rules as _check_labor_rules
 from vn_contractguard.mcp_server.rules import extract_and_check_clause
 
-logger = logging.getLogger(__name__)
 mcp = FastMCP("vn-contractguard-legal")
 _LAW_STORE = LawStore()
 
@@ -33,39 +28,6 @@ def search_law_db(
     """Search Vietnamese statutory articles (BLLĐ 2019, BLDS 2015, LTM 2005, Nghị định)."""
     results = _LAW_STORE.search(query=query, law_name=law_name, top_k=top_k)
     return {"results": results, "query": query}
-
-
-@mcp.tool()
-def web_search_legal_update(query: str, top_k: int = 3) -> dict[str, Any]:
-    """Search recent Vietnamese legal updates via Tavily API if configured, else offline legal_updates.json."""
-    tavily_key = os.getenv("TAVILY_API_KEY", "").strip()
-    if tavily_key:
-        try:
-            resp = httpx.post(
-                "https://api.tavily.com/search",
-                json={"api_key": tavily_key, "query": query, "max_results": top_k},
-                timeout=15.0,
-            )
-            resp.raise_for_status()
-            items = resp.json().get("results", [])
-            results = [
-                {
-                    "law": item.get("title", "Cập nhật pháp luật"),
-                    "law_short": "Web Update",
-                    "article": "Thông tin trực tuyến",
-                    "title": item.get("title", ""),
-                    "content": item.get("content", ""),
-                    "score": float(item.get("score", 0.75)),
-                    "url": item.get("url", ""),
-                }
-                for item in items
-            ]
-            return {"results": results, "query": query, "source": "tavily"}
-        except (httpx.HTTPError, ValueError, KeyError, TypeError) as exc:
-            logger.warning("Tavily web search failed, falling back to offline store: %s", exc)
-
-    results = _LAW_STORE.search_updates(query=query, top_k=top_k)
-    return {"results": results, "query": query, "source": "offline_legal_updates"}
 
 
 @mcp.tool()

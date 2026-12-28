@@ -107,12 +107,10 @@ class SpecialistDispatcher:
         fast_llm: BaseLLMProvider,
         mcp_client: MCPClientWrapper,
         rag: AgenticRAG | None = None,
-        max_rag_retries: int = 2,
     ) -> None:
         self.fast_llm = fast_llm
         self.rag = rag
         self.mcp_client = mcp_client
-        self.max_rag_retries = max_rag_retries
 
     async def analyze_all(
         self,
@@ -324,7 +322,6 @@ class SpecialistDispatcher:
             clause=clause,
             contract_type=contract_type,
             mode=rag_mode,
-            max_retries=self.max_rag_retries,
         )
 
     @staticmethod

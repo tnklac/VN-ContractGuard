@@ -72,7 +72,6 @@ class ContractAuditGraph:
             fast_llm=self.fast_llm,
             rag=self.rag,
             mcp_client=self.mcp_client,
-            max_rag_retries=self.settings.max_rag_retries,
         )
         self.debate = MultiAgentDebate(
             fast_llm=self.fast_llm,

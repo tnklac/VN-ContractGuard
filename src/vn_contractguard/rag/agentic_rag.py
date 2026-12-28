@@ -154,9 +154,8 @@ class AgenticRAG:
         clause: Clause,
         contract_type: ContractType,
         mode: Literal["simple_rag", "agentic_rag"] = "agentic_rag",
-        max_retries: int = 2,
     ) -> RAGResult:
-        """Retrieve and grade statutory citations, with corrective rewrite and web fallback."""
+        """Retrieve and grade statutory citations, rewriting the query once if the first search is weak."""
         trace: list[TraceEvent] = []
         law_filter = self._law_filter(contract_type)
 
@@ -221,7 +220,7 @@ class AgenticRAG:
             )
         )
 
-        if strategy == "SIMPLE_RAG" or is_rel or max_retries <= 0:
+        if strategy == "SIMPLE_RAG" or is_rel:
             return RAGResult(
                 strategy_used=strategy,
                 is_relevant=is_rel,
@@ -232,65 +231,30 @@ class AgenticRAG:
                 trace=trace,
             )
 
-        retries = 0
-        self_corrected = False
-        rewritten_queries: list[str] = []
-        current_query = clause.text
-
-        # Retry 1: Query Rewrite -> search_law_db
-        if retries < max_retries and not is_rel:
-            retries += 1
-            rewritten = await self._rewrite_query(clause.text)
-            rewritten_queries.append(rewritten)
-            current_query = rewritten
-            raw_retry = await self.mcp_client.call_tool(
-                "search_law_db",
-                {"query": rewritten, "law_name": "all", "top_k": 4},
+        # Weak first search: rewrite the query and search the same law store once more
+        rewritten = await self._rewrite_query(clause.text)
+        raw_retry = await self.mcp_client.call_tool(
+            "search_law_db",
+            {"query": rewritten, "law_name": "all", "top_k": 4},
+        )
+        retry_citations = self._to_citations(raw_retry.get("results", []))
+        citations = self._merge_citations(retry_citations, citations)
+        is_rel = self._grade_relevance(clause, citations, after_rewrite=True)
+        trace.append(
+            TraceEvent(
+                step="rag_rewrite",
+                agent="AgenticRAG",
+                detail=f"[{clause.clause_id}] Retry 1 rewritten query='{rewritten[:80]}' (relevant={is_rel}).",
+                metadata={"retry": 1, "relevant": is_rel},
             )
-            retry_citations = self._to_citations(raw_retry.get("results", []))
-            citations = self._merge_citations(retry_citations, citations)
-            is_rel = self._grade_relevance(clause, citations, after_rewrite=True)
-            trace.append(
-                TraceEvent(
-                    step="rag_rewrite",
-                    agent="AgenticRAG",
-                    detail=f"[{clause.clause_id}] Retry 1 rewritten query='{rewritten[:80]}' (relevant={is_rel}).",
-                    metadata={"retry": retries, "relevant": is_rel},
-                )
-            )
-            if is_rel:
-                self_corrected = True
-
-        # Retry 2: Web / Decree Update fallback -> web_search_legal_update
-        if retries < max_retries and not is_rel:
-            retries += 1
-            raw_web = await self.mcp_client.call_tool(
-                "web_search_legal_update",
-                {"query": current_query, "top_k": 3},
-            )
-            web_citations = self._to_citations(raw_web.get("results", []))
-            citations = self._merge_citations(web_citations, citations)
-            is_rel = self._grade_relevance(clause, citations, after_rewrite=True)
-            if citations and not is_rel:
-                # Web/update fallback still provides usable statutory context
-                is_rel = citations[0].score >= 0.15
-            if is_rel:
-                self_corrected = True
-            trace.append(
-                TraceEvent(
-                    step="rag_web_fallback",
-                    agent="AgenticRAG",
-                    detail=f"[{clause.clause_id}] Retry 2 web_search_legal_update -> {len(web_citations)} results (self_corrected={self_corrected}).",
-                    metadata={"retry": retries, "self_corrected": self_corrected},
-                )
-            )
+        )
 
         return RAGResult(
             strategy_used=strategy,
             is_relevant=is_rel,
-            retries=retries,
-            self_corrected=self_corrected,
-            rewritten_queries=rewritten_queries,
+            retries=1,
+            self_corrected=is_rel,
+            rewritten_queries=[rewritten],
             citations=citations,
             trace=trace,
         )

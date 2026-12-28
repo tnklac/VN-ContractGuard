@@ -29,7 +29,7 @@ class ContractGuardPipeline:
         mcp_client: MCPClientWrapper | None = None,
     ) -> None:
         self.settings = settings or get_settings()
-        self.mcp_client = mcp_client or MCPClientWrapper(settings=self.settings)
+        self.mcp_client = mcp_client or MCPClientWrapper()
         self.graph = ContractAuditGraph(mcp_client=self.mcp_client, settings=self.settings)
         self.memory = SessionMemory()
         self.followup_agent = FollowUpAgent(

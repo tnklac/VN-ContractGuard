@@ -113,10 +113,10 @@ Hợp đồng
   → Báo cáo: điểm an toàn, căn cứ, câu sửa
 ```
 
-- **Agentic RAG:** tự chọn cách tra luật. Kết quả chưa sát thì viết lại câu hỏi rồi tra lại, tối đa 2 lần.
+- **Agentic RAG:** tự chọn cách tra luật. Kết quả chưa sát thì viết lại câu hỏi rồi tra lại một lần.
 - **5 chuyên viên AI:** các điều khoản được phân theo từ khóa, một chuyên viên có thể nhận nhiều điều và xét từng điều riêng. Cả năm dùng chung một mô hình, khác nhau ở phần hướng dẫn chuyên môn.
 - **Debate có chọn lọc:** chỉ mở khi điều khoản bị gắn nhãn xấu hoặc AI chưa chắc chắn (độ tin cậy dưới 85%), mỗi điều tranh luận riêng trong 2 vòng. Judge chỉ được trích điều luật có trong kho. Không có điều nào áp dụng trực tiếp thì không kết luận "trái luật".
-- **MCP:** cung cấp 4 công cụ (tra luật, tra văn bản cập nhật, kiểm tra số liệu, xuất báo cáo), 3 tài nguyên và 1 prompt mẫu. Server chạy ở tiến trình riêng, mọi lượt gọi công cụ đều qua giao thức MCP (`stdio`). Tra văn bản cập nhật dùng file `data/laws/legal_updates.json`; muốn tìm trên web thì điền thêm `TAVILY_API_KEY`.
+- **MCP:** giao thức để 5 chuyên viên lấy kết quả tra luật và kiểm tra số liệu từ một server chạy riêng (`stdio`). Server còn có công cụ xuất báo cáo.
 - **Kho luật:** 63 mục trong `data/laws/`, gồm Bộ luật Lao động 2019, Bộ luật Dân sự 2015, Luật Thương mại 2005 và các văn bản liên quan.
 
 Chi tiết thiết kế nằm trong [docs/SPECS.md](docs/SPECS.md), mô tả bài toán trong [docs/problem.md](docs/problem.md).

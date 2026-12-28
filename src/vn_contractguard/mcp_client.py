@@ -17,19 +17,15 @@ try:
 except ImportError:  # pragma: no cover - fallback for mcp 1.x
     from mcp.shared.exceptions import McpError as MCPError
 
-from vn_contractguard.config import Settings
-
 
 class MCPClientWrapper:
     """MCP client over stdio with call metrics."""
 
     def __init__(
         self,
-        settings: Settings | None = None,
         session: ClientSession | None = None,
     ) -> None:
         """Pass `session` to reuse an open stdio session; its owner is the one that closes it."""
-        self.settings = settings
         self.mcp_calls_total: int = 0
         self.mcp_calls_success: int = 0
         self._exit_stack: AsyncExitStack | None = None
@@ -56,7 +52,6 @@ class MCPClientWrapper:
         params = StdioServerParameters(
             command=sys.executable,
             args=["-m", "vn_contractguard.mcp_server.server"],
-            env={"TAVILY_API_KEY": self.settings.tavily_api_key} if self.settings else None,
         )
         read_stream, write_stream = await self._exit_stack.enter_async_context(
             stdio_client(params)

@@ -80,7 +80,6 @@ export function ProcessView({ finding, trace }: ProcessViewProps) {
                 Tìm được {citationCount} điều luật để đối chiếu.
                 {find("rag_rewrite") &&
                   " Kết quả đầu chưa đủ sát, nên hệ thống viết lại câu tra cứu."}
-                {find("rag_web_fallback") && " Sau đó tra thêm văn bản cập nhật."}
               </p>
             )}
           </Step>

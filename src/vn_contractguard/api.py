@@ -166,8 +166,7 @@ def _resolve_settings(provider: str) -> Settings:
 @asynccontextmanager
 async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
     """Keep one MCP server connection open for the lifetime of the app."""
-    cfg = get_settings()
-    async with MCPClientWrapper(settings=cfg) as client:
+    async with MCPClientWrapper() as client:
         app.state.mcp = client
         yield
 
@@ -175,7 +174,7 @@ async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
 def _new_pipeline(cfg: Settings) -> ContractGuardPipeline:
     """Build a pipeline on the shared MCP connection, with its own call counters."""
     shared: MCPClientWrapper = app.state.mcp
-    client = MCPClientWrapper(settings=cfg, session=shared.session)
+    client = MCPClientWrapper(session=shared.session)
     return ContractGuardPipeline(settings=cfg, mcp_client=client)
 
 
