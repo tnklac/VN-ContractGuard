@@ -2,8 +2,6 @@
 
 - Dữ liệu: 20 hợp đồng scan, 109 điều.
 - Mô hình: `deepseek-flash` và `deepseek-flash`.
-- Nhãn do AI đề xuất, nên điểm là **mức khớp với nhãn này**, không phải độ đúng về pháp lý.
-- Mỗi điều lấy nhãn nặng nhất trong các khoản. Điều không đọc được tính là SAFE.
 
 | Chế độ | Khớp nhãn | Macro-F1 | ILLEGAL P | ILLEGAL R | ILLEGAL F1 | Báo nhầm SAFE | Trích dẫn P | Trích dẫn R | Điều không đọc được | 
 |---|---|---|---|---|---|---|---|---|---|
