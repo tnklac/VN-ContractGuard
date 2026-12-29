@@ -2,7 +2,7 @@
 
 Đồ án môn CS311 (Kỹ thuật lập trình trí tuệ nhân tạo). Tài liệu này nói về **bài toán và cách giải**. Chi tiết kỹ thuật nằm trong [SPECS.md](SPECS.md), cách cài đặt nằm trong [README.md](../README.md).
 
-**Phạm vi:** hợp đồng lao động và hợp đồng dịch vụ (freelance), đối chiếu với Bộ luật Lao động 2019, Bộ luật Dân sự 2015, Luật Thương mại 2005 và một số nghị định liên quan.
+**Phạm vi:** hợp đồng lao động và hợp đồng dịch vụ (freelance), đối chiếu với kho luật gồm 32 văn bản pháp luật Việt Nam (trọng tâm là Bộ luật Lao động 2019, Bộ luật Dân sự 2015, Luật Thương mại 2005 và các luật, nghị định liên quan).
 
 ---
 
@@ -38,7 +38,7 @@ Ba kỹ thuật này lấy từ bài giảng `Buổi 7_Agentic.pdf`: Agentic RAG
 | Mục | Ví dụ |
 |---|---|
 | Nội dung | "Lương thử việc bằng 70% lương chính thức" |
-| Nhãn | Trái luật (`ILLEGAL`). Hai nhãn còn lại: bất lợi (`UNFAVORABLE`), an toàn (`SAFE`) |
+| Nhãn | Trái luật (`ILLEGAL`), bất lợi (`UNFAVORABLE`) hoặc an toàn (`SAFE`). Điều khoản trái luật bắt buộc luôn là `ILLEGAL` kể cả với vai trò người sử dụng lao động; diễn đạt mập mờ hoặc thiếu phụ lục chưa đính kèm được xếp `UNFAVORABLE`, không tự suy đoán `ILLEGAL` |
 | Căn cứ | Điều 26 Bộ luật Lao động 2019 |
 | Đề xuất sửa | Ít nhất 85% lương chính thức |
 | Tranh luận | Ý kiến hai bên và lý do phân xử, nếu điều khoản được đưa ra tranh luận |
@@ -122,13 +122,13 @@ Ngoài hai phần chính trên, server còn có công cụ xuất báo cáo và 
 Code đếm từ khóa để phân điều khoản. Một agent có thể nhận nhiều điều hoặc không nhận điều nào.
 
 **Ba agent tranh luận:**
-- **Advocate** bảo vệ người dùng.
+- **Advocate** bảo vệ quyền lợi người dùng (với vai trò người sử dụng lao động thì cảnh báo rủi ro pháp lý, nguy cơ điều khoản vô hiệu hoặc bị xử phạt hành chính).
 - **Counsel** tìm ngoại lệ hợp pháp để tránh báo oan.
 - **Judge** đọc cả hai vòng tranh luận rồi kết luận.
 
 **Hai ràng buộc với Judge:**
-- Chỉ được dẫn điều luật có trong kho. Không có điều luật nào áp dụng thì "trái luật" bị hạ xuống "bất lợi".
-- Muốn bác kết quả của công cụ kiểm tra số liệu thì phải chỉ ra cụm từ bị đọc nhầm.
+- Chỉ được dẫn điều luật từ danh mục đóng lấy trong kho luật (tối đa 40 kết quả phù hợp). Không có điều luật nào áp dụng trực tiếp thì "trái luật" bị hạ xuống "bất lợi".
+- Muốn bác kết quả của công cụ kiểm tra số liệu thì phải chỉ ra đúng cụm từ bị đọc nhầm có trong điều khoản.
 
 ### 4.5. Phần nào dùng AI, phần nào là code
 
@@ -143,7 +143,7 @@ Code đếm từ khóa để phân điều khoản. Một agent có thể nhận
 
 - **Phân điều khoản bằng từ khóa có thể nhầm nhóm.** Để giảm ảnh hưởng, mọi agent đều được dặn xét cả nội dung ngoài chuyên môn, và công cụ kiểm tra số liệu chạy cho mọi điều khoản.
 - **Chưa phát hiện mâu thuẫn giữa hai điều khoản**, vì mỗi điều được xét riêng. Có thể thêm một bước đối chiếu chéo trước khi làm báo cáo.
-- **Phạm vi áp dụng luật** cần được đối chiếu theo thời điểm. [Kho luật](../data/laws/README.md) phân biệt 24 văn bản mặc định với 8 văn bản lịch sử.
+- **Phạm vi áp dụng luật** cần được đối chiếu theo thời điểm. [Kho luật](../data/laws/README.md) có 3.311 điều từ 32 văn bản, phân biệt 24 văn bản mặc định (2.758 điều) với 8 văn bản lịch sử (553 điều).
 - **PDF scan** đọc được nhưng có thể sai chữ khi bản scan mờ. Chưa đọc được ảnh chụp rời và hợp đồng tiếng Anh.
 - **Nhãn đánh giá do AI đề xuất**, nên điểm đo mức khớp với nhãn, chưa phải độ đúng về pháp lý.
 - **Kết quả chỉ để tham khảo**, không thay thế tư vấn của luật sư.

@@ -43,7 +43,7 @@ Mở `.env` và điền theo **một** trong hai cách:
 ```env
 LLM_PROVIDER=gemini
 FAST_MODEL=gemini-3.5-flash-lite
-REASONING_MODEL=gemini-3.5-flash-lite
+REASONING_MODEL=gemini-3-flash-preview
 GEMINI_API_KEY=key_của_bạn
 ```
 
@@ -114,23 +114,23 @@ Hợp đồng
   → Báo cáo: điểm an toàn, căn cứ, câu sửa
 ```
 
-- **Agentic RAG:** tự chọn cách tra luật. Kết quả chưa sát thì viết lại câu hỏi rồi tra lại một lần.
-- **5 chuyên viên AI:** các điều khoản được phân theo từ khóa, một chuyên viên có thể nhận nhiều điều và xét từng điều riêng. Cả năm dùng chung một mô hình, khác nhau ở phần hướng dẫn chuyên môn.
-- **Debate có chọn lọc:** chỉ mở khi điều khoản bị gắn nhãn xấu hoặc AI chưa chắc chắn (độ tin cậy dưới 85%), mỗi điều tranh luận riêng trong 2 vòng. Judge chỉ được trích điều luật có trong kho. Không có điều nào áp dụng trực tiếp thì không kết luận "trái luật".
-- **MCP:** giao thức để 5 chuyên viên lấy kết quả tra luật và kiểm tra số liệu từ một server chạy riêng (`stdio`). Server còn có công cụ xuất báo cáo.
-- **[Kho luật](data/laws/README.md)** có 3.311 điều từ 32 văn bản. Tra cứu mặc định dùng 24 văn bản. Tám văn bản lịch sử cần được chỉ rõ, ví dụ `search_law_db(query="Điều 23", law_name="BLLĐ 2012")`. Hệ thống không tự chọn luật theo ngày ký.
+- **Agentic RAG:** tự chọn cách tra luật (`NO_RETRIEVAL`, `SIMPLE_RAG`, `AGENTIC_RAG`). Nếu kết quả lần đầu chưa sát, hệ thống viết lại câu hỏi bằng thuật ngữ pháp lý rồi tra lại tối đa một lần trên cùng kho luật cục bộ (không tìm kiếm web).
+- **5 chuyên viên AI:** các điều khoản được phân theo từ khóa, một chuyên viên có thể nhận nhiều điều và xét từng điều riêng. Cả năm dùng chung một mô hình, khác nhau ở 5 hướng dẫn chuyên môn riêng (ở chế độ `full`) và cùng tuân theo quy tắc phân loại chuẩn (`LABEL_GUIDE`, trong đó điều khoản trái luật luôn là `ILLEGAL` kể cả với vai trò `employer`).
+- **Debate có chọn lọc:** chỉ mở khi điều khoản bị gắn nhãn xấu hoặc AI chưa chắc chắn (độ tin cậy dưới 85%), mỗi điều tranh luận riêng 2 chiều (`Advocate ↔ Counsel → Judge`) trong 2 vòng. Judge chỉ được trích điều luật từ danh mục đóng lấy trong kho (tối đa 40 kết quả phù hợp). Không có điều nào áp dụng trực tiếp thì hạ từ "trái luật" xuống "bất lợi".
+- **MCP:** giao thức (`stdio`) để 5 chuyên viên gọi 3 công cụ (`search_law_db`, `check_labor_rules`, `export_review_report`) và đọc 2 tài nguyên checklist từ một server chạy riêng.
+- **[Kho luật](data/laws/README.md)** có 3.311 điều từ 32 văn bản: 24 văn bản mặc định (2.758 điều) và 8 văn bản lịch sử (553 điều), cộng 1 mục tương thích (`LDN 2020 - Điều 4 khoản 24`) thành 3.312 mục lập chỉ mục. Văn bản lịch sử cần được chỉ rõ tên khi tra, ví dụ `search_law_db(query="Điều 23", law_name="BLLĐ 2012")`. Hệ thống không tự chọn luật theo ngày ký.
 
-Chi tiết thiết kế nằm trong [docs/SPECS.md](docs/SPECS.md), mô tả bài toán trong [docs/problem.md](docs/problem.md).
+Chi tiết thiết kế nằm trong [docs/SPECS.md](docs/SPECS.md), mô tả bài toán trong [docs/problem.md](docs/problem.md), biên bản kiểm tra trong [docs/REVIEW.md](docs/REVIEW.md).
 
 ## Dành cho người phát triển
 
 ```text
 src/vn_contractguard/   agents/ (chuyên viên, debate), rag/, mcp_server/, llm/, api.py, cli.py
 frontend/               giao diện React + Vite + Tailwind
-data/laws/              kho luật
+data/laws/              kho luật (3.311 điều từ 32 văn bản, 3.312 mục lập chỉ mục)
 docs/                   tài liệu đề tài (problem.md, SPECS.md, REVIEW.md, sơ đồ pipeline, bài giảng)
-eval/                   script tính điểm
-tests/                  test tự động
+eval/                   bộ đánh giá (dataset_200.json, hdld_raw_20/) và script tính điểm
+tests/                  112 test tự động (pytest)
 ```
 
 **Sửa giao diện và thấy thay đổi ngay:** chạy hai terminal rồi mở http://localhost:5173.
