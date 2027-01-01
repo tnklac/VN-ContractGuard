@@ -17,6 +17,7 @@ from vn_contractguard.models import (
     TraceEvent,
     UserRole,
 )
+from vn_contractguard.rag.agentic_rag import _strip_clause_heading
 
 _BREVITY = " Trả lời tối đa 120 từ, văn xuôi, không dùng bảng hay tiêu đề."
 
@@ -146,6 +147,16 @@ class MultiAgentDebate:
             f"Đánh giá chuyên viên: {finding.violation_type} ({finding.severity})\n"
             f"Biên bản tranh luận:\n{debate_transcript}\n"
             f"{LABEL_GUIDE}\n"
+            "Nguyên tắc phán xử của Judge:\n"
+            "1. Giữ ILLEGAL khi có vi phạm trực tiếp: nếu câu chữ điều khoản vượt trần, thấp hơn sàn, "
+            "hoặc tước bỏ/hạn chế quyền bắt buộc theo điều luật hiện hành trong Căn cứ pháp lý truy xuất được, "
+            "PHẢI giữ ILLEGAL và chọn đúng 1-2 mã điều luật bị vi phạm. KHÔNG hạ ILLEGAL xuống UNFAVORABLE "
+            "chỉ vì lý do 'thông lệ thị trường', 'hai bên tự thỏa thuận' hay 'nội quy công ty có thể bổ sung sau'.\n"
+            "2. Chỉ hạ ILLEGAL xuống UNFAVORABLE/SAFE nếu CorporateCounsel chỉ ra được ngoại lệ hợp pháp "
+            "có thật ngay trong câu chữ điều khoản (ví dụ câu phủ định hành vi bị cấm, đúng đối tượng ngoại lệ luật định) "
+            "hoặc thực sự không có điều luật nào trong căn cứ bị vi phạm trực tiếp.\n"
+            "3. Giữ UNFAVORABLE nếu điều khoản bất lợi một chiều, mơ hồ hoặc trao quyền tùy nghi cho bên còn lại; "
+            "chỉ chọn SAFE khi điều khoản cân bằng hoặc chỉ nhắc lại quy định chuẩn của pháp luật.\n"
             "Hãy tổng hợp phán quyết cuối cùng dưới dạng JSON: "
             "violation_type (chỉ nhận ILLEGAL|UNFAVORABLE|SAFE), severity (chỉ nhận LOW|MEDIUM|HIGH), "
             "confidence_score (0.0-1.0), judge_verdict (lý do, tối đa 80 từ, tiếng Việt dễ hiểu cho người "
@@ -159,16 +170,23 @@ class MultiAgentDebate:
                 "và giải thích; nếu còn ít nhất một vi phạm đúng, để chuỗi rỗng và giữ violation_type là ILLEGAL."
             )
         elif self.mcp_client:
-            law_catalog = await self._load_law_catalog(finding.original_text)
+            law_catalog = await self._load_law_catalog(
+                finding.original_text,
+                seed_citations=[*evidence, *finding.legal_citations],
+            )
             titles = "\n".join(f"{key}: {c.summary}" for key, c in law_catalog.items())
             judge_prompt += (
-                "\nThêm khóa citations: mảng tối đa 2 mã điều luật mà điều khoản trực tiếp vi phạm, "
+                "\nThêm khóa citations: mảng 1-2 mã điều luật mà điều khoản trực tiếp vi phạm "
+                "(BẮT BUỘC điền nếu phán quyết ILLEGAL; ưu tiên kiểm tra các điều ở đầu danh mục từ RAG), "
                 "chép đúng mã trong danh mục dưới đây; để mảng rỗng nếu không có điều nào áp dụng trực tiếp.\n"
                 f"Danh mục điều luật:\n{titles}"
             )
         judge_raw = await self.reasoning_llm.generate(
             prompt=judge_prompt,
-            system_prompt="Bạn là JudgeAgent (Reasoning tier) đưa ra phán quyết cuối cùng công bằng và chính xác.",
+            system_prompt=(
+                "Bạn là JudgeAgent (Reasoning tier) đưa ra phán quyết cuối cùng công bằng, chính xác "
+                "và bám sát điều luật bắt buộc hiện hành."
+            ),
             json_mode=True,
         )
 
@@ -269,12 +287,21 @@ class MultiAgentDebate:
         )
         return updated, trace
 
-    async def _load_law_catalog(self, query: str) -> dict[str, LegalCitation]:
-        """Relevant articles keyed by citation key, so the Judge cites from a closed list."""
+    async def _load_law_catalog(
+        self,
+        query: str,
+        seed_citations: list[LegalCitation] | None = None,
+    ) -> dict[str, LegalCitation]:
+        """Relevant articles keyed by citation key, seeded with RAG evidence so Judge never loses them."""
         assert self.mcp_client is not None
-        raw = await self.mcp_client.call_tool("search_law_db", {"query": query, "top_k": 40})
-        articles = [
-            LegalCitation(
+        catalog: dict[str, LegalCitation] = {}
+        for citation in seed_citations or []:
+            catalog.setdefault(citation.citation_key, citation)
+
+        clean_query = _strip_clause_heading(query)
+        raw = await self.mcp_client.call_tool("search_law_db", {"query": clean_query, "top_k": 40})
+        for item in raw["results"]:
+            citation = LegalCitation(
                 law=item["law"],
                 law_short=item["law_short"],
                 source_url=item.get("source_url", ""),
@@ -283,9 +310,8 @@ class MultiAgentDebate:
                 summary=item["title"],
                 content=item["content"],
             )
-            for item in raw["results"]
-        ]
-        return {c.citation_key: c for c in articles}
+            catalog.setdefault(citation.citation_key, citation)
+        return catalog
 
     @staticmethod
     def _normalize_tool_error(raw: Any, clause_text: str) -> str:
