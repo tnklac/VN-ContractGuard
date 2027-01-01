@@ -171,7 +171,12 @@ class AgenticRAG:
                     step="rag_retrieve",
                     agent="AgenticRAG",
                     detail=f"[{clause.clause_id}] SIMPLE_RAG retrieved {len(citations)} citations (relevant={is_rel}).",
-                    metadata={"strategy": "SIMPLE_RAG", "retries": 0},
+                    metadata={
+                        "clause_id": clause.clause_id,
+                        "strategy": "SIMPLE_RAG",
+                        "retries": 0,
+                        "citations": [c.citation_key for c in citations],
+                    },
                 )
             )
             return RAGResult(
@@ -216,7 +221,12 @@ class AgenticRAG:
                 step="rag_retrieve",
                 agent="AgenticRAG",
                 detail=f"[{clause.clause_id}] {strategy} initial search -> {len(citations)} citations (relevant={is_rel}).",
-                metadata={"strategy": strategy, "top_score": citations[0].score if citations else 0.0},
+                metadata={
+                    "clause_id": clause.clause_id,
+                    "strategy": strategy,
+                    "top_score": citations[0].score if citations else 0.0,
+                    "citations": [c.citation_key for c in citations],
+                },
             )
         )
 
@@ -245,7 +255,12 @@ class AgenticRAG:
                 step="rag_rewrite",
                 agent="AgenticRAG",
                 detail=f"[{clause.clause_id}] Retry 1 rewritten query='{rewritten[:80]}' (relevant={is_rel}).",
-                metadata={"retry": 1, "relevant": is_rel},
+                metadata={
+                    "clause_id": clause.clause_id,
+                    "retry": 1,
+                    "relevant": is_rel,
+                    "citations": [c.citation_key for c in citations],
+                },
             )
         )
 

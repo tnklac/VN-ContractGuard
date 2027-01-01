@@ -258,8 +258,11 @@ class MultiAgentDebate:
                     f"{finding.violation_type} -> {updated.violation_type}."
                 ),
                 metadata={
+                    "clause_id": finding.clause_id,
                     "before": finding.violation_type,
                     "after": updated.violation_type,
+                    "initial_violation_type": finding.violation_type,
+                    "final_violation_type": updated.violation_type,
                     "rounds": rounds,
                 },
             )
