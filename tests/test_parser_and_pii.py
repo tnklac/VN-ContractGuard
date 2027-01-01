@@ -117,6 +117,32 @@ def test_classify_ignores_keywords_inside_other_words() -> None:
     assert classify_clause_category("", "Lương OT trả theo giờ làm việc.") == "working_time_leave"
 
 
+def test_classify_natural_vietnamese_contract_phrases() -> None:
+    assert classify_clause_category("Điều 2", "Thời gian làm việc: 8h/ngày") == "working_time_leave"
+    assert (
+        classify_clause_category("Điều 2: Chế độ làm việc", "Nghỉ hàng tuần vào Chủ nhật.")
+        == "working_time_leave"
+    )
+    assert (
+        classify_clause_category(
+            "Điều 3", "Tiền công, chế độ nâng lương, bảo hiểm y tế và bảo hiểm thất nghiệp."
+        )
+        == "probation_salary"
+    )
+    assert (
+        classify_clause_category(
+            "Điều 5", "Điều chuyển công tác, tạm ngừng việc và trách nhiệm vật chất."
+        )
+        == "termination_penalty"
+    )
+    assert (
+        classify_clause_category(
+            "Điều 6: Hiệu lực hợp đồng", "Hợp đồng lập thành 02 bản có giá trị như nhau."
+        )
+        == "admin_general"
+    )
+
+
 def test_parse_docx_reads_tables_in_place(tmp_path: Path) -> None:
     doc = DocxDocument()
     doc.add_paragraph("Điều 3: Tiền lương")

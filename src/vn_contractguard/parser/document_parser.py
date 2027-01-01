@@ -50,11 +50,15 @@ _CATEGORY_KEYWORDS: dict[ClauseCategory, tuple[str, ...]] = {
     "probation_salary": (
         "thử việc",
         "tiền lương",
+        "tiền công",
         "mức lương",
+        "chế độ nâng lương",
         "lương",
         "phụ cấp",
         "thưởng",
         "bảo hiểm xã hội",
+        "bảo hiểm y tế",
+        "bảo hiểm thất nghiệp",
         "bhxh",
         "bhyt",
         "bhtn",
@@ -83,6 +87,9 @@ _CATEGORY_KEYWORDS: dict[ClauseCategory, tuple[str, ...]] = {
         "nghỉ việc",
         "đào tạo",
         "hoàn trả chi phí",
+        "điều chuyển",
+        "tạm ngừng việc",
+        "trách nhiệm vật chất",
     ),
     "confidentiality_ip": (
         "bảo mật",
@@ -99,14 +106,21 @@ _CATEGORY_KEYWORDS: dict[ClauseCategory, tuple[str, ...]] = {
     ),
     "working_time_leave": (
         "thời giờ làm việc",
+        "thời gian làm việc",
+        "chế độ làm việc",
+        "ca làm việc",
         "giờ làm việc",
+        "giờ/ngày",
+        "h/ngày",
         "làm thêm giờ",
         "tăng ca",
         "ot",
+        "ngày nghỉ",
         "nghỉ phép",
         "nghỉ hằng năm",
         "nghỉ lễ",
         "nghỉ hằng tuần",
+        "nghỉ hàng tuần",
         "nghỉ giữa giờ",
         "thai sản",
         "mang thai",
@@ -181,7 +195,11 @@ def classify_clause_category(title: str, text: str) -> ClauseCategory:
     """Classify a clause into one of the 5 standard ClauseCategory values."""
     combined = f"{title} {text}".lower()
     scores: dict[ClauseCategory, int] = {
-        cat: sum(1 for kw in kws if re.search(rf"\b{kw}\b", combined))
+        cat: sum(
+            1
+            for kw in kws
+            if re.search(rf"(?<![^\W\d_]){re.escape(kw)}(?![^\W\d_])", combined)
+        )
         for cat, kws in _CATEGORY_KEYWORDS.items()
     }
     best_cat, best_score = max(scores.items(), key=lambda item: item[1])

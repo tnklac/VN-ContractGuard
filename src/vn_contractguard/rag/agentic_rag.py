@@ -40,6 +40,8 @@ _COLLOQUIAL_REWRITE_MAP: dict[str, str] = {
     "gộp bảo hiểm": "tham gia bảo hiểm xã hội bắt buộc Điều 168",
     "quy đổi bhxh": "tham gia bảo hiểm xã hội bắt buộc Điều 168",
     "tăng ca": "làm thêm giờ tối đa 4 giờ ngày 40 giờ tháng 200 giờ năm Điều 107",
+    "thời gian làm việc": "thời giờ làm việc bình thường nghỉ hằng tuần Điều 105 Điều 111",
+    "chế độ làm việc": "thời giờ làm việc bình thường nghỉ hằng tuần Điều 105 Điều 111",
     "thai sản": "bảo vệ thai sản mang thai nuôi con dưới 12 tháng Điều 137",
     "mang thai": "bảo vệ thai sản mang thai nuôi con dưới 12 tháng Điều 137",
     "bầu bí": "bảo vệ thai sản mang thai nuôi con dưới 12 tháng Điều 137",
@@ -101,6 +103,54 @@ _LEGAL_OR_SANCTION_KEYWORDS = (
 )
 
 
+_ARTICLE_HEADING_PREFIX_RE = re.compile(
+    r"^(?:[\s#*_\->]*điều\s+\d+[a-zđ]?(?:\s*/\s*article\s+\d+[a-z]?)?[\s*_]*(?:›|[:.\-–—/])?\s*)",
+    re.IGNORECASE,
+)
+_INLINE_REPEATED_ARTICLE_RE = re.compile(
+    r"([:›]\s*)điều\s+\d+[a-zđ]?\s*[:.\-–—/]?\s*",
+    re.IGNORECASE,
+)
+_STATUTORY_REF_AFTER_HEADING_RE = re.compile(
+    r"^(?:[\s#*_\->]*điều\s+\d+[a-zđ]?\s+(?:bộ luật|luật|nghị định|thông tư|bllđ|blds|ltm|ldn|bhxh|bhyt|nđ|tt)\b)",
+    re.IGNORECASE,
+)
+
+
+def _strip_clause_heading(text: str) -> str:
+    """Strip leading contract article headers for search queries without touching body citations."""
+    stripped = text.strip()
+    if not stripped:
+        return ""
+
+    lines = stripped.splitlines()
+    had_leading = bool(
+        _ARTICLE_HEADING_PREFIX_RE.match(lines[0])
+        and not _STATUTORY_REF_AFTER_HEADING_RE.match(lines[0])
+    )
+    if had_leading:
+        lines[0] = _ARTICLE_HEADING_PREFIX_RE.sub("", lines[0])
+        if "›" in stripped.splitlines()[0]:
+            lines[0] = _INLINE_REPEATED_ARTICLE_RE.sub(r"\1", lines[0])
+        if (
+            len(lines) > 1
+            and _ARTICLE_HEADING_PREFIX_RE.match(lines[1])
+            and not _STATUTORY_REF_AFTER_HEADING_RE.match(lines[1])
+        ):
+            lines[1] = _ARTICLE_HEADING_PREFIX_RE.sub("", lines[1])
+
+    cleaned = "\n".join(lines).strip()
+    while _ARTICLE_HEADING_PREFIX_RE.match(cleaned) and not _STATUTORY_REF_AFTER_HEADING_RE.match(
+        cleaned
+    ):
+        next_cleaned = _ARTICLE_HEADING_PREFIX_RE.sub("", cleaned).strip()
+        if next_cleaned == cleaned:
+            break
+        cleaned = next_cleaned
+
+    return cleaned or stripped
+
+
 class RAGResult(BaseModel):
     """Result returned by AgenticRAG.retrieve."""
 
@@ -120,7 +170,7 @@ class AgenticRAG:
         self,
         mcp_client: MCPClientWrapper,
         fast_llm: BaseLLMProvider,
-        relevance_threshold: float = 0.25,
+        relevance_threshold: float = 0.30,
     ) -> None:
         self.mcp_client = mcp_client
         self.fast_llm = fast_llm
@@ -158,11 +208,12 @@ class AgenticRAG:
         """Retrieve and grade statutory citations, rewriting the query once if the first search is weak."""
         trace: list[TraceEvent] = []
         law_filter = self._law_filter(contract_type)
+        search_query = _strip_clause_heading(clause.text)
 
         if mode == "simple_rag":
             raw = await self.mcp_client.call_tool(
                 "search_law_db",
-                {"query": clause.text, "law_name": law_filter, "top_k": 3},
+                {"query": search_query, "law_name": law_filter, "top_k": 3},
             )
             citations = self._to_citations(raw.get("results", []))
             is_rel = self._grade_relevance(clause, citations)
@@ -212,7 +263,7 @@ class AgenticRAG:
         top_k = 3 if strategy == "SIMPLE_RAG" else 4
         raw = await self.mcp_client.call_tool(
             "search_law_db",
-            {"query": clause.text, "law_name": law_filter, "top_k": top_k},
+            {"query": search_query, "law_name": law_filter, "top_k": top_k},
         )
         citations = self._to_citations(raw.get("results", []))
         is_rel = self._grade_relevance(clause, citations)
@@ -317,7 +368,7 @@ class AgenticRAG:
             if llm_rewritten and llm_rewritten not in combined:
                 return f"{combined} {llm_rewritten}".strip()
             return combined
-        return llm_rewritten or clause_text
+        return llm_rewritten or _strip_clause_heading(clause_text)
 
     @staticmethod
     def _to_citations(results: list[dict], limit: int = 2) -> list[LegalCitation]:
