@@ -60,8 +60,8 @@ class MultiAgentDebate:
         self.mcp_client = mcp_client
 
     def should_trigger(self, finding: ClauseFinding) -> bool:
-        """Trigger debate selectively for non-SAFE findings or low-confidence findings."""
-        return finding.violation_type != "SAFE" or finding.confidence_score < 0.85
+        """Trigger debate selectively for non-SAFE findings or genuinely uncertain SAFE findings."""
+        return finding.violation_type != "SAFE" or finding.confidence_score < 0.70
 
     async def run(
         self,
@@ -130,14 +130,28 @@ class MultiAgentDebate:
                 "ngưỡng trần/sàn luật định, ngành nghề đặc thù, hoặc câu phủ định hành vi bị cấm)."
                 + _BREVITY
             )
+            if r < self.max_rounds and not rule_violations:
+                counsel_prompt += (
+                    " Nếu bạn hoàn toàn đồng thuận với Advocate và không có ngoại lệ pháp lý nào để phản biện thêm, "
+                    "hãy kết thúc bằng thẻ [ĐỒNG THUẬN]."
+                )
             counsel_view = await self.fast_llm.generate(
                 prompt=counsel_prompt,
                 system_prompt="Bạn là CorporateCounselAgent kiểm tra ngoại lệ pháp lý và tránh báo động giả.",
             )
+            consensus = (
+                r < self.max_rounds
+                and not rule_violations
+                and "[ĐỒNG THUẬN]" in counsel_view.upper()
+            )
+            if consensus:
+                counsel_view = re.sub(r"\s*\[ĐỒNG THUẬN\]\s*", " ", counsel_view, flags=re.IGNORECASE).strip()
             transcript_parts.append(
                 f"[Vòng {r}] AdvocateAgent: {advocate_view}\n"
                 f"[Vòng {r}] CorporateCounselAgent: {counsel_view}"
             )
+            if consensus:
+                break
 
         debate_transcript = "\n".join(transcript_parts)
         judge_prompt = (
@@ -155,8 +169,11 @@ class MultiAgentDebate:
             "2. Chỉ hạ ILLEGAL xuống UNFAVORABLE/SAFE nếu CorporateCounsel chỉ ra được ngoại lệ hợp pháp "
             "có thật ngay trong câu chữ điều khoản (ví dụ câu phủ định hành vi bị cấm, đúng đối tượng ngoại lệ luật định) "
             "hoặc thực sự không có điều luật nào trong căn cứ bị vi phạm trực tiếp.\n"
-            "3. Giữ UNFAVORABLE nếu điều khoản bất lợi một chiều, mơ hồ hoặc trao quyền tùy nghi cho bên còn lại; "
-            "chỉ chọn SAFE khi điều khoản cân bằng hoặc chỉ nhắc lại quy định chuẩn của pháp luật.\n"
+            "3. Giữ UNFAVORABLE nếu điều khoản bất lợi một chiều, mơ hồ về quyền/nghĩa vụ định lượng hoặc "
+            "trao quyền tùy nghi cho bên còn lại; ngược lại, các điều khoản hành chính/thi hành chuẩn mẫu "
+            "(hiệu lực, số bản sao, hoặc dẫn chiếu chung tới pháp luật lao động, thỏa ước tập thể, nội quy "
+            "hợp pháp mà không tước bỏ hay hạn chế quyền cụ thể nào) PHẢI phán quyết là SAFE, không nâng lên "
+            "UNFAVORABLE chỉ vì không đính kèm toàn văn nội quy.\n"
             "Hãy tổng hợp phán quyết cuối cùng dưới dạng JSON: "
             "violation_type (chỉ nhận ILLEGAL|UNFAVORABLE|SAFE), severity (chỉ nhận LOW|MEDIUM|HIGH), "
             "confidence_score (0.0-1.0), judge_verdict (lý do, tối đa 80 từ, tiếng Việt dễ hiểu cho người "
