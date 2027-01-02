@@ -46,6 +46,7 @@ def check_labor_rules(
     repeated_probation: bool = False,
     daily_hours: float | None = None,
     weekly_hours: float | None = None,
+    works_all_seven_days: bool = False,
     overtime_daily_hours: float | None = None,
     overtime_monthly_hours: float | None = None,
     overtime_yearly_hours: float | None = None,
@@ -55,6 +56,7 @@ def check_labor_rules(
     requires_deposit: bool = False,
     termination_notice_days: int | None = None,
     contract_term_type: str = "unknown",
+    contract_term_months: int | None = None,
     unlawful_termination_clause: bool = False,
     commercial_penalty_percent: float | None = None,
     is_commercial_contract: bool = False,
@@ -133,6 +135,37 @@ def check_labor_rules(
                 )
             )
 
+    if works_all_seven_days:
+        checked_rules.append("weekly_rest_day")
+        violations.append(
+            _make_violation(
+                rule_id="NO_WEEKLY_REST",
+                law="Bộ luật Lao động 2019",
+                law_short="BLLĐ 2019",
+                article="Điều 111",
+                message=(
+                    "Lịch làm việc cả 7 ngày/tuần (từ thứ 2 đến chủ nhật) không bảo đảm "
+                    "nghỉ hằng tuần ít nhất 24 giờ liên tục theo Điều 111 BLLĐ 2019."
+                ),
+            )
+        )
+
+    if contract_term_months is not None:
+        checked_rules.append("fixed_term_duration")
+        if contract_term_months > 36:
+            violations.append(
+                _make_violation(
+                    rule_id="FIXED_TERM_EXCEEDS_36_MONTHS",
+                    law="Bộ luật Lao động 2019",
+                    law_short="BLLĐ 2019",
+                    article="Điều 20",
+                    message=(
+                        f"Hợp đồng lao động xác định thời hạn {contract_term_months} tháng vượt "
+                        "thời hạn tối đa 36 tháng theo Điều 20 BLLĐ 2019."
+                    ),
+                )
+            )
+
     if (
         overtime_daily_hours is not None
         or overtime_monthly_hours is not None
@@ -187,12 +220,12 @@ def check_labor_rules(
 
     if termination_notice_days is not None and contract_term_type != "unknown":
         checked_rules.append("termination_notice")
-        min_notice = {
+        statutory_notice = {
             "indefinite": 45,
             "12_to_36_months": 30,
             "under_12_months": 3,
         }.get(contract_term_type)
-        if min_notice is not None and termination_notice_days < min_notice:
+        if statutory_notice is not None and termination_notice_days < statutory_notice:
             violations.append(
                 _make_violation(
                     rule_id="INSUFFICIENT_TERMINATION_NOTICE",
@@ -201,7 +234,20 @@ def check_labor_rules(
                     article="Điều 35",
                     message=(
                         f"Thời hạn báo trước {termination_notice_days} ngày ngắn hơn mức tối thiểu "
-                        f"{min_notice} ngày đối với hợp đồng {_TERM_TYPE_LABELS[contract_term_type]}."
+                        f"{statutory_notice} ngày đối với hợp đồng {_TERM_TYPE_LABELS[contract_term_type]}."
+                    ),
+                )
+            )
+        elif statutory_notice is not None and termination_notice_days > statutory_notice:
+            violations.append(
+                _make_violation(
+                    rule_id="EXCESSIVE_TERMINATION_NOTICE",
+                    law="Bộ luật Lao động 2019",
+                    law_short="BLLĐ 2019",
+                    article="Điều 35",
+                    message=(
+                        f"Yêu cầu báo trước {termination_notice_days} ngày vượt quá thời hạn luật định "
+                        f"{statutory_notice} ngày đối với hợp đồng {_TERM_TYPE_LABELS[contract_term_type]}."
                     ),
                 )
             )
@@ -418,36 +464,89 @@ def extract_and_check_clause(
 
     daily_hours: float | None = None
     weekly_hours: float | None = None
+    works_all_seven_days = False
     has_ot_kw = any(kw in lower for kw in ("làm thêm", "tăng ca", "ot"))
 
     if not has_ot_kw:
         m_daily = re.search(
-            r"(?:làm việc(?:\s*bình thường)?|thời giờ làm việc)[^.\n]{0,80}?(\d+(?:[.,]\d+)?)\s*(?:giờ|tiếng)\s*(?:/|mỗi\s*|trong\s*0?1\s*)ngày",
+            r"(?:làm việc(?:\s*bình thường)?|thời giờ làm việc|thời gian làm việc)[^.\n]{0,80}?(\d+(?:[.,]\d+)?)\s*(?:giờ|tiếng|h)\s*(?:/|mỗi\s*|trong\s*0?1\s*)ngày",
             lower,
         )
         if m_daily:
             daily_hours = float(m_daily.group(1).replace(",", "."))
         m_weekly = re.search(
-            r"(\d+(?:[.,]\d+)?)\s*(?:giờ|tiếng)\s*(?:/|mỗi\s*|trong\s*0?1\s*)tuần",
+            r"(\d+(?:[.,]\d+)?)\s*(?:giờ|tiếng|h)\s*(?:/|mỗi\s*|trong\s*0?1\s*)tuần",
             lower,
         )
         if m_weekly:
             weekly_hours = float(m_weekly.group(1).replace(",", "."))
+
+    # Continuous 7-day working schedule without a weekly rest day (Điều 111 & Điều 105)
+    has_weekly_rest_exception = any(
+        ok in lower
+        for ok in (
+            "nghỉ luân phiên",
+            "nghỉ bù",
+            "nghỉ 1 ngày",
+            "nghỉ 01 ngày",
+            "nghỉ một ngày",
+            "nghỉ hằng tuần",
+            "nghỉ hàng tuần",
+            "nghỉ chủ nhật",
+            "trừ chủ nhật",
+        )
+    )
+    if (
+        not is_service_context
+        and not has_weekly_rest_exception
+        and (
+            re.search(r"(?:thứ\s*(?:2|hai)|t2)\s*(?:đến|tới|\-|–|—)\s*(?:chủ nhật|cn)\b", lower)
+            or (
+                re.search(r"(?:thứ\s*(?:2|hai)|t2)\s*(?:đến|tới|\-|–|—)\s*(?:thứ\s*(?:7|bảy)|t7)\b", lower)
+                and re.search(r"chủ nhật\s*[:\-–—]?\s*(?:sáng|chiều|từ|\d{1,2}\s*[hg:])", lower)
+            )
+        )
+    ):
+        works_all_seven_days = True
+        if weekly_hours is None and daily_hours is not None and daily_hours >= 7.0:
+            # Even if Sunday is a half-day (4h), 6*8 + 4 = 52h > 48h
+            weekly_hours = round(daily_hours * 6.0 + min(daily_hours, 4.0), 1)
+
+    # Fixed-term contract duration exceeding 36 months (Điều 20 BLLĐ 2019)
+    contract_term_months: int | None = None
+    if not is_service_context and "xác định thời hạn" in lower and "không xác định thời hạn" not in lower:
+        m_term_m = re.search(r"(?:thời hạn|hợp đồng)[^.\n]{0,60}?(\d+)\s*tháng", lower)
+        m_term_y = re.search(r"(?:thời hạn|hợp đồng)[^.\n]{0,60}?(\d+)\s*năm", lower)
+        if m_term_m:
+            contract_term_months = int(m_term_m.group(1))
+        elif m_term_y:
+            contract_term_months = int(m_term_y.group(1)) * 12
+        else:
+            # Compute span from explicit "từ ngày DD/MM/YYYY đến ngày DD/MM/YYYY"
+            m_span = re.search(
+                r"từ\s*ngày\s*(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{4})\s*đến\s*(?:hết\s*)?ngày\s*(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{4})",
+                lower,
+            )
+            if m_span:
+                _, m1, y1, _, m2, y2 = (int(g) for g in m_span.groups())
+                span_months = (y2 - y1) * 12 + (m2 - m1)
+                if span_months > 0:
+                    contract_term_months = span_months
 
     overtime_daily_hours: float | None = None
     overtime_monthly_hours: float | None = None
     overtime_yearly_hours: float | None = None
     if has_ot_kw:
         m_ot_d = re.search(
-            r"(?:làm thêm|tăng ca|ot)[^.\n]{0,100}?(\d+(?:[.,]\d+)?)\s*(?:giờ|tiếng)\s*(?:/|mỗi\s*|trong\s*0?1\s*)ngày",
+            r"(?:làm thêm|tăng ca|ot)[^.\n]{0,100}?(\d+(?:[.,]\d+)?)\s*(?:giờ|tiếng|h)\s*(?:/|mỗi\s*|trong\s*0?1\s*)ngày",
             lower,
         )
         m_ot_m = re.search(
-            r"(?:làm thêm|tăng ca|ot)[^.\n]{0,100}?(\d+(?:[.,]\d+)?)\s*(?:giờ|tiếng)\s*(?:/|mỗi\s*|trong\s*0?1\s*)tháng",
+            r"(?:làm thêm|tăng ca|ot)[^.\n]{0,100}?(\d+(?:[.,]\d+)?)\s*(?:giờ|tiếng|h)\s*(?:/|mỗi\s*|trong\s*0?1\s*)tháng",
             lower,
         )
         m_ot_y = re.search(
-            r"(?:làm thêm|tăng ca|ot)[^.\n]{0,100}?(\d+(?:[.,]\d+)?)\s*(?:giờ|tiếng)\s*(?:/|mỗi\s*|trong\s*(?:0?1\s*)?)năm",
+            r"(?:làm thêm|tăng ca|ot)[^.\n]{0,100}?(\d+(?:[.,]\d+)?)\s*(?:giờ|tiếng|h)\s*(?:/|mỗi\s*|trong\s*(?:0?1\s*)?)năm",
             lower,
         )
         if m_ot_d:
@@ -522,17 +621,25 @@ def extract_and_check_clause(
     # 5. Termination notice & unlawful termination (Điều 35, 36)
     termination_notice_days: int | None = None
     contract_term_type = "unknown"
-    if "báo trước" in lower and not is_service_context:
-        m_notice = re.search(r"báo trước[^.\n]{0,40}?(\d+)\s*ngày", lower)
+    notice_scope = f"{lower}\n{contract_context.lower()}"
+    if (
+        any(kw in lower for kw in ("báo trước", "thông báo trước", "thông báo cho nhau biết"))
+        and not is_service_context
+    ):
+        m_notice = re.search(
+            r"(?:báo trước|thông báo trước|thông báo cho nhau biết)[^.\n]{0,50}?(\d+)\s*ngày",
+            lower,
+        )
         if m_notice:
             termination_notice_days = int(m_notice.group(1))
-        if "không xác định thời hạn" in lower:
+        if "không xác định thời hạn" in notice_scope:
             contract_term_type = "indefinite"
-        elif "dưới 12 tháng" in lower or re.search(r"\b(?:[1-9]|10|11)\s*tháng\b", lower):
+        elif "dưới 12 tháng" in notice_scope or re.search(
+            r"\b(?:[1-9]|10|11)\s*tháng\b", notice_scope
+        ):
             contract_term_type = "under_12_months"
-        elif (
-            "xác định thời hạn" in lower
-            or re.search(r"\b(?:12|18|24|36)\s*tháng\b", lower)
+        elif "xác định thời hạn" in notice_scope or re.search(
+            r"\b(?:12|18|24|36)\s*tháng\b", notice_scope
         ):
             contract_term_type = "12_to_36_months"
 
@@ -596,6 +703,7 @@ def extract_and_check_clause(
         repeated_probation=repeated_probation,
         daily_hours=daily_hours,
         weekly_hours=weekly_hours,
+        works_all_seven_days=works_all_seven_days,
         overtime_daily_hours=overtime_daily_hours,
         overtime_monthly_hours=overtime_monthly_hours,
         overtime_yearly_hours=overtime_yearly_hours,
@@ -605,6 +713,7 @@ def extract_and_check_clause(
         requires_deposit=requires_deposit,
         termination_notice_days=termination_notice_days,
         contract_term_type=contract_term_type,
+        contract_term_months=contract_term_months,
         unlawful_termination_clause=unlawful_termination_clause,
         commercial_penalty_percent=commercial_penalty_percent,
         is_commercial_contract=is_commercial_contract,

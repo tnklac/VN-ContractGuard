@@ -183,3 +183,30 @@ def test_job_title_from_the_context_sets_the_limit() -> None:
     clause = "Thời gian thử việc là 90 ngày."
     assert _rule_ids(clause, "HỢP ĐỒNG LAO ĐỘNG\nChức danh: Kỹ sư phần mềm")
     assert not _rule_ids(clause, "HỢP ĐỒNG LAO ĐỘNG\nChức danh: Giám đốc Tài chính")
+
+
+def test_seven_day_schedule_and_abbreviated_daily_hours() -> None:
+    clause = "Thời giờ làm việc: 8h/ngày. Thứ 2 đến thứ 7: 7h00-17h00; Chủ nhật: sáng 7h00-11h00."
+    ids = _rule_ids(clause)
+    assert "NO_WEEKLY_REST" in ids
+    assert "WORKING_HOURS_EXCEEDED" in ids
+
+    safe_rotation = "Làm việc từ thứ 2 đến chủ nhật, mỗi tuần được nghỉ luân phiên 01 ngày."
+    assert not _rule_ids(safe_rotation)
+
+
+def test_fixed_term_exceeds_36_months() -> None:
+    assert "FIXED_TERM_EXCEEDS_36_MONTHS" in _rule_ids(
+        "Loại hợp đồng: Hợp đồng lao động xác định thời hạn 48 tháng."
+    )
+    assert not _rule_ids("Loại hợp đồng: Hợp đồng lao động xác định thời hạn 24 tháng.")
+
+
+def test_excessive_termination_notice_uses_contract_context() -> None:
+    clause = "Nếu một trong hai bên muốn chấm dứt hợp đồng trước thời hạn phải báo trước 60 ngày."
+    context = "HỢP ĐỒNG LAO ĐỘNG\nLoại hợp đồng: Hợp đồng lao động xác định thời hạn 12 tháng"
+    assert "EXCESSIVE_TERMINATION_NOTICE" in _rule_ids(clause, context)
+    assert not _rule_ids(
+        "Nếu một trong hai bên muốn chấm dứt hợp đồng trước thời hạn phải báo trước 30 ngày.",
+        context,
+    )

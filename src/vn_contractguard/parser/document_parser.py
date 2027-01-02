@@ -376,13 +376,19 @@ def _build_clauses(
 
 _CONTRACT_NAME_RE = re.compile(r"(?im)^[^\w\n]*((?:hợp đồng|th[oỏ][aả] thuận)\s+[^\n]{2,80})")
 _JOB_TITLE_RE = re.compile(r"(?im)^.*(?:chức danh|vị trí|chức vụ).*$")
+_CONTRACT_TERM_RE = re.compile(r"(?im)^.*(?:loại hợp đồng|thời hạn hợp đồng).*$")
 
 
 def _extract_contract_context(intro: str, body: str) -> str:
-    """Contract name and job title: facts every clause depends on but only one place states."""
+    """Contract name, term type, and job title: facts every clause depends on but only one place states."""
     name = _CONTRACT_NAME_RE.search(intro)
+    term = _CONTRACT_TERM_RE.search(body)
     job = _JOB_TITLE_RE.search(body)
-    parts = [name.group(1) if name else "", job.group(0)[:200] if job else ""]
+    parts = [
+        name.group(1) if name else "",
+        term.group(0)[:200] if term else "",
+        job.group(0)[:200] if job else "",
+    ]
     return "\n".join(" ".join(p.split()) for p in parts if p)
 
 
